@@ -31,7 +31,7 @@ Author: **@fnzh-i**
 
 Co-Author: **@JR-Choa** **@jxesguerra** **@Adjoyjoy**
 
-Role: Web & Software Developers
+Role: Web & App Developers
 
 📅 Started: February 2026
 💬 "Romanticize the process — make the grind exciting, not exhausting"
