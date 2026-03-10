@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:textColor="#EBF2FA"
+    tools:context=".MainActivity"
+    android:paddingTop="24dp"
+    android:paddingBottom="24dp"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#EBF2FA"
+    >
+
+<ImageView
+    android:layout_width="130dp"
+    android:layout_height="130dp"
+    android:src="@drawable/logo"/>
+
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="356dp"
+        android:layout_height="156dp"
+        android:layout_centerInParent="true"
+        android:layout_margin="20dp"
+        android:text=" Instant vehicle &amp; \n license data.\n Smarter MDT.\n Faster civil processes."
+        android:textAlignment="center"
+        android:textColor="#064789"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:visibility="visible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="290dp"
+        android:layout_height="55dp"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="4dp"
+        >
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+        <TextView
+            android:id="@+id/textView4"
+            android:layout_width="match_parent"
+            android:layout_marginTop="2dp"
+            android:layout_height="30dp"
+            android:textSize="20sp"
+            android:textColor="#437AA1"
+            android:text="Smart Ticketing"
+            android:textAlignment="center"
+            android:paddingHorizontal="20dp"
+            android:textStyle="bold"
+           />
+
+        <TextView
+            android:id="@+id/textView5"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="Easily create, view, and update traffic violation tickets."
+            android:textAlignment="center"
+            android:textColor="#064789"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeMaxTextSize="11sp"
+            android:autoSizeStepGranularity="2sp"
+            android:paddingHorizontal="20dp"
+            />
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+
+
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="290dp"
+        android:layout_height="55dp"
+        android:layout_margin="10dp"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="6dp"
+        >
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/textView6"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:layout_marginTop="2dp"
+                        android:text="User-Friendly Dashboard"
+                        android:textAlignment="center"
+                        android:textColor="#437AA1"
+                        android:textSize="20sp"
+                        android:paddingHorizontal="20dp"
+                        android:textStyle="bold"
+                        />
+
+                    <TextView
+                        android:id="@+id/textView7"
+                        android:layout_width="match_parent"
+                        android:layout_height="25dp"
+                        android:text="Navigate between vehicle and driver tabs seamlessly."
+                        android:textAlignment="center"
+                        android:textColor="#064789"
+                        android:autoSizeTextType="uniform"
+                        android:autoSizeMinTextSize="8sp"
+                        android:autoSizeMaxTextSize="11sp"
+                        android:autoSizeStepGranularity="2sp"
+                        android:paddingHorizontal="20dp"
+                        />
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="290dp"
+        android:layout_height="55dp"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="4dp"
+       >
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/textView8"
+            android:layout_width="match_parent"
+            android:layout_marginTop="2dp"
+            android:layout_height="30dp"
+            android:textSize="20sp"
+            android:textColor="#437AA1"
+            android:text="Responsive Interface"
+            android:textAlignment="center"
+            android:paddingHorizontal="20dp"
+            android:textStyle="bold"
+    />
+
+        <TextView
+            android:id="@+id/textView9"
+            android:layout_width="match_parent"
+            android:layout_height="25dp"
+            android:text="Access the system from desktop or mobile securely."
+            android:textAlignment="center"
+            android:textColor="#064789"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeMaxTextSize="11sp"
+            android:autoSizeStepGranularity="2sp"
+            android:paddingHorizontal="20dp"
+            />
+
+    </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <Button
+        android:id="@+id/btn1"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#064789"
+        android:text="Get Started"
+        android:layout_margin="24dp"
+        android:background="@drawable/button_border"
+        app:backgroundTint="@null"
+        android:textStyle="bold"
+        android:paddingVertical="10dp"
+       />
+
+
+
+</androidx.appcompat.widget.LinearLayoutCompat>
