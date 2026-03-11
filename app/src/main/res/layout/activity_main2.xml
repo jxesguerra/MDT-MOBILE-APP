@@ -1,19 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+    android:id="@+id/main2"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".MainActivity2"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:paddingTop="24dp"
-    android:paddingBottom="24dp"
     android:background="@color/background_color"
-
     >
-
     <com.google.android.material.card.MaterialCardView
         android:layout_width="300dp"
         android:layout_height="640dp"
@@ -22,8 +16,8 @@
         app:strokeColor="#064789"
         app:strokeWidth="2dp"
         app:cardBackgroundColor="@color/background_color"
-        android:outlineProvider="background">
-
+        android:outlineProvider="background"
+        android:layout_gravity="center">
 
         <androidx.appcompat.widget.LinearLayoutCompat
             android:layout_width="match_parent"
@@ -187,7 +181,7 @@
                 android:gravity="center"
                 android:paddingBottom="10dp">
 
-            <com.google.android.material.button.MaterialButton
+            <Button
                 android:id="@+id/privacy"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -198,17 +192,16 @@
                 android:textAllCaps="false"
                 />
 
-            <Button
-                android:id="@+id/terms"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@android:color/transparent"
-                android:text="Terms &amp; Conditions"
-                android:textColor="#437AA1"
-                android:paddingHorizontal="0dp"
-                android:textSize="12sp"
-                android:textAllCaps="false"
-                 />
+                <Button
+                    android:id="@+id/terms"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:paddingHorizontal="0dp"
+                    android:text="Terms &amp; Conditions"
+                    android:textAllCaps="false"
+                    android:textColor="#437AA1"
+                    android:textSize="12sp" />
             </LinearLayout>
             <TextView
                 android:id="@+id/textView16"
@@ -221,6 +214,45 @@
         </LinearLayout>
         </androidx.appcompat.widget.LinearLayoutCompat>
 
-    </com.google.android.material.card.MaterialCardView>
 
-</androidx.appcompat.widget.LinearLayoutCompat>
+
+    </com.google.android.material.card.MaterialCardView>
+    <FrameLayout
+        android:id="@+id/overlay_terms"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:layout_gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="20dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center">
+            <include layout="@layout/terms_condition"/>
+        </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/overlay_privacy"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:layout_gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="20dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center">
+
+            <include layout="@layout/privacy"/>
+
+        </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
+
+</FrameLayout>
