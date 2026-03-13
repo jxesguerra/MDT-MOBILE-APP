@@ -9,15 +9,28 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.view.animation.AnimationUtils
+import android.view.animation.Animation
+import android.widget.LinearLayout
+import androidx.core.view.updateLayoutParams
 
 class MainActivity2 : AppCompatActivity() {
 
     private lateinit var overlay: FrameLayout
-    private lateinit var overlay2 : FrameLayout
-    private lateinit var termsButton: Button
-    private lateinit var privacyButton : Button
+    private lateinit var privOverlay : FrameLayout
+    private lateinit var contOverlay : FrameLayout
+    private lateinit var faqOverlay : FrameLayout
 
-    private lateinit var closeButton: Button
+    private lateinit var termsButton: Button
+    private lateinit var contButton : Button
+    private lateinit var privacyButton : Button
+    private lateinit var faqButton : LinearLayout
+
+    private lateinit var closeButton : Button
+    private lateinit var privCloseBtn : Button
+    private lateinit var faqCloseBtn : Button
+
+    lateinit var notifvar: View
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,15 +42,35 @@ class MainActivity2 : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(
                 systemBars.left,
-                systemBars.top,
+                0,
                 systemBars.right,
                 systemBars.bottom
             )
+
+            notifvar.updateLayoutParams{
+                height = systemBars.top
+
+            }
+
             insets
         }
         overlay = findViewById(R.id.overlay_terms)
         termsButton = findViewById(R.id.terms)
         closeButton = overlay.findViewById(R.id.back)
+
+        privOverlay = findViewById(R.id.overlay_privacy)
+        privacyButton = findViewById(R.id.privacy)
+        privCloseBtn =  findViewById(R.id.privacyback)
+
+        contOverlay = findViewById(R.id.overlay_contact_support)
+        contButton = findViewById(R.id.contactSupp)
+
+        faqOverlay = findViewById(R.id.overlay_faq_Content)
+        faqButton =findViewById(R.id.fact_Button)
+        faqCloseBtn = findViewById(R.id.faqback)
+
+        notifvar = findViewById(R.id.notifvar)
+
 
         termsButton.setOnClickListener {
             overlay.bringToFront()
@@ -47,27 +80,63 @@ class MainActivity2 : AppCompatActivity() {
             overlay.startAnimation(popupAnim)
         }
 
+        privacyButton.setOnClickListener {
+            privOverlay.bringToFront()
+            privOverlay.visibility=View.VISIBLE
+
+            val popupAnim = AnimationUtils.loadAnimation(this,R.anim.pop_in)
+            privOverlay.startAnimation(popupAnim)
+        }
+
+        faqButton.setOnClickListener {
+            faqOverlay.bringToFront()
+            faqOverlay.visibility=View.VISIBLE
+
+            val popupAnim = AnimationUtils.loadAnimation(this,R.anim.pop_in)
+            faqOverlay.startAnimation(popupAnim)
+        }
+
+
         closeButton.setOnClickListener {
             val fadeOut = AnimationUtils.loadAnimation(this, R.anim.pop_out)
             overlay.startAnimation(fadeOut)
             overlay.visibility = View.GONE
         }
 
-        overlay2 = findViewById(R.id.overlay_privacy)
-        privacyButton = findViewById(R.id.privacy)
-        closeButton =  findViewById(R.id.back)
-
-        privacyButton.setOnClickListener {
-            overlay2.bringToFront()
-            overlay2.visibility=View.VISIBLE
-
-            val popupAnim = AnimationUtils.loadAnimation(this,R.anim.pop_in)
-            overlay2.startAnimation(popupAnim)
-        }
-        closeButton.setOnClickListener {
+        privCloseBtn.setOnClickListener {
             val fadeOut = AnimationUtils.loadAnimation(this, R.anim.pop_out)
-            overlay2.startAnimation(fadeOut)
-            overlay2.visibility = View.GONE
+            privOverlay.startAnimation(fadeOut)
+            privOverlay.visibility = View.GONE
         }
+        faqCloseBtn.setOnClickListener {
+            val fadeOut = AnimationUtils.loadAnimation(this, R.anim.pop_out)
+            faqOverlay.startAnimation(fadeOut)
+            faqOverlay.visibility = View.GONE
+        }
+
+
+
+
+
+        contButton.setOnClickListener {
+            if (contOverlay.visibility != View.VISIBLE) {
+                contOverlay.bringToFront()
+                contOverlay.visibility = View.VISIBLE
+                val popupAnim = AnimationUtils.loadAnimation(this, R.anim.pop_in)
+                contOverlay.startAnimation(popupAnim)
+            } else {
+
+                val fadeOut = AnimationUtils.loadAnimation(this, R.anim.pop_out)
+                fadeOut.setAnimationListener(object : Animation.AnimationListener {
+                    override fun onAnimationStart(animation: Animation?) {}
+                    override fun onAnimationEnd(animation: Animation?) {
+                        contOverlay.visibility = View.GONE
+                    }
+                    override fun onAnimationRepeat(animation: Animation?) {}
+                })
+                contOverlay.startAnimation(fadeOut)
+            }
+        }
+        }
+
     }
-}

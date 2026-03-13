@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/faq_Content"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:background="#40EBF2FA"
+    android:layout_margin="10dp"
+    >
+
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="0dp"
+        android:maxWidth="40dp"
+        android:minWidth="30dp"
+        android:layout_height="match_parent"
+        android:minHeight="640dp"
+        android:maxHeight="740dp"
+        android:layout_margin="20dp"
+        android:layout_marginHorizontal="10dp"
+        app:cardCornerRadius="25dp"
+        app:strokeColor="#064789"
+        app:strokeWidth="2dp"
+        app:cardBackgroundColor="@color/background_color"
+        android:outlineProvider="background"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginLeft="10dp"
+
+        >
+
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_margin="10dp"
+            >
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:layout_gravity="center"
+                android:layout_weight="1">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textSize="25sp"
+                    android:autoSizeMaxTextSize="20sp"
+                    android:autoSizeMinTextSize="15sp"
+                    android:autoSizeStepGranularity="2sp"
+                    android:autoSizeTextType="uniform"
+                    android:text="Frequenlty Asked Questions"
+                    android:maxLines="1"
+                    android:textColor="#064789"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    />
+
+                <Button
+                    android:id="@+id/faqback"
+                    android:layout_width="60dp"
+                    android:layout_height="wrap_content"
+                    android:text="X"
+                    android:background="@android:color/transparent"
+                    android:textColor="#437AA1"
+                    android:textSize="15dp"
+                    android:gravity="end"
+                    />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#BDBDBD"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="10dp"
+                    android:text="Q: How do I reset my password?"
+                    android:textColor="#064789"
+                    android:textStyle="bold"
+                    android:layout_gravity="start"
+                    android:autoSizeMaxTextSize="30dp"
+                    android:autoSizeMinTextSize="15dp"
+                    android:autoSizeStepGranularity="2sp"
+                    android:autoSizeTextType="uniform"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:justificationMode="inter_word"
+                    android:text="A: Click the “Forgot password?” link on the login screen."
+                    android:paddingVertical="10dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="10dp"
+                    android:text="Q: The app won’t load?"
+                    android:textColor="#064789"
+                    android:textStyle="bold"
+                    android:layout_gravity="start"
+                    android:autoSizeMaxTextSize="30dp"
+                    android:autoSizeMinTextSize="15dp"
+                    android:autoSizeStepGranularity="2sp"
+                    android:autoSizeTextType="uniform"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:justificationMode="inter_word"
+                    android:text="A: Check your network connection or try restarting the app."
+                    android:paddingVertical="10dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="10dp"
+                    android:text="Q: Who do I contact for department access?"
+                    android:textColor="#064789"
+                    android:textStyle="bold"
+                    android:layout_gravity="start"
+                    android:autoSizeMaxTextSize="30dp"
+                    android:autoSizeMinTextSize="15dp"
+                    android:autoSizeStepGranularity="2sp"
+                    android:autoSizeTextType="uniform"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:justificationMode="inter_word"
+                    android:text="A: Your department administrator or call our support line."
+                    android:paddingVertical="10dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="10dp"
+                    android:text="Q: Response time of Email Support"
+                    android:textColor="#064789"
+                    android:textStyle="bold"
+                    android:layout_gravity="start"
+                    android:autoSizeMaxTextSize="30dp"
+                    android:autoSizeMinTextSize="15dp"
+                    android:autoSizeStepGranularity="2sp"
+                    android:autoSizeTextType="uniform"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:justificationMode="inter_word"
+                    android:text="A: 4-hours to 3 business days."
+                    android:paddingVertical="10dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="10dp"
+                    android:text="Q: Call Support availability"
+                    android:textColor="#064789"
+                    android:textStyle="bold"
+                    android:layout_gravity="start"
+                    android:autoSizeMaxTextSize="30dp"
+                    android:autoSizeMinTextSize="15dp"
+                    android:autoSizeStepGranularity="2sp"
+                    android:autoSizeTextType="uniform"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:justificationMode="inter_word"
+                    android:text="A: Call Support is available all day."
+                    android:paddingVertical="10dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="10dp"
+                    android:text="Q: Don’t have an account?"
+                    android:textColor="#064789"
+                    android:textStyle="bold"
+                    android:layout_gravity="start"
+                    android:autoSizeMaxTextSize="30dp"
+                    android:autoSizeMinTextSize="15dp"
+                    android:autoSizeStepGranularity="2sp"
+                    android:autoSizeTextType="uniform"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:justificationMode="inter_word"
+                    android:text="A: Call or Email Support for instruction to create an account."
+                    android:paddingVertical="10dp"/>
+
+
+            </LinearLayout>
+
+
+
+
+
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

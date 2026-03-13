@@ -4,8 +4,6 @@
     android:id="@+id/termscandition"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:orientation="vertical"
     android:background="@color/background_color"
     >
 
@@ -35,39 +33,41 @@
             android:layout_height="match_parent"
             android:orientation="vertical"
             android:gravity="center"
-            android:layout_margin="10dp"
+            android:layout_marginHorizontal="15dp"
+            android:layout_marginVertical="15dp"
             >
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:gravity="center"
+                android:gravity="center_vertical"
                 >
 
                 <TextView
-                    android:layout_width="250dp"
-                    android:layout_height="40dp"
-                    android:autoSizeMaxTextSize="40sp"
-                    android:autoSizeMinTextSize="10sp"
-                    android:autoSizeStepGranularity="2sp"
-                    android:autoSizeTextType="uniform"
-                    android:maxWidth="340dp"
-                    android:minWidth="300dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="Terms &amp; Condition"
+                    android:textSize="30sp"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMinTextSize="20sp"
+                    android:autoSizeMaxTextSize="30sp"
+                    android:autoSizeStepGranularity="2sp"
+                    android:layout_marginEnd="16dp"
+                    android:maxLines="1"
+                    android:layout_weight="1"
                     android:textColor="#064789"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"/>
 
                 <Button
                     android:id="@+id/back"
-                    android:layout_width="wrap_content"
+                    android:layout_width="40dp"
                     android:layout_height="wrap_content"
                     android:text="X"
                     android:background="@android:color/transparent"
                     android:textColor="#437AA1"
                     android:textSize="15dp"
-                    android:gravity="end"
-                    android:layout_marginHorizontal="0dp"/>
+                    android:gravity="center_vertical" />
             </LinearLayout>
 
         <ScrollView

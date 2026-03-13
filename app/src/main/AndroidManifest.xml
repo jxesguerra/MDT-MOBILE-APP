@@ -14,8 +14,6 @@
         <activity
             android:name=".MainActivity2"
             android:exported="false" />
-        <activity android:name=".TermsAndCondition"
-            android:exported="false"/>
         <activity
             android:name=".MainActivity"
             android:exported="true">

@@ -4,8 +4,6 @@
     android:id="@+id/privacy"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:orientation="vertical"
     android:background="@color/background_color"
     >
 
@@ -42,32 +40,36 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:gravity="center"
+                android:gravity="center_vertical"
                 >
 
                 <TextView
-                    android:layout_width="250dp"
-                    android:layout_height="40dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textSize="40sp"
                     android:autoSizeMaxTextSize="40sp"
-                    android:autoSizeMinTextSize="10sp"
+                    android:autoSizeMinTextSize="30sp"
                     android:autoSizeStepGranularity="2sp"
                     android:autoSizeTextType="uniform"
-                    android:maxWidth="340dp"
-                    android:minWidth="300dp"
                     android:text="Privacy"
+                    android:maxLines="1"
                     android:textColor="#064789"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:layout_gravity="start"
+                    android:layout_marginEnd="16dp"
+                    />
 
                 <Button
-                    android:id="@+id/back"
-                    android:layout_width="wrap_content"
+                    android:id="@+id/privacyback"
+                    android:layout_width="60dp"
                     android:layout_height="wrap_content"
                     android:text="X"
                     android:background="@android:color/transparent"
                     android:textColor="#437AA1"
                     android:textSize="15dp"
                     android:gravity="end"
-                    android:layout_marginHorizontal="0dp"/>
+                    />
             </LinearLayout>
 
             <ScrollView

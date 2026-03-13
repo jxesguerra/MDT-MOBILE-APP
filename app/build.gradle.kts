@@ -10,6 +10,7 @@ android {
         }
     }
 
+
     defaultConfig {
         applicationId = "com.example.mdt_mobile_app"
         minSdk = 24
@@ -33,6 +34,7 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
 }
 
 dependencies {
