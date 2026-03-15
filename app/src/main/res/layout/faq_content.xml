@@ -87,7 +87,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#BDBDBD"/>
+                    android:background="@color/High_color"/>
 
                 <TextView
                     android:layout_width="match_parent"

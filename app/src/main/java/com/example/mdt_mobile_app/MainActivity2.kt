@@ -15,6 +15,8 @@ import androidx.core.view.updateLayoutParams
 
 class MainActivity2 : AppCompatActivity() {
 
+    private lateinit var mainframe : FrameLayout
+
     private lateinit var overlay: FrameLayout
     private lateinit var privOverlay : FrameLayout
     private lateinit var contOverlay : FrameLayout
@@ -54,6 +56,9 @@ class MainActivity2 : AppCompatActivity() {
 
             insets
         }
+
+        mainframe = findViewById(R.id.mainframe)
+
         overlay = findViewById(R.id.overlay_terms)
         termsButton = findViewById(R.id.terms)
         closeButton = overlay.findViewById(R.id.back)
@@ -115,7 +120,11 @@ class MainActivity2 : AppCompatActivity() {
         }
 
 
-
+        mainframe.setOnClickListener {
+            val fadeOut = AnimationUtils.loadAnimation(this, R.anim.pop_out)
+            contOverlay.startAnimation(fadeOut)
+            contOverlay.visibility = View.GONE
+        }
 
 
         contButton.setOnClickListener {

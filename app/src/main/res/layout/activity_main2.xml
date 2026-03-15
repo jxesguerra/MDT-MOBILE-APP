@@ -23,6 +23,7 @@
         app:layout_constraintTop_toTopOf="parent"/>
 
     <FrameLayout
+        android:id="@+id/mainframe"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_weight="1">
@@ -322,9 +323,7 @@
         android:clickable="true"
         android:focusable="true"
         android:elevation="20dp"
-        android:layout_marginRight="20dp"
-        android:layout_marginLeft="30dp"
-        android:paddingTop="100dp">
+        android:layout_marginHorizontal="20dp">
 
 
             <include layout="@layout/contact_support"/>
