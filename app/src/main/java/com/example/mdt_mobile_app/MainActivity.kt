@@ -1,4 +1,5 @@
 package com.example.mdt_mobile_app
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -8,17 +9,38 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import kotlin.jvm.java
+import androidx.core.view.updateLayoutParams
 
 
 class MainActivity : AppCompatActivity() {
 
     lateinit var btn1: Button
+    lateinit var notifvar: View
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(
+                systemBars.left,
+                0,
+                systemBars.right,
+                systemBars.bottom
+            )
+            notifvar.updateLayoutParams{
+                height = systemBars.top
+
+            }
+
+            insets
+        }
+
         btn1 = findViewById(R.id.btn1)
+        notifvar = findViewById(R.id.notifvar)
 
         btn1.setOnClickListener(object : View.OnClickListener {
             override fun onClick(v: View?) {

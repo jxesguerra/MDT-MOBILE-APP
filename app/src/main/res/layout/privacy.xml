@@ -4,8 +4,6 @@
     android:id="@+id/privacy"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:orientation="vertical"
     android:background="@color/background_color"
     >
 
@@ -42,32 +40,282 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:gravity="center"
+                android:gravity="center_vertical"
                 >
 
                 <TextView
-                    android:layout_width="250dp"
-                    android:layout_height="40dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textSize="40sp"
                     android:autoSizeMaxTextSize="40sp"
-                    android:autoSizeMinTextSize="10sp"
+                    android:autoSizeMinTextSize="30sp"
                     android:autoSizeStepGranularity="2sp"
                     android:autoSizeTextType="uniform"
-                    android:maxWidth="340dp"
-                    android:minWidth="300dp"
                     android:text="Privacy"
+                    android:maxLines="1"
                     android:textColor="#064789"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:layout_gravity="start"
+                    android:layout_marginEnd="16dp"
+                    />
 
                 <Button
-                    android:id="@+id/back"
-                    android:layout_width="wrap_content"
+                    android:id="@+id/privacyback"
+                    android:layout_width="60dp"
                     android:layout_height="wrap_content"
                     android:text="X"
                     android:background="@android:color/transparent"
                     android:textColor="#437AA1"
                     android:textSize="15dp"
                     android:gravity="end"
-                    android:layout_marginHorizontal="0dp"/>
+                    />
+            </LinearLayout>
+
+<!-- English Privacy -->
+            <LinearLayout
+                android:id="@+id/EnglishPrivacy"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <Button
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="English"
+                        android:textStyle="bold"
+                        android:backgroundTint="@color/Button_color"
+                        android:textColor="@color/white"
+                        />
+
+                    <Button
+                        android:id="@+id/privTag"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Tagalog"
+                        android:textStyle="bold"
+                        android:backgroundTint="@color/background_color"
+                        android:textColor="@color/black"
+                        />
+                </LinearLayout>
+
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:layout_marginHorizontal="10dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingVertical="10dp"
+                            android:text="1. Purpose"
+                            android:textColor="#064789"
+                            android:textStyle="bold"
+                            android:layout_gravity="start"
+                            android:autoSizeMaxTextSize="30dp"
+                            android:autoSizeMinTextSize="15dp"
+                            android:autoSizeStepGranularity="2sp"
+                            android:autoSizeTextType="uniform"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:justificationMode="inter_word"
+                            android:text="The purpose of this policy is to explain how the MDT System collects, uses, stores, and shares the personal information of users and recorded individuals."
+                            android:paddingVertical="10dp"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="15dp"
+                            android:text="2. What Information Is Collected"
+                            android:textStyle="bold"
+                            android:textColor="#064789"
+                            android:paddingVertical="10dp"/>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="The MDT System may collect the following: name, date of birth, license number, address, contact details, vehicle plate number, photo of the driver or vehicle (if uploaded), and details of the violation or case history."
+                            android:justificationMode="inter_word"
+                            android:paddingVertical="10dp"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="15dp"
+                            android:text="3. Use of Information"
+                            android:textStyle="bold"
+                            android:textColor="#064789"/>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Data is used for identity verification, ticket processing and case management, report creation, and granting access to authorized users. It is also used for internal analytics and service enhancement."
+                            android:paddingVertical="10dp"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="15dp"
+                            android:text="4. Data Retention"
+                            android:textStyle="bold"
+                            android:textColor="#064789"
+                            android:paddingVertical="10dp"/>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Data will be stored in accordance with local laws and regulations and for the period necessary for operation and auditing. Data that is no longer needed will be securely deleted or anonymized."
+                            android:justificationMode="inter_word"
+                            android:paddingVertical="10dp"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="15dp"
+                            android:text="5. Data Sharing"
+                            android:textStyle="bold"
+                            android:textColor="#064789"
+                            android:paddingVertical="10dp"/>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Data may be shared with authorized agencies (e.g., traffic enforcement, law enforcement) if required by law or for the implementation of regulations. Personal data is not sold to third parties for commercial marketing without consent."
+                            android:justificationMode="inter_word"
+                            android:paddingVertical="10dp"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="15dp"
+                            android:text="6. Security"
+                            android:textStyle="bold"
+                            android:textColor="#064789"
+                            android:paddingVertical="10dp"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="There are technical and organizational controls implemented to protect data (e.g., access control, encryption in transit or storage if available). However, no system is 100% secure; user caution is required in handling their account credentials."
+                            android:justificationMode="inter_word"
+                            android:paddingVertical="10dp" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="15dp"
+                            android:text="7. Rights of the Data Subject"
+                            android:textStyle="bold"
+                            android:textColor="#064789"
+                            android:paddingVertical="10dp"/>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Individuals recorded in the data have the right to request access, clarification, correction, or deletion (if applicable). For any requests, contact the data protection officer or administrator of the MDT System."
+                            android:justificationMode="inter_word"
+                            android:paddingVertical="10dp"/>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+                        <CheckBox
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/card_border"
+                            android:text="I Agree with the"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text=" Privacy Policy"
+                                android:textColor="@color/Button_color"
+                                android:textStyle="bold"/>
+
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:layout_marginHorizontal="10dp"
+                            android:layout_marginVertical="20dp">
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/closePriv"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:cardCornerRadius="20dp">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Close"
+                                    android:background="#FF0000"
+                                    android:paddingHorizontal="20dp"
+                                    android:paddingVertical="10dp"
+                                    android:textColor="@color/white"
+                                    android:textStyle="bold"
+                                    android:textSize="18dp"/>
+                            </com.google.android.material.card.MaterialCardView>
+                            <Button
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textStyle="bold"
+                                android:textColor="@color/white"
+                                android:background="@drawable/button_border"
+                                app:backgroundTint="@null"
+                                android:text="Close and Accept"
+                                android:textSize="15dp"
+                                android:layout_marginHorizontal="10dp"
+                                />
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </ScrollView>
+            </LinearLayout>
+
+<!--Privacy Tagalog-->
+
+        <LinearLayout
+                android:id="@+id/TagalogPriv"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="gone">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                >
+
+                <Button
+                    android:id="@+id/privEnglish"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="English"
+                    android:textStyle="bold"
+                    android:backgroundTint="@color/background_color"
+                    android:textColor="@color/black"
+                    />
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Tagalog"
+                    android:textStyle="bold"
+                    android:backgroundTint="@color/Button_color"
+                    android:textColor="@color/white"
+                    />
             </LinearLayout>
 
             <ScrollView
@@ -85,7 +333,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:paddingVertical="10dp"
-                        android:text="1. Purpose"
+                        android:text="1. Layunin"
                         android:textColor="#064789"
                         android:textStyle="bold"
                         android:layout_gravity="start"
@@ -159,7 +407,7 @@ pagpapabuti ng serbisyo."
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="MMaaaring ibahagi ang data sa mga awtorisadong ahensya (hal. traffic enforcement, law enforcement) kung kinakailangan ng batas o para sa pagpapatupad ng mga regulasyon. Hindi ibinebenta ang personal data sa third parties para sa commercial marketing nang walang pahintulot."
+                        android:text="Maaaring ibahagi ang data sa mga awtorisadong ahensya (hal. traffic enforcement, law enforcement) kung kinakailangan ng batas o para sa pagpapatupad ng mga regulasyon. Hindi ibinebenta ang personal data sa third parties para sa commercial marketing nang walang pahintulot."
                         android:justificationMode="inter_word"
                         android:paddingVertical="10dp"/>
 
@@ -192,10 +440,62 @@ pagpapabuti ng serbisyo."
                         android:text="May karapatan ang mga taong nakatala sa data na humiling ng access, paglilinaw, pagwawasto, o pagtanggal (kung naaangkop). Para sa mga kahilingan, makipag-ugnayan sa data protection officer o administrator ng MDT System."
                         android:justificationMode="inter_word"
                         android:paddingVertical="10dp"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <CheckBox
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/card_border"
+                            android:text="I Agree with the"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=" Privacy Policy"
+                            android:textColor="@color/Button_color"
+                            android:textStyle="bold"/>
+
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layout_marginHorizontal="10dp"
+                        android:layout_marginVertical="20dp">
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/closePrivBtn"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:cardCornerRadius="20dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Close"
+                                android:background="#FF0000"
+                                android:paddingHorizontal="20dp"
+                                android:paddingVertical="10dp"
+                                android:textColor="@color/white"
+                                android:textStyle="bold"
+                                android:textSize="18dp"/>
+                        </com.google.android.material.card.MaterialCardView>
+                        <Button
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textStyle="bold"
+                            android:textColor="@color/white"
+                            android:background="@drawable/button_border"
+                            app:backgroundTint="@null"
+                            android:text="Close and Accept"
+                            android:textSize="15dp"
+                            android:layout_marginHorizontal="10dp"
+                            />
+                    </LinearLayout>
+
                 </LinearLayout>
             </ScrollView>
-
-
+</LinearLayout>
         </androidx.appcompat.widget.LinearLayoutCompat>
 
     </com.google.android.material.card.MaterialCardView>

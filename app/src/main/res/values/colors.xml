@@ -4,4 +4,5 @@
     <color name="white">#FFFFFFFF</color>
     <color name="background_color">#EBF2FA</color>
     <color name="Button_color">#064789</color>
+    <color name="High_color">#437AA1</color>
 </resources>
