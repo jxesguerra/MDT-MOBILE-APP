@@ -8,7 +8,6 @@
     android:layout_height="match_parent"
     tools:context=".LoginPage"
     android:gravity="center"
-    android:orientation="vertical"
     android:paddingTop="24dp"
     android:paddingBottom="24dp"
     android:background="@color/background_color"

@@ -33,7 +33,8 @@ class LoginPage : AppCompatActivity() {
     private lateinit var requestSentCont : FrameLayout
 
 //butons
-    private lateinit var termsButton: Button
+    //private lateinit var termsButton: Button
+    private lateinit var termsButton: ConstraintLayout //ganto yung debugged idk naiyak yung android studio pag hindi ganto
     private lateinit var contButton : Button
     private lateinit var privacyButton : Button
     private lateinit var faqButton : LinearLayout
@@ -65,30 +66,10 @@ class LoginPage : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.login_page)
 
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(
-                systemBars.left,
-                0,
-                systemBars.right,
-                systemBars.bottom
-            )
-
-            notifvar.updateLayoutParams{
-                height = systemBars.top
-
-            }
-
-            insets
-        }
-
-
-
         mainframe = findViewById(R.id.mainframe)
 
         overlay = findViewById(R.id.overlay_terms)
-        termsButton = findViewById(R.id.terms)
+        termsButton = findViewById(R.id.termsCondBtn)
         closeButton = overlay.findViewById(R.id.back)
 
         privOverlay = findViewById(R.id.overlay_privacy)
@@ -96,7 +77,7 @@ class LoginPage : AppCompatActivity() {
         privCloseBtn =  findViewById(R.id.privacyback)
 
         contOverlay = findViewById(R.id.overlay_contact_support)
-        contButton = findViewById(R.id.contactSupp)
+        contButton = findViewById(R.id.contactSuppBtn)
 
         faqOverlay = findViewById(R.id.overlay_faq_Content)
         faqButton =findViewById(R.id.fact_Button)
@@ -116,12 +97,30 @@ class LoginPage : AppCompatActivity() {
         tagTandCContent = findViewById(R.id.TagTermCon)
 
         forgotPass = findViewById(R.id.overlay_forgot_pass)
-        forgotBtn = findViewById(R.id.forgotpass)
+        forgotBtn = findViewById(R.id.frgtPassBtn)
         forgotCloseBtn = findViewById(R.id.forgotback)
         emailBtn = findViewById(R.id.Send_Email)
         requestSentCont = findViewById(R.id.overlay_request)
         done = findViewById(R.id.done)
         requestclose = findViewById(R.id.reqclose)
+
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(
+                systemBars.left,
+                0,
+                systemBars.right,
+                systemBars.bottom
+            )
+
+            notifvar.updateLayoutParams{
+                height = systemBars.top
+
+            }
+
+            insets
+        }
 
 //        animation
         fadeOut = AnimationUtils.loadAnimation(this, R.anim.pop_out)
