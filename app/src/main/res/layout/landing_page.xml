@@ -1,164 +1,214 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:textColor="#EBF2FA"
-    tools:context=".LandingPage"
-    android:paddingTop="24dp"
-    android:paddingBottom="24dp"
-    android:orientation="vertical"
-    android:gravity="center"
     android:background="#EBF2FA"
+    tools:context=".MainActivity"
     >
 
-<ImageView
-    android:layout_width="130dp"
-    android:layout_height="130dp"
-    android:src="@drawable/logo"/>
+    <View
+        android:layout_width="0dp"
+        android:id="@+id/notifvar"
+        android:layout_height="0dp"
+        android:gravity="start"
+        android:background="@color/Button_color"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="40dp"
+
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp">
+
+    <ImageView
+        android:id="@+id/logoImage"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:src="@drawable/logo"
+        android:contentDescription="Logo"
+        android:scaleType="fitCenter"
+        app:layout_constraintWidth_percent="0.4"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
     <TextView
-        android:id="@+id/textView2"
-        android:layout_width="356dp"
-        android:layout_height="156dp"
-        android:layout_centerInParent="true"
-        android:layout_margin="20dp"
-        android:text=" Instant vehicle &amp; \n license data.\n Smarter MDT.\n Faster civil processes."
+
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Instant vehicle &amp; \n license data.\nSmarter MDT.\nFaster civil processes."
         android:textAlignment="center"
         android:textColor="#064789"
-        android:textSize="32sp"
+        android:textSize="24sp"
         android:textStyle="bold"
-        android:visibility="visible"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:gravity="center"
+        android:lineSpacingExtra="4dp"
+        android:layout_marginBottom="16dp"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="18sp"
+        android:autoSizeMaxTextSize="28sp"
+        android:autoSizeStepGranularity="2sp"
         />
 
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingVertical="16dp"
+    android:layout_weight="1">
 
     <androidx.cardview.widget.CardView
-        android:layout_width="290dp"
-        android:layout_height="55dp"
-        app:cardCornerRadius="24dp"
-        app:cardElevation="4dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        app:cardCornerRadius="999dp"
+        app:cardElevation="2dp"
         >
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical">
-        <TextView
-            android:id="@+id/textView4"
-            android:layout_width="match_parent"
-            android:layout_marginTop="2dp"
-            android:layout_height="30dp"
-            android:textSize="20sp"
-            android:textColor="#437AA1"
-            android:text="Smart Ticketing"
-            android:textAlignment="center"
-            android:paddingHorizontal="20dp"
-            android:textStyle="bold"
-           />
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="10dp"
+            android:layout_marginHorizontal="20dp"
+            >
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="30dp"
+                android:autoSizeMaxTextSize="28sp"
+                android:autoSizeMinTextSize="20sp"
+                android:autoSizeStepGranularity="2sp"
+                android:autoSizeTextType="uniform"
+                android:text="Smart Ticketing"
+                android:textAlignment="center"
+                android:textColor="#437AA1"
+                android:textStyle="bold"
+                />
 
         <TextView
-            android:id="@+id/textView5"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:text="Easily create, view, and update traffic violation tickets."
             android:textAlignment="center"
             android:textColor="#064789"
             android:autoSizeTextType="uniform"
-            android:autoSizeMinTextSize="8sp"
-            android:autoSizeMaxTextSize="11sp"
-            android:autoSizeStepGranularity="2sp"
-            android:paddingHorizontal="20dp"
-            />
+            android:autoSizeMinTextSize="11sp"
+            android:autoSizeMaxTextSize="16sp"
+            android:maxLines="1"
+            android:autoSizeStepGranularity="1sp"/>
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>
 
 
-
-
     <androidx.cardview.widget.CardView
-        android:layout_width="290dp"
-        android:layout_height="55dp"
-        android:layout_margin="10dp"
-        app:cardCornerRadius="24dp"
-        app:cardElevation="6dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        app:cardCornerRadius="999dp"
+        app:cardElevation="2dp"
         >
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:padding="10dp"
+                    android:layout_marginHorizontal="20dp">
 
                     <TextView
-                        android:id="@+id/textView6"
                         android:layout_width="match_parent"
-                        android:layout_height="30dp"
-                        android:layout_marginTop="2dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="30dp"
+                        android:autoSizeMaxTextSize="28sp"
+                        android:autoSizeMinTextSize="20sp"
+                        android:autoSizeStepGranularity="2sp"
+                        android:autoSizeTextType="uniform"
                         android:text="User-Friendly Dashboard"
                         android:textAlignment="center"
                         android:textColor="#437AA1"
-                        android:textSize="20sp"
-                        android:paddingHorizontal="20dp"
                         android:textStyle="bold"
                         />
 
                     <TextView
-                        android:id="@+id/textView7"
                         android:layout_width="match_parent"
-                        android:layout_height="25dp"
+                        android:layout_height="wrap_content"
                         android:text="Navigate between vehicle and driver tabs seamlessly."
                         android:textAlignment="center"
                         android:textColor="#064789"
                         android:autoSizeTextType="uniform"
-                        android:autoSizeMinTextSize="8sp"
-                        android:autoSizeMaxTextSize="11sp"
-                        android:autoSizeStepGranularity="2sp"
-                        android:paddingHorizontal="20dp"
+                        android:autoSizeMinTextSize="11sp"
+                        android:autoSizeMaxTextSize="16sp"
+                        android:maxLines="1"
+                        android:autoSizeStepGranularity="1sp"
                         />
 
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-
-
     <androidx.cardview.widget.CardView
-        android:layout_width="290dp"
-        android:layout_height="55dp"
-        app:cardCornerRadius="24dp"
-        app:cardElevation="4dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        app:cardCornerRadius="999dp"
+        app:cardElevation="2dp"
        >
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="10dp"
+        android:layout_marginHorizontal="20dp">
         <TextView
-            android:id="@+id/textView8"
             android:layout_width="match_parent"
-            android:layout_marginTop="2dp"
-            android:layout_height="30dp"
-            android:textSize="20sp"
-            android:textColor="#437AA1"
+            android:layout_height="wrap_content"
+            android:minHeight="30dp"
+            android:autoSizeMaxTextSize="28sp"
+            android:autoSizeMinTextSize="20sp"
+            android:autoSizeStepGranularity="2sp"
+            android:autoSizeTextType="uniform"
             android:text="Responsive Interface"
             android:textAlignment="center"
             android:paddingHorizontal="20dp"
             android:textStyle="bold"
+            android:textColor="#437AA1"
     />
 
         <TextView
             android:id="@+id/textView9"
             android:layout_width="match_parent"
-            android:layout_height="25dp"
+            android:layout_height="wrap_content"
             android:text="Access the system from desktop or mobile securely."
             android:textAlignment="center"
             android:textColor="#064789"
             android:autoSizeTextType="uniform"
-            android:autoSizeMinTextSize="8sp"
-            android:autoSizeMaxTextSize="11sp"
-            android:autoSizeStepGranularity="2sp"
-            android:paddingHorizontal="20dp"
+            android:autoSizeMinTextSize="11sp"
+            android:autoSizeMaxTextSize="16sp"
+            android:maxLines="1"
+            android:autoSizeStepGranularity="1sp"
             />
 
     </LinearLayout>
@@ -166,17 +216,18 @@
 
     <Button
         android:id="@+id/btn1"
-        android:layout_width="200dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:backgroundTint="#064789"
         android:text="Get Started"
-        android:layout_margin="24dp"
         android:background="@drawable/button_border"
         app:backgroundTint="@null"
         android:textStyle="bold"
-        android:paddingVertical="10dp"
-       />
+        android:textSize="16sp"
+        android:paddingHorizontal="40dp"
+        android:paddingVertical="12dp"
+        android:layout_gravity="center"
+        android:layout_marginHorizontal="50dp"/>
 
-
-
-</androidx.appcompat.widget.LinearLayoutCompat>
+    </LinearLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

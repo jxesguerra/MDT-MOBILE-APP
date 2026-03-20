@@ -1,20 +1,232 @@
 package com.example.mdt_mobile_app
 
 import android.os.Bundle
+import android.view.View
+import android.widget.Button
+import android.widget.FrameLayout
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import android.view.animation.AnimationUtils
+import android.view.animation.Animation
+import android.widget.LinearLayout
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.view.updateLayoutParams
 
 class LoginPage : AppCompatActivity() {
+
+//frames
+    private lateinit var mainframe : FrameLayout
+
+    private lateinit var overlay: FrameLayout
+    private lateinit var privOverlay : FrameLayout
+    private lateinit var contOverlay : FrameLayout
+
+    private lateinit var faqOverlay : FrameLayout
+    private lateinit var englishPrivContent : LinearLayout
+    private lateinit var  tagPrivContent : LinearLayout
+
+    private lateinit var tagTandCContent : LinearLayout
+    private lateinit var engTandCContent : LinearLayout
+    private lateinit var forgotPass : FrameLayout
+    private lateinit var requestSentCont : FrameLayout
+
+//butons
+    private lateinit var termsButton: Button
+    private lateinit var contButton : Button
+    private lateinit var privacyButton : Button
+    private lateinit var faqButton : LinearLayout
+    private lateinit var forgotBtn : Button
+    private lateinit var emailBtn : Button
+
+    private lateinit var englishPrivBtn : Button
+    private lateinit var tagalogPrivBtn : Button
+    private lateinit var  engTandCBtn : Button
+    private lateinit var  tagTandCBtn : Button
+
+
+    //    close buttons
+    private lateinit var closeButton : Button
+    private lateinit var privCloseBtn : Button
+    private lateinit var faqCloseBtn : Button
+    private lateinit var forgotCloseBtn : Button
+    private lateinit var done : Button
+    private lateinit var requestclose : Button
+
+
+    lateinit var notifvar: View
+    lateinit var fadeOut: Animation
+    lateinit var popupAnim: Animation
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.login_page)
+
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            v.setPadding(
+                systemBars.left,
+                0,
+                systemBars.right,
+                systemBars.bottom
+            )
+
+            notifvar.updateLayoutParams{
+                height = systemBars.top
+
+            }
+
             insets
         }
+
+
+
+        mainframe = findViewById(R.id.mainframe)
+
+        overlay = findViewById(R.id.overlay_terms)
+        termsButton = findViewById(R.id.terms)
+        closeButton = overlay.findViewById(R.id.back)
+
+        privOverlay = findViewById(R.id.overlay_privacy)
+        privacyButton = findViewById(R.id.privacy)
+        privCloseBtn =  findViewById(R.id.privacyback)
+
+        contOverlay = findViewById(R.id.overlay_contact_support)
+        contButton = findViewById(R.id.contactSupp)
+
+        faqOverlay = findViewById(R.id.overlay_faq_Content)
+        faqButton =findViewById(R.id.fact_Button)
+        faqCloseBtn = findViewById(R.id.faqback)
+
+        notifvar = findViewById(R.id.notifvar)
+
+        englishPrivBtn = findViewById(R.id.privEnglish)
+        englishPrivContent = findViewById(R.id.EnglishPrivacy)
+        engTandCBtn = findViewById(R.id.TandCEnglish)
+        engTandCContent = findViewById(R.id.EngTermCCon)
+
+        tagalogPrivBtn = findViewById(R.id.privTag)
+        tagPrivContent = findViewById(R.id.TagalogPriv)
+
+        tagTandCBtn = findViewById(R.id.TandCTag)
+        tagTandCContent = findViewById(R.id.TagTermCon)
+
+        forgotPass = findViewById(R.id.overlay_forgot_pass)
+        forgotBtn = findViewById(R.id.forgotpass)
+        forgotCloseBtn = findViewById(R.id.forgotback)
+        emailBtn = findViewById(R.id.Send_Email)
+        requestSentCont = findViewById(R.id.overlay_request)
+        done = findViewById(R.id.done)
+        requestclose = findViewById(R.id.reqclose)
+
+//        animation
+        fadeOut = AnimationUtils.loadAnimation(this, R.anim.pop_out)
+        popupAnim = AnimationUtils.loadAnimation(this,R.anim.pop_in)
+
+//        overlays frames vissible
+        termsButton.setOnClickListener {
+            showOverlay(overlay)
+        }
+
+        privacyButton.setOnClickListener {
+           showOverlay(privOverlay)
+        }
+
+        faqButton.setOnClickListener {
+            showOverlay(faqOverlay)
+            hideOverlay(contOverlay)
+        }
+
+        forgotBtn.setOnClickListener {
+            showOverlay(forgotPass)
+        }
+        emailBtn.setOnClickListener {
+            showOverlay(requestSentCont)
+            hideOverlay(forgotPass)
+        }
+
+// close frames
+        closeButton.setOnClickListener {
+            hideOverlay(overlay)
+        }
+
+        privCloseBtn.setOnClickListener {
+            hideOverlay(privOverlay)
+        }
+
+        faqCloseBtn.setOnClickListener {
+            hideOverlay(faqOverlay)
+        }
+
+        forgotCloseBtn.setOnClickListener {
+            hideOverlay(forgotPass)
+        }
+
+        forgotPass.setOnClickListener {
+            hideOverlay(forgotPass)
+        }
+        contOverlay.setOnClickListener {
+            hideOverlay(contOverlay)
+        }
+        done.setOnClickListener {
+            hideOverlay(requestSentCont)
+        }
+        requestclose.setOnClickListener {
+            hideOverlay(requestSentCont)
+        }
+// englis and tagalog contents
+        tagalogPrivBtn.setOnClickListener {
+            tagPrivContent.visibility=View.VISIBLE
+            englishPrivContent.visibility= View.GONE
+        }
+
+        englishPrivBtn.setOnClickListener {
+            englishPrivContent.visibility=View.VISIBLE
+            tagPrivContent.visibility= View.GONE
+        }
+
+        tagTandCBtn.setOnClickListener {
+            tagTandCContent.visibility=View.VISIBLE
+            engTandCContent.visibility= View.GONE
+        }
+
+        engTandCBtn.setOnClickListener {
+            engTandCContent.visibility=View.VISIBLE
+            tagTandCContent.visibility= View.GONE
+
+        }
+
+
+        contButton.setOnClickListener {
+            if (contOverlay.visibility != View.VISIBLE) {
+                showOverlay(contOverlay)
+            } else {
+
+                fadeOut.setAnimationListener(object : Animation.AnimationListener {
+                    override fun onAnimationStart(animation: Animation?) {}
+                    override fun onAnimationEnd(animation: Animation?) {
+                        contOverlay.visibility = View.GONE
+                    }
+                    override fun onAnimationRepeat(animation: Animation?) {}
+                })
+                contOverlay.startAnimation(fadeOut)
+            }
+        }
+        }
+
+    private fun showOverlay(view: View) {
+        view.bringToFront()
+        view.visibility = View.VISIBLE
+        view.startAnimation(popupAnim)
     }
-}
+
+    private fun hideOverlay(view: View) {
+        view.startAnimation(fadeOut)
+        view.visibility = View.GONE
+    }
+
+    }
