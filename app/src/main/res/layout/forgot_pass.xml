@@ -136,7 +136,7 @@
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="20dp">
 
-                <TextView
+                <EditText
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="10dp"
@@ -144,7 +144,8 @@
                     android:autoSizeMinTextSize="10sp"
                     android:autoSizeStepGranularity="2sp"
                     android:autoSizeTextType="uniform"
-                    android:text="Email"
+                    android:background="@android:color/transparent"
+                    android:hint="Email"
                     android:textSize="15sp"/>
 
             </androidx.cardview.widget.CardView>
