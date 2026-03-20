@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity2"
+    tools:context=".LoginPage"
     android:gravity="center"
     android:orientation="vertical"
     android:paddingTop="24dp"
@@ -55,7 +55,7 @@
                     android:layout_height="wrap_content"
                     >
                 <TextView
-                    android:id="@+id/textView3"
+                    android:id="@+id/usrNameText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Username"
@@ -72,7 +72,7 @@
                     >
 
                     <EditText
-                        android:id="@+id/username"
+                        android:id="@+id/usrNameInput"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:background="@android:color/transparent"
@@ -91,7 +91,7 @@
                     android:layout_width="270dp"
                     android:layout_height="wrap_content">
                 <TextView
-                    android:id="@+id/textView10"
+                    android:id="@+id/pwdText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Password"
@@ -108,7 +108,7 @@
                     >
 
                     <EditText
-                        android:id="@+id/password"
+                        android:id="@+id/pwdInput"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:background="@android:color/transparent"
@@ -130,7 +130,7 @@
             android:gravity="center"
             >
             <Button
-                android:id="@+id/forgotpass"
+                android:id="@+id/frgtPassBtn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@android:color/transparent"
@@ -141,7 +141,7 @@
                  />
 
             <Button
-                android:id="@+id/button"
+                android:id="@+id/logInButton"
                 android:layout_width="275dp"
                 android:layout_height="50dp"
                 android:text="Log In"
@@ -158,7 +158,7 @@
                 android:gravity="center">
 
             <TextView
-                android:id="@+id/textView12"
+                android:id="@+id/needHelptext"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@android:color/transparent"
@@ -168,7 +168,7 @@
                 />
 
             <Button
-                android:id="@+id/contactSupp"
+                android:id="@+id/contactSuppBtn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@android:color/transparent"
@@ -188,7 +188,7 @@
                 android:paddingBottom="10dp">
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/privacy"
+                android:id="@+id/privPolicyText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@android:color/transparent"
@@ -199,7 +199,7 @@
                 />
 
             <Button
-                android:id="@+id/terms"
+                android:id="@+id/termsCondBtn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@android:color/transparent"
@@ -211,7 +211,7 @@
                  />
             </LinearLayout>
             <TextView
-                android:id="@+id/textView16"
+                android:id="@+id/cpRightText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="© 2026 Mobile Data Terminal.\nAll Rights Reserved"

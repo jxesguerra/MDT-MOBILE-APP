@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:textColor="#EBF2FA"
-    tools:context=".MainActivity"
+    tools:context=".LandingPage"
     android:paddingTop="24dp"
     android:paddingBottom="24dp"
     android:orientation="vertical"

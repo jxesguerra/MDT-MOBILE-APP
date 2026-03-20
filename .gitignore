@@ -1,0 +1,40 @@
+# Built objects
+bin/
+gen/
+out/
+.gradle/
+build/
+
+# Kotlin-specific
+*.kotlin_module
+
+# Android Studio / IntelliJ files
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+*.iml
+*.ipr
+*.iws
+
+# Local configuration (SDK paths, etc.)
+local.properties
+
+# Secrets and Signing
+# (Uncomment if you want to keep these out of version control)
+# *.jks
+# *.keystore
+# secrets.xml
+
+# Log files
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Captures and Proguard
+captures/
+proguard/
