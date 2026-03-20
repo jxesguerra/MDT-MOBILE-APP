@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/termscandition"
+    android:id="@+id/termscondition"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background_color"
@@ -68,6 +68,257 @@
                     android:textColor="#437AA1"
                     android:textSize="15dp"
                     android:gravity="center_vertical" />
+            </LinearLayout>
+
+<!-- English Content -->
+            <LinearLayout
+                android:id="@+id/EngTermCCon"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <Button
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="English"
+                        android:textStyle="bold"
+                        android:backgroundTint="@color/Button_color"
+                        android:textColor="@color/white"
+                        />
+
+                    <Button
+                        android:id="@+id/TandCTag"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Tagalog"
+                        android:textStyle="bold"
+                        android:backgroundTint="@color/background_color"
+                        android:textColor="@color/black"
+                        />
+                </LinearLayout>
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:layout_marginHorizontal="10dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingVertical="10dp"
+                            android:text="1. Overview"
+                            android:textColor="#064789"
+                            android:textStyle="bold"
+                            android:layout_gravity="start"
+                            android:autoSizeMaxTextSize="30dp"
+                            android:autoSizeMinTextSize="15dp"
+                            android:autoSizeStepGranularity="2sp"
+                            android:autoSizeTextType="uniform"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:justificationMode="inter_word"
+                            android:text="The MDT System (Management of Driver and Traffic system) is an application designed to help authorities manage information on vehicles, drivers, and traffic violation records. Through this system, it is possible to create, view, and update traffic violation tickets and other related records"
+                            android:paddingVertical="10dp"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="15dp"
+                            android:text="2. Data Collection"
+                            android:textStyle="bold"
+                            android:textColor="#064789"
+                            android:paddingVertical="10dp"/>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="The MDT System collects personal and non-personal information necessary to provide services — including names, addresses, license numbers, vehicle information, and details of violations. We safeguard this data and use it solely for the purposes of system operations."
+                            android:justificationMode="inter_word"
+                            android:paddingVertical="10dp"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="15dp"
+                            android:text="3. Use of Information"
+                            android:textStyle="bold"
+                            android:textColor="#064789"/>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="The collected information will be used for:
+\n(a) processing and issuing tickets;
+\n(b) record-keeping and reporting;
+\n(c) law enforcement and coordination with other agencies if necessary; and
+\n(d) analytics for service improvement."
+                            android:justificationMode="inter_word"
+                            android:paddingVertical="10dp"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="15dp"
+                            android:text="4. User Obligations"
+                            android:textStyle="bold"
+                            android:textColor="#064789"
+                            android:paddingVertical="10dp"/>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="As a user, you agree that:
+                            \n(a) you will provide only truthful and accurate information;
+                            \n(b) you will not use the account for illegal activities; and
+                            \n(c) you will comply with policies and laws applicable to the handling of personal information. "
+                            android:justificationMode="inter_word"
+                            android:paddingVertical="10dp"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="15dp"
+                            android:text="5. Limitation of Liability"
+                            android:textStyle="bold"
+                            android:textColor="#064789"
+                            android:paddingVertical="10dp"/>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Although the MDT System strives to protect data, it shall not be liable for unforeseen events that result in the loss or unauthorized access of information, except in cases of gross negligence by the system management."
+                            android:justificationMode="inter_word"
+                            android:paddingVertical="10dp"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="15dp"
+                            android:text="6. Changes in Terms"
+                            android:textStyle="bold"
+                            android:textColor="#064789"
+                            android:paddingVertical="10dp"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="These terms may be updated from time to time. Continued use of the system means you agree to the changes. We will try to notify major changes through a notification or email."
+                            android:justificationMode="inter_word"
+                            android:paddingVertical="10dp"/>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="15dp"
+                            android:text="7. Contact"
+                            android:textStyle="bold"
+                            android:textColor="#064789"
+                            android:paddingVertical="10dp"/>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="For questions about the Terms, contact the system administrator or support team of the MDT System."
+                            android:justificationMode="inter_word"
+                            android:paddingVertical="10dp"/>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+                            <CheckBox
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/card_border"
+                                android:text="I Agree with the"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text=" Privacy Policy"
+                                android:textColor="@color/Button_color"
+                                android:textStyle="bold"/>
+
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:layout_marginHorizontal="10dp"
+                            android:layout_marginVertical="20dp">
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/closeTandCBtn"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:cardCornerRadius="20dp">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Close"
+                                    android:background="#FF0000"
+                                    android:paddingHorizontal="20dp"
+                                    android:paddingVertical="10dp"
+                                    android:textColor="@color/white"
+                                    android:textStyle="bold"
+                                    android:textSize="18dp"/>
+                            </com.google.android.material.card.MaterialCardView>
+                            <Button
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textStyle="bold"
+                                android:textColor="@color/white"
+                                android:background="@drawable/button_border"
+                                app:backgroundTint="@null"
+                                android:text="Close and Accept"
+                                android:textSize="15dp"
+                                android:layout_marginHorizontal="10dp"
+                                />
+                        </LinearLayout>
+                    </LinearLayout>
+                </ScrollView>
+            </LinearLayout>
+
+<!--Tagalog-->
+            <LinearLayout
+                android:id="@+id/TagTermCon"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <Button
+                    android:id="@+id/TandCEnglish"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="English"
+                    android:textStyle="bold"
+                    android:backgroundTint="@color/background_color"
+                    android:textColor="@color/black"
+                    />
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Tagalog"
+                    android:textStyle="bold"
+                    android:backgroundTint="@color/Button_color"
+                    android:textColor="@color/white"
+                    />
             </LinearLayout>
 
         <ScrollView
@@ -140,7 +391,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textSize="15dp"
-                    android:text="4. System Access"
+                    android:text="4. Mga Obligasyon ng User"
                     android:textStyle="bold"
                     android:textColor="#064789"
                     android:paddingVertical="10dp"/>
@@ -148,8 +399,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Bilang gumagamit, sumasang-ayon ka na:
-                    \n(a) ibibigay lamang ang totoo at tumpak na
-                    impormasyon; \n(b) hindi gagamitin ang account para sa ilegal na gawain; at "
+                    \n(a) ibibigay lamang ang totoo at tumpak na impormasyon;
+                    \n(b) hindi gagamitin ang account para sa ilegal na gawain; at
+                    \n(c) susunod sa mga polisiya at batas na aplikable sa paghawak ng personal na impormasyon. "
                     android:justificationMode="inter_word"
                     android:paddingVertical="10dp"/>
 
@@ -172,7 +424,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textSize="15dp"
-                    android:text="6. Pagbabago sa Terms"
+                    android:text="6. Pagbabago sa mga Tuntunin"
                     android:textStyle="bold"
                     android:textColor="#064789"
                     android:paddingVertical="10dp"/>
@@ -187,7 +439,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textSize="15dp"
-                    android:text="7. Contact"
+                    android:text="7. Makipag-ugnayan"
                     android:textStyle="bold"
                     android:textColor="#064789"
                     android:paddingVertical="10dp"/>
@@ -197,9 +449,63 @@
                     android:text="Para sa tanong tungkol sa Terms, makipag-ugnayan sa system administrator o support team ng MDT System."
                     android:justificationMode="inter_word"
                     android:paddingVertical="10dp"/>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <CheckBox
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/card_border"
+                        android:text="I Agree with the"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" Privacy Policy"
+                        android:textColor="@color/Button_color"
+                        android:textStyle="bold"/>
+
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginHorizontal="10dp"
+                    android:layout_marginVertical="20dp">
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/closePrivBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:cardCornerRadius="20dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Close"
+                            android:background="#FF0000"
+                            android:paddingHorizontal="20dp"
+                            android:paddingVertical="10dp"
+                            android:textColor="@color/white"
+                            android:textStyle="bold"
+                            android:textSize="18dp"/>
+                    </com.google.android.material.card.MaterialCardView>
+                    <Button
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textStyle="bold"
+                        android:textColor="@color/white"
+                        android:background="@drawable/button_border"
+                        app:backgroundTint="@null"
+                        android:text="Close and Accept"
+                        android:textSize="15dp"
+                        android:layout_marginHorizontal="10dp"
+                        />
+                </LinearLayout>
             </LinearLayout>
 </ScrollView>
 
+            </LinearLayout>
 
         </androidx.appcompat.widget.LinearLayoutCompat>
 

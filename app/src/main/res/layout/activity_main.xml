@@ -218,7 +218,6 @@
         android:id="@+id/btn1"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:backgroundTint="@null"
         android:text="Get Started"
         android:background="@drawable/button_border"
         app:backgroundTint="@null"

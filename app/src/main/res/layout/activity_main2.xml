@@ -317,16 +317,15 @@
     <FrameLayout
         android:id="@+id/overlay_contact_support"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:visibility="gone"
         android:layout_gravity="center"
         android:clickable="true"
         android:focusable="true"
         android:elevation="20dp"
-        android:layout_marginHorizontal="20dp">
+        android:background="#80EBF2FA">
 
-
-            <include layout="@layout/contact_support"/>
+    <include layout="@layout/contact_support"/>
 
     </FrameLayout>
 
@@ -347,6 +346,42 @@
 
 
     </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/overlay_forgot_pass"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:layout_gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="20dp"
+            android:background="#80EBF2FA">
+
+
+
+            <include layout="@layout/forgot_pass"/>
+
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/overlay_request"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:layout_gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="20dp"
+            android:background="#80EBF2FA">
+
+
+
+            <include layout="@layout/requestsent"/>
+
+
+        </FrameLayout>
 
 
 </FrameLayout>
