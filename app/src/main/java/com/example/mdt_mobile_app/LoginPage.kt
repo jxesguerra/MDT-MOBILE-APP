@@ -72,7 +72,7 @@ class LoginPage : AppCompatActivity() {
         closeButton = overlay.findViewById(R.id.back)
 
         privOverlay = findViewById(R.id.overlay_privacy)
-        privacyButton = findViewById(R.id.privacy)
+        privacyButton = findViewById(R.id.privPolicyText)
         privCloseBtn =  findViewById(R.id.privacyback)
 
         contOverlay = findViewById(R.id.overlay_contact_support)
@@ -104,7 +104,7 @@ class LoginPage : AppCompatActivity() {
         requestclose = findViewById(R.id.reqclose)
 
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main2)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(
                 systemBars.left,
