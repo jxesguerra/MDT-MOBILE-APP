@@ -16,7 +16,7 @@ import androidx.core.view.updateLayoutParams
 
 class LoginPage : AppCompatActivity() {
 
-//frames
+    //frames
     private lateinit var mainframe : FrameLayout
 
     private lateinit var overlay: FrameLayout
@@ -32,9 +32,8 @@ class LoginPage : AppCompatActivity() {
     private lateinit var forgotPass : FrameLayout
     private lateinit var requestSentCont : FrameLayout
 
-//butons
-    //private lateinit var termsButton: Button
-    private lateinit var termsButton: ConstraintLayout //ganto yung debugged idk naiyak yung android studio pag hindi ganto
+    //butons
+    private lateinit var termsButton: Button
     private lateinit var contButton : Button
     private lateinit var privacyButton : Button
     private lateinit var faqButton : LinearLayout
