@@ -191,7 +191,7 @@
                 android:layout_height="wrap_content">
 
             <Button
-                android:id="@+id/button"
+                android:id="@+id/login_button"
                 android:layout_width="275dp"
                 android:layout_height="50dp"
                 android:layout_weight="1"
@@ -212,18 +212,6 @@
                 android:textColor="#437AA1"
                 android:textSize="14sp"
                  />
-
-            <Button
-                android:id="@+id/logInButton"
-                android:layout_width="275dp"
-                android:layout_height="50dp"
-                android:text="Log In"
-                android:layout_margin="24dp"
-                android:background="@drawable/button_border"
-                app:backgroundTint="@null"
-                android:textStyle="bold"
-                android:paddingVertical="10dp"
-                />
 
 
             <LinearLayout
