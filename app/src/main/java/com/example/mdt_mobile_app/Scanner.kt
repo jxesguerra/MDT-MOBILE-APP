@@ -3,6 +3,7 @@ package com.example.mdt_mobile_app
 import android.Manifest
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import java.io.*
@@ -11,11 +12,13 @@ import java.text.SimpleDateFormat
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
+import android.provider.Telephony
 import android.text.method.ScrollingMovementMethod
 import android.view.View
 import android.widget.ImageView
 import android.widget.Button
 import android.widget.ImageButton
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -45,6 +48,7 @@ class Scanner : AppCompatActivity() {
     private lateinit var takePictureLauncher: ActivityResultLauncher<Uri>
 
     lateinit var notifvar: View
+    lateinit var home : LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
@@ -61,6 +65,7 @@ class Scanner : AppCompatActivity() {
         resultText = findViewById(R.id.resultText)
         copyTextBtn = findViewById(R.id.copyTextBtn)
         notifvar = findViewById(R.id.notifvar)
+        home = findViewById(R.id.Home)
 
         val header = findViewById<View>(R.id.header)
         val burger = header.findViewById<ImageButton>(R.id.burgerMenu)
@@ -73,6 +78,8 @@ class Scanner : AppCompatActivity() {
         bg.setOnClickListener {
             Burger.closeMenu(menu, bg)
         }
+
+        InsideDrawersHelper.setup(this)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.scanner)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())

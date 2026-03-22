@@ -1,5 +1,6 @@
 package com.example.mdt_mobile_app
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -44,6 +45,8 @@ class LoginPage : AppCompatActivity() {
     private lateinit var tagalogPrivBtn : Button
     private lateinit var  engTandCBtn : Button
     private lateinit var  tagTandCBtn : Button
+
+    private lateinit var loginBtn : Button
 
 
     //    close buttons
@@ -102,6 +105,8 @@ class LoginPage : AppCompatActivity() {
         requestSentCont = findViewById(R.id.overlay_request)
         done = findViewById(R.id.done)
         requestclose = findViewById(R.id.reqclose)
+
+        loginBtn = findViewById(R.id.loginbutton)
 
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main2)) { v, insets ->
@@ -198,6 +203,16 @@ class LoginPage : AppCompatActivity() {
 
         }
 
+        loginBtn.setOnClickListener(object : View.OnClickListener{
+            @Override
+            override fun onClick(view: View?){
+                val intent = Intent(this@LoginPage , MainActivity ::class.java )
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                overridePendingTransition(R.anim.pop_in, R.anim.pop_out)
+                startActivity(intent)
+            }
+        })
+
 
         contButton.setOnClickListener {
             if (contOverlay.visibility != View.VISIBLE) {
@@ -214,6 +229,7 @@ class LoginPage : AppCompatActivity() {
                 contOverlay.startAnimation(fadeOut)
             }
         }
+
         }
 
     private fun showOverlay(view: View) {

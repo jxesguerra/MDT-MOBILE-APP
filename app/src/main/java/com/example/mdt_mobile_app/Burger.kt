@@ -11,6 +11,7 @@ object Burger {
 
     private var isMenuOpen = false
 
+
 //    animation slide
     fun toggleMenu(menu: NavigationView, burger: ImageButton, Bg: View? = null) {
         if (!isMenuOpen) {

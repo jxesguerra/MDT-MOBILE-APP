@@ -1,35 +1,26 @@
 package com.example.mdt_mobile_app
 
-import android.os.Bundle
-import android.view.View
+import android.content.Intent
+import android.widget.Button
+import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updateLayoutParams
 
-class InsideDrawers : AppCompatActivity() {
-    lateinit var notifvar: View
+object InsideDrawersHelper {   // new name
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.drawer_buttons)
+    fun setup(activity: AppCompatActivity) {
+        val logout = activity.findViewById<Button>(R.id.btnLogout)
+        val homeBtn = activity.findViewById<LinearLayout>(R.id.Home)
 
-        notifvar = findViewById(R.id.notifvar)
+        logout?.setOnClickListener {
+            val intent = Intent(activity, LoginPage::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            activity.startActivity(intent)
+        }
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.drawer_buttons)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(
-                systemBars.left,
-                0,
-                systemBars.right,
-                systemBars.bottom
-            )
-            notifvar.updateLayoutParams {
-                height = systemBars.top
-
-            }
-
-            insets
+        homeBtn?.setOnClickListener {
+            val intent = Intent(activity, MainActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            activity.startActivity(intent)
         }
     }
 }

@@ -19,7 +19,7 @@
         android:theme="@style/Theme.Mdt_mobile_app">
         <activity
             android:name=".LoginPage"
-            android:exported="false"
+            android:exported="true"
             android:screenOrientation="portrait"/>
         <activity
             android:name=".LandingPage"
@@ -29,15 +29,17 @@
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
+
             </intent-filter>
         </activity>
-        <activity
-            android:name=".InsideDrawers"
-            android:exported="false"/>
 
         <activity
             android:name=".Scanner"
-            android:exported="false"/>
+            android:exported="true"/>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"/>
 
         <provider
             android:authorities="${applicationId}.provider"
