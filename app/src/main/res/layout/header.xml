@@ -6,11 +6,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:fitsSystemWindows="true">
 
-    <View
-        android:id="@+id/notifvar"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:background="@color/shadow_color"/>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -45,31 +40,6 @@
             android:background="@drawable/linear_shadow"
             app:layout_constraintTop_toBottomOf="@id/toolbar"/>
 
-        <!-- Side menu -->
-        <View
-            android:id="@+id/Bg"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:background="#80000000"
-            android:visibility="gone"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
-
-        <com.google.android.material.navigation.NavigationView
-            android:id="@+id/sideMenu"
-            android:layout_width="280dp"
-            android:layout_height="0dp"
-            android:translationX="280dp"
-            android:background="@color/white"
-            android:fitsSystemWindows="true"
-            app:layout_constraintTop_toBottomOf="@id/shadow"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
-            <include layout="@layout/drawer_buttons"/>
-        </com.google.android.material.navigation.NavigationView>
-
         <!-- Profile row -->
         <LinearLayout
             android:id="@+id/profileRow"
@@ -77,6 +47,7 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:paddingTop="5dp"
+            android:background="@color/background_color"
             app:layout_constraintTop_toBottomOf="@id/shadow"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -117,6 +88,33 @@
                 android:src="@drawable/hamburger"
                 app:drawableTint="#064789"/>
         </LinearLayout>
+
+
+        <!-- Side menu -->
+        <View
+            android:id="@+id/Bg"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="#80000000"
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <com.google.android.material.navigation.NavigationView
+            android:id="@+id/sideMenu"
+            android:layout_width="280dp"
+            android:layout_height="0dp"
+            android:translationX="280dp"
+            android:background="@color/white"
+            android:fitsSystemWindows="true"
+            app:layout_constraintTop_toBottomOf="@id/shadow"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+            <include layout="@layout/drawer_buttons"/>
+        </com.google.android.material.navigation.NavigationView>
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

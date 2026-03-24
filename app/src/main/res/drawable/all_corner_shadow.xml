@@ -2,10 +2,10 @@
 
     <gradient
         android:type="radial"
-        android:startColor="@color/shadow_color"
+        android:startColor="@color/High_color"
         android:endColor="@color/background_color"
         android:centerX="0.5"
         android:centerY="0.5"
-        android:gradientRadius="300dp"/>
+        android:gradientRadius="200dp"/>
 
 </shape>

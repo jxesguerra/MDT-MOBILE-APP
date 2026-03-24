@@ -17,6 +17,7 @@ import android.text.method.ScrollingMovementMethod
 import android.view.View
 import android.widget.ImageView
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -49,6 +50,7 @@ class Scanner : AppCompatActivity() {
 
     lateinit var notifvar: View
     lateinit var home : LinearLayout
+    lateinit var search : Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
@@ -66,11 +68,32 @@ class Scanner : AppCompatActivity() {
         copyTextBtn = findViewById(R.id.copyTextBtn)
         notifvar = findViewById(R.id.notifvar)
         home = findViewById(R.id.Home)
+        search = findViewById(R.id.search)
 
         val header = findViewById<View>(R.id.header)
         val burger = header.findViewById<ImageButton>(R.id.burgerMenu)
         val menu = header.findViewById<NavigationView>(R.id.sideMenu)
         val bg = header.findViewById<View>(R.id.Bg)
+
+        search.setOnClickListener {
+            val input = resultText.text.toString().lowercase().trim()
+
+            when {
+                input.contains("license") -> {
+                    val intent = Intent(this, License::class.java)
+                    startActivity(intent)
+                }
+
+                input.contains("plate") || input.contains("car") -> {
+                    val intent = Intent(this, Plate_Num::class.java)
+                    startActivity(intent)
+                }
+
+                else -> {
+                    resultText.error = "Invalid input (try 'license' or 'plate')"
+                }
+            }
+        }
 
         burger.setOnClickListener {
             Burger.toggleMenu(menu, burger,  bg)
@@ -96,9 +119,6 @@ class Scanner : AppCompatActivity() {
             }
             insets
         }
-
-
-
 
         requestPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
             if (isGranted) {
@@ -165,4 +185,5 @@ class Scanner : AppCompatActivity() {
         }
 
     }
+
 }

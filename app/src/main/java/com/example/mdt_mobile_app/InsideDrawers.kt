@@ -4,8 +4,9 @@ import android.content.Intent
 import android.widget.Button
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
+import android.view.View
 
-object InsideDrawersHelper {   // new name
+object InsideDrawersHelper {
 
     fun setup(activity: AppCompatActivity) {
         val logout = activity.findViewById<Button>(R.id.btnLogout)
@@ -21,6 +22,8 @@ object InsideDrawersHelper {   // new name
             val intent = Intent(activity, MainActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             activity.startActivity(intent)
+
         }
     }
+
 }

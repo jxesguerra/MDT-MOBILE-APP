@@ -20,6 +20,7 @@
         <activity
             android:name=".LoginPage"
             android:exported="true"
+            android:windowSoftInputMode="adjustPan|stateHidden"
             android:screenOrientation="portrait"/>
         <activity
             android:name=".LandingPage"
@@ -35,10 +36,21 @@
 
         <activity
             android:name=".Scanner"
+            android:windowSoftInputMode="adjustPan|stateHidden"
+            android:screenOrientation="portrait"
+            android:exported="true"/>
+        <activity
+            android:name=".License"
+            android:screenOrientation="portrait"
+            android:exported="true"/>
+        <activity
+            android:name=".Plate_Num"
+            android:screenOrientation="portrait"
             android:exported="true"/>
 
         <activity
             android:name=".MainActivity"
+            android:screenOrientation="portrait"
             android:exported="true"/>
 
         <provider
