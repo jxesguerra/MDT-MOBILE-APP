@@ -1,6 +1,7 @@
 package com.example.mdt_mobile_app
 
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.View
 import android.view.animation.AnimationUtils
@@ -19,7 +20,7 @@ import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
 
 class MainActivity : AppCompatActivity() {
-
+    private lateinit var sharedPreferences: SharedPreferences
     private lateinit var plateNum : LinearLayout
 
     private lateinit var license : LinearLayout
@@ -36,6 +37,13 @@ class MainActivity : AppCompatActivity() {
         insetsController.isAppearanceLightNavigationBars = true
 
         setContentView(R.layout.activity_main)
+        sharedPreferences = getSharedPreferences("com.example.mdt_mobile_app", MODE_PRIVATE)
+
+        if(sharedPreferences.getString("loginStatus", "false").equals("false")){
+            startActivity(Intent(applicationContext, LoginPage::class.java))
+            finish()
+        }
+
         plateNum = findViewById(R.id.plateBtn)
         license = findViewById(R.id.licenseBtn)
         notifvar = findViewById(R.id.notifvar)
