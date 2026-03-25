@@ -130,7 +130,7 @@ class LoginPage : AppCompatActivity() {
         fadeOut = AnimationUtils.loadAnimation(this, R.anim.pop_out)
         popupAnim = AnimationUtils.loadAnimation(this,R.anim.pop_in)
 
-//        overlays frames vissible
+//        overlays frames visible
         termsButton.setOnClickListener {
             showOverlay(overlay)
         }
