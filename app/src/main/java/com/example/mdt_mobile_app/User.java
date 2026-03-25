@@ -2,6 +2,11 @@ package com.example.mdt_mobile_app;
 
 public class User {
     private String name, email, password;
+    User( String email, String password){
+
+        this.email = email;
+        this.password = password;
+    }
     User(String name, String email, String password){
         this.name = name;
         this.email = email;

@@ -1,0 +1,277 @@
+package com.example.mdt_mobile_app
+
+import android.Manifest
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.ContentValues
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.Environment
+import android.provider.MediaStore
+import android.provider.Telephony
+import android.text.method.ScrollingMovementMethod
+import android.util.Log
+import android.view.View
+import android.widget.Button
+import android.widget.FrameLayout
+import android.widget.ImageButton
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.camera.core.*
+import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.camera.view.PreviewView
+import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.updateLayoutParams
+import com.google.android.material.navigation.NavigationView
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import java.io.*
+import java.text.SimpleDateFormat
+import java.util.*
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+
+
+class Scanner : AppCompatActivity() {
+
+    private lateinit var cameraImage: ImageView
+    private lateinit var resultText: TextView
+    private var currentPhotoPath: String? = null
+    private lateinit var requestPermissionLauncher: ActivityResultLauncher<String>
+
+    lateinit var notifvar: View
+    lateinit var home : LinearLayout
+    lateinit var search : Button
+
+    private var recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+    private lateinit var cameraExecutor: ExecutorService
+
+    // CameraX Use Cases
+    private var imageCapture: ImageCapture? = null
+    private var isDetected = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.scan_frame)
+
+        cameraExecutor = Executors.newSingleThreadExecutor()
+
+        window.navigationBarColor = ContextCompat.getColor(this, R.color.background_color)
+        val insetsController = WindowInsetsControllerCompat(window, window.decorView)
+        insetsController.isAppearanceLightNavigationBars = true
+
+        cameraImage = findViewById(R.id.cameraImage)
+        resultText = findViewById(R.id.resultText)
+        notifvar = findViewById(R.id.notifvar)
+        home = findViewById(R.id.Home)
+        search = findViewById(R.id.search)
+        val previewView: PreviewView = findViewById(R.id.previewView)
+        val header = findViewById<View>(R.id.header)
+        val burger = header.findViewById<ImageButton>(R.id.burgerMenu)
+        val menu = header.findViewById<NavigationView>(R.id.sideMenu)
+        val bg = header.findViewById<View>(R.id.Bg)
+
+        search.setOnClickListener {
+            val input = resultText.text.toString().trim()
+
+            when {
+                input.contains("license", ignoreCase = true) || input.contains("N04-15-004570", ignoreCase = true) -> {
+                    val intent = Intent(this, License::class.java)
+                    startActivity(intent)
+                }
+
+                input.contains("plate") || input.contains("car") -> {
+                    val intent = Intent(this, Plate_Num::class.java)
+                    startActivity(intent)
+                }
+
+                else -> {
+                    resultText.error = "Invalid input (try 'license' or 'plate')"
+                }
+            }
+        }
+
+        // Tap to Capture Logic on Screen
+        previewView.setOnClickListener {
+            takePhotoAndSave()
+        }
+        burger.setOnClickListener {
+            Burger.toggleMenu(menu, burger,  bg)
+        }
+        bg.setOnClickListener {
+            Burger.closeMenu(menu, bg)
+        }
+
+        InsideDrawersHelper.setup(this)
+
+        // UI Padding Setup
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.drawer_layout)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(
+                systemBars.left,
+                0,
+                systemBars.right,
+                0
+            )
+
+            notifvar.updateLayoutParams {
+                height = systemBars.top
+            }
+            insets
+        }
+
+        requestPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
+            if (isGranted) {
+                startCamera() // Start the live feed!
+            } else {
+                Toast.makeText(this, "Camera permission denied", Toast.LENGTH_SHORT).show()
+            }
+        }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            startCamera()
+        } else {
+            requestPermissionLauncher.launch(Manifest.permission.CAMERA)
+        }
+
+    }
+
+
+    private fun startCamera() {
+        val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
+
+        cameraProviderFuture.addListener({
+            val cameraProvider = cameraProviderFuture.get()
+
+            // Preview Setup
+            val preview = Preview.Builder().build().also {
+                it.setSurfaceProvider(findViewById<PreviewView>(R.id.previewView).surfaceProvider)
+            }
+
+            // Image Capture Setup (For saving to gallery)
+            imageCapture = ImageCapture.Builder()
+                .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+                .build()
+
+            // Real-time scanning Setup
+            val imageAnalysis = ImageAnalysis.Builder()
+                .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+                .build()
+                .also {
+                    it.setAnalyzer(cameraExecutor) { imageProxy ->
+                        processImageProxy(imageProxy)
+                    }
+                }
+
+            try {
+                cameraProvider.unbindAll()
+                // Lock-in all three: Preview, Analysis (OCR), and Capture (Tap-to-save)
+                cameraProvider.bindToLifecycle(
+                    this,
+                    CameraSelector.DEFAULT_BACK_CAMERA,
+                    preview,
+                    imageAnalysis,
+                    imageCapture
+                )
+            } catch (e: Exception) {
+                Log.e("Scanner", "Binding failed", e)
+            }
+        }, ContextCompat.getMainExecutor(this))
+    }
+
+    @androidx.annotation.OptIn(androidx.camera.core.ExperimentalGetImage::class)
+    private fun processImageProxy(imageProxy: ImageProxy) {
+        if (isDetected) {
+            imageProxy.close()
+            return
+        }
+
+        val fullBitmap = imageProxy.toBitmap()
+
+        // 8:5 Bounding Box Math
+        val cropWidth = (fullBitmap.width * 0.85).toInt()
+        val cropHeight = (cropWidth * 5) / 8
+        val startX = (fullBitmap.width - cropWidth) / 2
+        val startY = (fullBitmap.height - cropHeight) / 2
+
+        try {
+            val croppedBitmap = Bitmap.createBitmap(fullBitmap, startX, startY, cropWidth, cropHeight)
+            val image = InputImage.fromBitmap(croppedBitmap, 0)
+
+            recognizer.process(image)
+                .addOnSuccessListener { visionText ->
+                    // Forgiving Regex for LTO format
+                    val licenseRegex = Regex("[A-Z][A-Z0-9]{2}-[A-Z0-9]{2}-[A-Z0-9]{6}")
+                    val match = licenseRegex.find(visionText.text)
+
+                    if (match != null) {
+                        isDetected = true
+                        var cleanedResult = match.value
+                            .replace("O", "0")
+                            .replace("I", "1")
+                            .replace("S", "5")
+
+                        runOnUiThread {
+                            resultText.text = cleanedResult
+                            resultText.setTextColor(android.graphics.Color.BLACK)
+                        }
+                    }
+                }
+                .addOnCompleteListener {
+                    imageProxy.close()
+                }
+        } catch (e: Exception) {
+            imageProxy.close()
+        }
+    }
+    private fun takePhotoAndSave() {
+        val imageCapture = imageCapture ?: return
+
+        // Setup file metadata for Gallery
+        val name = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(System.currentTimeMillis())
+        val contentValues = ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME, "LTO_Capture_$name")
+            put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg")
+            if (Build.VERSION.SDK_INT > Build.VERSION_CODES.P) {
+                put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/LTO-Scanner")
+            }
+        }
+
+        val outputOptions = ImageCapture.OutputFileOptions
+            .Builder(contentResolver, MediaStore.Images.Media.EXTERNAL_CONTENT_URI, contentValues)
+            .build()
+
+        // Shutter
+        imageCapture.takePicture(
+            outputOptions,
+            ContextCompat.getMainExecutor(this),
+            object : ImageCapture.OnImageSavedCallback {
+                override fun onImageSaved(output: ImageCapture.OutputFileResults) {
+                    Toast.makeText(baseContext, "License photo saved to Gallery", Toast.LENGTH_SHORT).show()
+                }
+                override fun onError(exc: ImageCaptureException) {
+                    Log.e("Scanner", "Photo capture failed: ${exc.message}", exc)
+                }
+            }
+        )
+    }
+
+}

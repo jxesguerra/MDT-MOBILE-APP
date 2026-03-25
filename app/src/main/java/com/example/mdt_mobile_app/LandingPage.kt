@@ -44,6 +44,7 @@ class LandingPage : AppCompatActivity() {
         btn1.setOnClickListener(object : View.OnClickListener {
             override fun onClick(v: View?) {
                 val intent = Intent(this@LandingPage, LoginPage::class.java)
+                overridePendingTransition(R.anim.pop_in, R.anim.pop_out)
                 startActivity(intent)
             }
         })

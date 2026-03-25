@@ -1,5 +1,7 @@
 package com.example.mdt_mobile_app
 
+import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -10,12 +12,27 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.view.animation.AnimationUtils
 import android.view.animation.Animation
+import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.Toast
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.updateLayoutParams
+import okhttp3.ResponseBody
+import org.json.JSONException
+import org.json.JSONObject
+import retrofit2.Call
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.Callback
+import retrofit2.Response
+
 
 class LoginPage : AppCompatActivity() {
-
+    // login handler
+    private lateinit var sharedPreferences: SharedPreferences
+    private lateinit var editor: SharedPreferences.Editor
+    private lateinit var emailInput: EditText
+    private lateinit var pwdInput: EditText
     //frames
     private lateinit var mainframe : FrameLayout
 
@@ -45,6 +62,8 @@ class LoginPage : AppCompatActivity() {
     private lateinit var  engTandCBtn : Button
     private lateinit var  tagTandCBtn : Button
 
+    private lateinit var loginBtn : Button
+
 
     //    close buttons
     private lateinit var closeButton : Button
@@ -64,6 +83,11 @@ class LoginPage : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.login_page)
+        sharedPreferences = getSharedPreferences("com.example.mdt_mobile_app", MODE_PRIVATE)
+        editor = sharedPreferences.edit()
+
+        emailInput = findViewById(R.id.emailInput)
+        pwdInput = findViewById(R.id.pwdInput)
 
         mainframe = findViewById(R.id.mainframe)
 
@@ -103,7 +127,7 @@ class LoginPage : AppCompatActivity() {
         done = findViewById(R.id.done)
         requestclose = findViewById(R.id.reqclose)
 
-
+        loginBtn = findViewById(R.id.loginbutton)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main2)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(
@@ -125,7 +149,7 @@ class LoginPage : AppCompatActivity() {
         fadeOut = AnimationUtils.loadAnimation(this, R.anim.pop_out)
         popupAnim = AnimationUtils.loadAnimation(this,R.anim.pop_in)
 
-//        overlays frames vissible
+//        overlays frames visible
         termsButton.setOnClickListener {
             showOverlay(overlay)
         }
@@ -198,6 +222,16 @@ class LoginPage : AppCompatActivity() {
 
         }
 
+        loginBtn.setOnClickListener(object : View.OnClickListener{
+            @Override
+            override fun onClick(view: View?){
+                loginUser()
+            }
+        })
+//        if(sharedPreferences.getString("loginStatus", "false").equals("true")){
+//            startActivity(Intent(applicationContext, MainActivity::class.java))
+//            finish()
+//        } this is for auto login boi
 
         contButton.setOnClickListener {
             if (contOverlay.visibility != View.VISIBLE) {
@@ -214,8 +248,72 @@ class LoginPage : AppCompatActivity() {
                 contOverlay.startAnimation(fadeOut)
             }
         }
-        }
 
+        }
+    private fun loginUser() {
+        lateinit var email: String
+        lateinit var password: String
+
+        email = emailInput.getText().toString().trim()
+        password = pwdInput.getText().toString().trim()
+
+        if (email.isEmpty()){
+            Toast.makeText(getApplicationContext(),
+                            "Please enter your email",
+                            Toast.LENGTH_SHORT).show()
+            return
+        }
+        val retrofit = Retrofit.Builder()
+            .baseUrl("http://192.168.254.117:8000/")
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+        val apiService = retrofit.create(ApiService::class.java)
+        val user = User(email, password)
+        val call: Call<ResponseBody> = apiService.postLogin(user)
+        call.enqueue(object : Callback<ResponseBody> {
+            override fun onResponse(call: Call<ResponseBody>, response: Response<ResponseBody>) {
+                android.util.Log.d("Res", response.toString())
+                if (response.isSuccessful && response.body() != null) {
+                    // Success! Handle the response
+                    val rawResponse = response.body()?.string()
+                    try {
+                        val jsonObject = JSONObject(rawResponse)
+                        val jsonObjectData = jsonObject.getJSONObject("data")
+                        val jsonObjectUser = jsonObjectData.getJSONObject("user")
+                        val tokenAuth = jsonObjectData.getString("token")
+                        val name = jsonObjectUser.getString("first_name")
+                        val email = jsonObjectUser.getString("email")
+                        val status = jsonObject.getString("status")
+
+                        editor.putString("token", tokenAuth)
+                        editor.putString("name", name)
+                        editor.putString("email", email)
+                        editor.putString("loginStatus", "true")
+                        editor.apply()
+                        val intent = Intent(this@LoginPage, MainActivity::class.java)
+                        startActivity(intent)
+                        finish()
+
+                    } catch (e: JSONException) {
+                        throw RuntimeException(e)
+                    }
+
+                } else {
+                    // Server error (e.g., 404 or 500)
+                    Toast.makeText(getApplicationContext(),
+                                    "Login Failed, Please try again later",
+                                    Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            override fun onFailure(call: Call<ResponseBody>, t: Throwable) {
+                // Network error (e.g., no internet or wrong IP)
+                Toast.makeText(getApplicationContext(),
+                    "Network Error: " + t.localizedMessage,
+                    Toast.LENGTH_SHORT).show()
+            }
+        })
+    }
     private fun showOverlay(view: View) {
         view.bringToFront()
         view.visibility = View.VISIBLE
