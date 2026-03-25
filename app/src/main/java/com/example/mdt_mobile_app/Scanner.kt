@@ -124,10 +124,18 @@ class Scanner : AppCompatActivity() {
         InsideDrawersHelper.setup(this)
 
         // UI Padding Setup
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.scanner)) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.drawer_layout)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom)
-            notifvar.updateLayoutParams { height = systemBars.top }
+            v.setPadding(
+                systemBars.left,
+                0,
+                systemBars.right,
+                0
+            )
+
+            notifvar.updateLayoutParams {
+                height = systemBars.top
+            }
             insets
         }
 
