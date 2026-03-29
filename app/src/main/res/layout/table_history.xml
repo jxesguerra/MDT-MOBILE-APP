@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/drawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="120dp">
+
+        <LinearLayout
+            android:layout_width="220dp"
+            android:layout_height="40dp"
+            android:layout_gravity="end"
+            android:layout_margin="10dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/search_bg"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@android:drawable/ic_menu_search"
+                app:tint="@color/black"
+                />
+
+            <EditText
+                android:id="@+id/searchInput"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:hint="Search"
+                android:textSize="14sp"
+                android:background="@android:color/transparent"
+                android:paddingStart="8dp"/>
+        </LinearLayout>
+
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:padding="12dp"
+            android:scrollbars="vertical">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="8dp"
+                app:cardUseCompatPadding="true"
+                app:cardBackgroundColor="@color/background_color">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="6dp"
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="2dp"
+                    app:strokeWidth="2dp"
+                    app:strokeColor="@color/black"
+                    app:cardBackgroundColor="@color/white">
+
+                    <TableLayout
+                        android:id="@+id/historyTable"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:stretchColumns="*"
+                        >
+
+                        <TableRow>
+                            <TextView style="@style/tableHeader"
+                                android:text="Reference No."
+                                android:gravity="center"/>
+
+                            <TextView style="@style/tableHeader"
+                                android:text="Place"
+                                android:gravity="center"/>
+
+                            <TextView style="@style/tableHeader"
+                                android:text="Date"
+                                android:gravity="center"/>
+                        </TableRow>
+
+                        <TableRow>
+                            <TextView style="@style/tableCell" android:text="12345"/>
+                            <TextView style="@style/tableCell" android:text="Manila"/>
+                            <TextView style="@style/tableCell" android:text="03/24/2026"/>
+                        </TableRow>
+
+                    </TableLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </androidx.cardview.widget.CardView>
+
+        </ScrollView>
+
+        <Button
+            android:layout_width="250dp"
+            android:layout_height="60dp"
+            android:layout_gravity="center"
+            android:text=" HOME"
+            android:textSize="18sp"
+            android:textColor="@color/white"
+            android:background="@drawable/button_border"
+            android:drawableStart="@android:drawable/ic_menu_view"
+            android:layout_marginBottom="16dp"/>
+
+    </LinearLayout>
+
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/sideMenu"
+        android:layout_width="280dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:background="@color/white"
+        android:fitsSystemWindows="true">
+        <include layout="@layout/drawer_buttons"/>
+    </com.google.android.material.navigation.NavigationView>
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/header"/>
+
+</FrameLayout>
