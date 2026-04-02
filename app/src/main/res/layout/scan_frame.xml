@@ -15,7 +15,7 @@
         android:id="@+id/notifvar"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:background="@color/shadow_color"/>
+        android:background="@color/High_color"/>
 
     <FrameLayout
         android:id="@+id/main"

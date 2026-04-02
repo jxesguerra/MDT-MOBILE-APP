@@ -124,7 +124,7 @@ class Scanner : AppCompatActivity() {
         InsideDrawersHelper.setup(this)
 
         // UI Padding Setup
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.drawer_layout)) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.scanner)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(
                 systemBars.left,
