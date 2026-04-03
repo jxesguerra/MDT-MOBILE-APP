@@ -17,8 +17,10 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.updateLayoutParams
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
+import android.content.SharedPreferences
 
 class MainActivity : AppCompatActivity() {
+    private lateinit var sharedPreferences: SharedPreferences
 
     private lateinit var plateNum : LinearLayout
 
@@ -36,6 +38,14 @@ class MainActivity : AppCompatActivity() {
         insetsController.isAppearanceLightNavigationBars = true
 
         setContentView(R.layout.activity_main)
+
+        sharedPreferences = getSharedPreferences("com.example.mdt_mobile_app", MODE_PRIVATE)
+
+        if(sharedPreferences.getString("loginStatus", "false").equals("false")){
+            startActivity(Intent(applicationContext, LoginPage::class.java))
+            finish()
+        }
+
         plateNum = findViewById(R.id.plateBtn)
         license = findViewById(R.id.licenseBtn)
         notifvar = findViewById(R.id.notifvar)

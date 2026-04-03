@@ -14,48 +14,65 @@ import android.view.animation.Animation
 import android.widget.LinearLayout
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.updateLayoutParams
+import okhttp3.ResponseBody
+import org.json.JSONException
+import org.json.JSONObject
+import retrofit2.Call
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.Callback
+import retrofit2.Response
+import android.widget.EditText
+import android.widget.Toast
+import android.content.SharedPreferences
 
 class LoginPage : AppCompatActivity() {
 
+    // login handler
+    private lateinit var sharedPreferences: SharedPreferences
+    private lateinit var editor: SharedPreferences.Editor
+    private lateinit var emailInput: EditText
+    private lateinit var pwdInput: EditText
+
     //frames
-    private lateinit var mainframe : FrameLayout
+    private lateinit var mainframe: FrameLayout
 
     private lateinit var overlay: FrameLayout
-    private lateinit var privOverlay : FrameLayout
-    private lateinit var contOverlay : FrameLayout
+    private lateinit var privOverlay: FrameLayout
+    private lateinit var contOverlay: FrameLayout
 
-    private lateinit var faqOverlay : FrameLayout
-    private lateinit var englishPrivContent : LinearLayout
-    private lateinit var  tagPrivContent : LinearLayout
+    private lateinit var faqOverlay: FrameLayout
+    private lateinit var englishPrivContent: LinearLayout
+    private lateinit var tagPrivContent: LinearLayout
 
-    private lateinit var tagTandCContent : LinearLayout
-    private lateinit var engTandCContent : LinearLayout
-    private lateinit var forgotPass : FrameLayout
-    private lateinit var requestSentCont : FrameLayout
+    private lateinit var tagTandCContent: LinearLayout
+    private lateinit var engTandCContent: LinearLayout
+    private lateinit var forgotPass: FrameLayout
+    private lateinit var requestSentCont: FrameLayout
 
-    //butons
+    //buttons
     private lateinit var termsButton: Button
-    private lateinit var contButton : Button
-    private lateinit var privacyButton : Button
-    private lateinit var faqButton : LinearLayout
-    private lateinit var forgotBtn : Button
-    private lateinit var emailBtn : Button
+    private lateinit var contButton: Button
+    private lateinit var privacyButton: Button
+    private lateinit var faqButton: LinearLayout
+    private lateinit var forgotBtn: Button
+    private lateinit var emailBtn: Button
 
-    private lateinit var englishPrivBtn : Button
-    private lateinit var tagalogPrivBtn : Button
-    private lateinit var  engTandCBtn : Button
-    private lateinit var  tagTandCBtn : Button
+    private lateinit var englishPrivBtn: Button
+    private lateinit var tagalogPrivBtn: Button
+    private lateinit var engTandCBtn: Button
+    private lateinit var tagTandCBtn: Button
 
-    private lateinit var loginBtn : Button
+    private lateinit var loginBtn: Button
 
 
     //    close buttons
-    private lateinit var closeButton : Button
-    private lateinit var privCloseBtn : Button
-    private lateinit var faqCloseBtn : Button
-    private lateinit var forgotCloseBtn : Button
-    private lateinit var done : Button
-    private lateinit var requestclose : Button
+    private lateinit var closeButton: Button
+    private lateinit var privCloseBtn: Button
+    private lateinit var faqCloseBtn: Button
+    private lateinit var forgotCloseBtn: Button
+    private lateinit var done: Button
+    private lateinit var requestclose: Button
 
 
     lateinit var notifvar: View
@@ -68,6 +85,12 @@ class LoginPage : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.login_page)
 
+        sharedPreferences = getSharedPreferences("com.example.mdt_mobile_app", MODE_PRIVATE)
+        editor = sharedPreferences.edit()
+
+        emailInput = findViewById(R.id.emailInput)
+        pwdInput = findViewById(R.id.pwdInput)
+
         mainframe = findViewById(R.id.mainframe)
 
         overlay = findViewById(R.id.overlay_terms)
@@ -76,13 +99,13 @@ class LoginPage : AppCompatActivity() {
 
         privOverlay = findViewById(R.id.overlay_privacy)
         privacyButton = findViewById(R.id.privPolicyText)
-        privCloseBtn =  findViewById(R.id.privacyback)
+        privCloseBtn = findViewById(R.id.privacyback)
 
         contOverlay = findViewById(R.id.overlay_contact_support)
         contButton = findViewById(R.id.contactSuppBtn)
 
         faqOverlay = findViewById(R.id.overlay_faq_Content)
-        faqButton =findViewById(R.id.fact_Button)
+        faqButton = findViewById(R.id.fact_Button)
         faqCloseBtn = findViewById(R.id.faqback)
 
         notifvar = findViewById(R.id.notifvar)
@@ -118,7 +141,7 @@ class LoginPage : AppCompatActivity() {
                 systemBars.bottom
             )
 
-            notifvar.updateLayoutParams{
+            notifvar.updateLayoutParams {
                 height = systemBars.top
 
             }
@@ -128,9 +151,9 @@ class LoginPage : AppCompatActivity() {
 
 //        animation
         fadeOut = AnimationUtils.loadAnimation(this, R.anim.pop_out)
-        popupAnim = AnimationUtils.loadAnimation(this,R.anim.pop_in)
+        popupAnim = AnimationUtils.loadAnimation(this, R.anim.pop_in)
 
-//        overlays frames vissible
+//        overlays frames visible
         termsButton.setOnClickListener {
             showOverlay(overlay)
         }
@@ -183,35 +206,37 @@ class LoginPage : AppCompatActivity() {
         }
 // englis and tagalog contents
         tagalogPrivBtn.setOnClickListener {
-            tagPrivContent.visibility=View.VISIBLE
-            englishPrivContent.visibility= View.GONE
+            tagPrivContent.visibility = View.VISIBLE
+            englishPrivContent.visibility = View.GONE
         }
 
         englishPrivBtn.setOnClickListener {
-            englishPrivContent.visibility=View.VISIBLE
-            tagPrivContent.visibility= View.GONE
+            englishPrivContent.visibility = View.VISIBLE
+            tagPrivContent.visibility = View.GONE
         }
 
         tagTandCBtn.setOnClickListener {
-            tagTandCContent.visibility=View.VISIBLE
-            engTandCContent.visibility= View.GONE
+            tagTandCContent.visibility = View.VISIBLE
+            engTandCContent.visibility = View.GONE
         }
 
         engTandCBtn.setOnClickListener {
-            engTandCContent.visibility=View.VISIBLE
-            tagTandCContent.visibility= View.GONE
+            engTandCContent.visibility = View.VISIBLE
+            tagTandCContent.visibility = View.GONE
 
         }
 
-        loginBtn.setOnClickListener(object : View.OnClickListener{
+        loginBtn.setOnClickListener(object : View.OnClickListener {
             @Override
-            override fun onClick(view: View?){
-                val intent = Intent(this@LoginPage , MainActivity ::class.java )
-                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                overridePendingTransition(R.anim.pop_in, R.anim.pop_out)
-                startActivity(intent)
+            override fun onClick(view: View?) {
+                loginUser()
             }
         })
+
+//        if(sharedPreferences.getString("loginStatus", "false").equals("true")){
+//            startActivity(Intent(applicationContext, MainActivity::class.java))
+//            finish()
+//        } this is for auto login boi
 
 
         contButton.setOnClickListener {
@@ -224,12 +249,87 @@ class LoginPage : AppCompatActivity() {
                     override fun onAnimationEnd(animation: Animation?) {
                         contOverlay.visibility = View.GONE
                     }
+
                     override fun onAnimationRepeat(animation: Animation?) {}
                 })
                 contOverlay.startAnimation(fadeOut)
             }
         }
+    }
 
+    private fun loginUser() {
+        lateinit var email: String
+        lateinit var password: String
+
+        email = emailInput.getText().toString().trim()
+        password = pwdInput.getText().toString().trim()
+
+        if (email.isEmpty()) {
+            Toast.makeText(
+                getApplicationContext(),
+                "Please enter your email",
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+        val retrofit = Retrofit.Builder()
+            .baseUrl("http://yourIP:8000/") // change to your local ip
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+        val apiService = retrofit.create(ApiService::class.java)
+        val user = User(email, password)
+        val call: Call<ResponseBody> = apiService.postLogin(user)
+        call.enqueue(object : Callback<ResponseBody> {
+            override fun onResponse(call: Call<ResponseBody>, response: Response<ResponseBody>) {
+                android.util.Log.d("Res", response.toString())
+                if (response.isSuccessful && response.body() != null) {
+                    // Success! Handle the response
+                    val rawResponse = response.body()?.string()
+                    try {
+                        val jsonObject = JSONObject(rawResponse)
+                        val jsonObjectData = jsonObject.getJSONObject("data")
+                        val jsonObjectUser = jsonObjectData.getJSONObject("user")
+                        val tokenAuth = jsonObjectData.getString("token")
+                        val name = jsonObjectUser.getString("first_name")
+                        val email = jsonObjectUser.getString("email")
+                        val status = jsonObject.getString("status")
+
+                        editor.putString("token", tokenAuth)
+                        editor.putString("name", name)
+                        editor.putString("email", email)
+                        editor.putString("loginStatus", "true")
+                        editor.apply()
+                        val intent = Intent(this@LoginPage, MainActivity::class.java)
+                        startActivity(intent)
+                        finish()
+
+                    } catch (e: JSONException) {
+                        throw RuntimeException(e)
+                    }
+
+                } else {
+                    // Server error (e.g., 404 or 500)
+                    val errorBody = response.errorBody()?.string()
+                    android.util.Log.e("ServerError", errorBody ?: "No error body")
+
+                    Toast.makeText(applicationContext, "Server Error", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        getApplicationContext(),
+                        "Login Failed, Please try again later",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+
+            override fun onFailure(call: Call<ResponseBody>, t: Throwable) {
+                // Network error (e.g., no internet or wrong IP)
+                Toast.makeText(
+                    getApplicationContext(),
+                    "Network Error: " + t.localizedMessage,
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        })
     }
 
     private fun showOverlay(view: View) {
