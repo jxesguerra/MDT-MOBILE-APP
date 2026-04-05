@@ -51,6 +51,7 @@ import java.util.concurrent.Executors
 
 class Scanner : AppCompatActivity() {
 
+    private var currentScanMode: String = "LICENSE"
     private lateinit var cameraImage: ImageView
     private lateinit var resultText: TextView
     private var currentPhotoPath: String? = null
@@ -72,7 +73,7 @@ class Scanner : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.scan_frame)
-
+        currentScanMode = intent.getStringExtra("SCAN_MODE") ?: "LICENSE"
         cameraExecutor = Executors.newSingleThreadExecutor()
 
         window.navigationBarColor = ContextCompat.getColor(this, R.color.background_color)
@@ -218,20 +219,52 @@ class Scanner : AppCompatActivity() {
 
             recognizer.process(image)
                 .addOnSuccessListener { visionText ->
-                    // Forgiving Regex for LTO format
-                    val licenseRegex = Regex("[A-Z][A-Z0-9]{2}-[A-Z0-9]{2}-[A-Z0-9]{6}")
-                    val match = licenseRegex.find(visionText.text)
+                    val scannedText = visionText.text.uppercase()
 
-                    if (match != null) {
-                        isDetected = true
-                        var cleanedResult = match.value
-                            .replace("O", "0")
-                            .replace("I", "1")
-                            .replace("S", "5")
+                    if (currentScanMode == "LICENSE") {
+                        // --- LICENSE LOGIC ---
+                        val licenseRegex = Regex("[A-Z][A-Z0-9]{2}-[A-Z0-9]{2}-[A-Z0-9]{6}")
+                        val match = licenseRegex.find(scannedText)
 
-                        runOnUiThread {
-                            resultText.text = cleanedResult
-                            resultText.setTextColor(android.graphics.Color.BLACK)
+                        if (match != null) {
+                            isDetected = true
+                            val cleanedResult = match.value
+                                .replace("O", "0")
+                                .replace("I", "1")
+                                .replace("S", "5")
+
+                            runOnUiThread {
+                                resultText.text = cleanedResult
+                                resultText.setTextColor(android.graphics.Color.BLACK)
+                                takePhotoAndSave()
+                            }
+                        }
+
+                    } else if (currentScanMode == "PLATE") {
+                        // --- MULTIPLE PLATE LOGIC ---
+                        val carNew = Regex("\\b[A-Z]{3}[\\s-]?[0-9]{4}")      // ABC 1234 or ABC-1234
+                        val carOld = Regex("\\b[A-Z]{3}[\\s-]?[0-9]{3}")      // ABC 123 or ABC-123
+                        val motoOld = Regex("\\b[A-Z]{2}[\\s-]?[0-9]{4}")     // AB 1234 or AB-1234
+                        val motoNew = Regex("\\b[0-9]{3}[\\s-]?[A-Z]{3}")     // 123 ABC (Some new motorcycles)
+                        val mvFile = Regex("\\b[0-9]{4}[\\s-]?[0-9]{7}")      // e.g. 1301-1234567
+
+                        // Stops searching if it finds a match from the regex patterns
+                        val match = carNew.find(scannedText)
+                            ?: carOld.find(scannedText)
+                            ?: motoOld.find(scannedText)
+                            ?: motoNew.find(scannedText)
+                            ?: mvFile.find(scannedText)
+
+                        if (match != null) {
+                            isDetected = true
+
+                            val cleanedResult = match.value.replace(" ", "-")
+
+                            runOnUiThread {
+                                resultText.text = cleanedResult
+                                resultText.setTextColor(android.graphics.Color.BLACK)
+                                takePhotoAndSave()
+                            }
                         }
                     }
                 }
@@ -246,9 +279,10 @@ class Scanner : AppCompatActivity() {
         val imageCapture = imageCapture ?: return
 
         // Setup file metadata for Gallery
+        val prefix = if (currentScanMode == "PLATE") "LTO_Plate" else "LTO_License"
         val name = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(System.currentTimeMillis())
         val contentValues = ContentValues().apply {
-            put(MediaStore.MediaColumns.DISPLAY_NAME, "LTO_Capture_$name")
+            put(MediaStore.MediaColumns.DISPLAY_NAME, "${prefix}_${name}")
             put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg")
             if (Build.VERSION.SDK_INT > Build.VERSION_CODES.P) {
                 put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/LTO-Scanner")
@@ -265,7 +299,7 @@ class Scanner : AppCompatActivity() {
             ContextCompat.getMainExecutor(this),
             object : ImageCapture.OnImageSavedCallback {
                 override fun onImageSaved(output: ImageCapture.OutputFileResults) {
-                    Toast.makeText(baseContext, "License photo saved to Gallery", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(baseContext, "Photo saved to Gallery", Toast.LENGTH_SHORT).show()
                 }
                 override fun onError(exc: ImageCaptureException) {
                     Log.e("Scanner", "Photo capture failed: ${exc.message}", exc)

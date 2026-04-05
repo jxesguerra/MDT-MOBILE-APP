@@ -82,6 +82,7 @@ class MainActivity : AppCompatActivity() {
         plateNum.setOnClickListener(object : View.OnClickListener {
             override fun onClick(v: View?) {
                 val intent = Intent(this@MainActivity, Scanner::class.java)
+                intent.putExtra("SCAN_MODE","PLATE")
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 startActivity(intent)
             }
@@ -89,6 +90,7 @@ class MainActivity : AppCompatActivity() {
         license.setOnClickListener(object : View.OnClickListener {
             override fun onClick(v: View?) {
                 val intent = Intent(this@MainActivity, Scanner::class.java)
+                intent.putExtra("SCAN_MODE","LICENSE")
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 startActivity(intent)
             }
