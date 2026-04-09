@@ -12,6 +12,9 @@ object InsideDrawersHelper {
         val logout = activity.findViewById<Button>(R.id.btnLogout)
         val homeBtn = activity.findViewById<LinearLayout>(R.id.Home)
         val violationHistoryBtn = activity.findViewById<Button>(R.id.btnViolationHistory)
+        val settings = activity.findViewById<Button>(R.id.btnSettings)
+        val plateNumBtn = activity.findViewById<Button>(R.id.btnPlateNumber)
+        val licenseBtn =activity.findViewById<Button>(R.id.btnLicense)
 
         logout?.setOnClickListener {
             val intent = Intent(activity, LoginPage::class.java)
@@ -28,6 +31,24 @@ object InsideDrawersHelper {
         }
         violationHistoryBtn?.setOnClickListener {
             val intent = Intent(activity, History_table::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            activity.startActivity(intent)
+
+        }
+        settings?.setOnClickListener {
+            val intent = Intent(activity, Settings::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            activity.startActivity(intent)
+
+        }
+        plateNumBtn?.setOnClickListener {
+            val intent = Intent(activity, Scanner::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            activity.startActivity(intent)
+
+        }
+        licenseBtn?.setOnClickListener {
+            val intent = Intent(activity, Scanner::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             activity.startActivity(intent)
 

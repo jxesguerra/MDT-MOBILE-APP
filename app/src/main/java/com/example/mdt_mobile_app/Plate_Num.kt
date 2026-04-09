@@ -1,5 +1,6 @@
 package com.example.mdt_mobile_app;
 
+import android.content.Intent
 import android.os.Bundle;
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -7,6 +8,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
 import android.view.View
+import android.widget.Button
+import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -15,6 +18,10 @@ import com.google.android.material.navigation.NavigationView
 
 class Plate_Num : AppCompatActivity() {
     lateinit var notifvar : View
+
+//    vehicle search
+    lateinit var searchVehicle : EditText
+    lateinit var searchVehicleBtn : Button
 
 //    vehicle Info
     lateinit var status : TextView
@@ -36,6 +43,10 @@ class Plate_Num : AppCompatActivity() {
     lateinit var insuComp : TextView
     lateinit var policyNo : TextView
     lateinit var expiryDate : TextView
+
+// issue Citation Button
+    lateinit var issueCitation : Button
+
     @Override
     override fun onCreate(savedInstanceState:Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,6 +58,10 @@ class Plate_Num : AppCompatActivity() {
         insetsController.isAppearanceLightNavigationBars = true
 
         notifvar = findViewById(R.id.notifvar)
+
+// search Vehicle
+        searchVehicle = findViewById(R.id.VehicleLookupSearch)
+        searchVehicleBtn = findViewById(R.id.VehicleSearch)
 
 //        vehicle info
         status = findViewById(R.id.StatusVehicle)
@@ -67,7 +82,10 @@ class Plate_Num : AppCompatActivity() {
 //        insurance
         insuComp = findViewById(R.id.InsuranceComp)
         policyNo = findViewById(R.id.PolicyNo)
-        expiryDate = findViewById(R.id.ExpiryDate)
+        expiryDate = findViewById(R.id.ExpDate)
+
+//        citation button
+        issueCitation = findViewById(R.id.Issue_Citation)
 
         val header = findViewById<View>(R.id.header)
         val burger = header.findViewById<ImageButton>(R.id.burgerMenu)
@@ -98,7 +116,15 @@ class Plate_Num : AppCompatActivity() {
         }
 
         InsideDrawersHelper.setup(this)
-    }
 
+        issueCitation.setOnClickListener(object : View.OnClickListener {
+            override fun onClick(v: View?) {
+                val intent = Intent(this@Plate_Num, License::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
+            }
+        })
+
+    }
 
 }

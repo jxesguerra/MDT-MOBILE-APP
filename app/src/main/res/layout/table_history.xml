@@ -111,6 +111,7 @@
                                 android:id="@+id/ReferenceNo"
                                 style="@style/tableCell"
                                 android:text="12345"/>
+
                             <TextView
                                 android:id="@+id/Place"
                                 style="@style/tableCell"
@@ -184,6 +185,23 @@
     </LinearLayout>
     </LinearLayout>
 
+    <FrameLayout
+        android:id="@+id/OverlaygenTicketHistory"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:layout_gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="20dp"
+        android:background="#80EBF2FA">
+
+
+
+        <include layout="@layout/general_ticket_history"/>
+
+
+    </FrameLayout>
     <include
         android:id="@+id/header"
         layout="@layout/header"/>

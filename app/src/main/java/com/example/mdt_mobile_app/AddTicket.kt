@@ -41,6 +41,11 @@ class AddTicket : AppCompatActivity() {
 
     lateinit var confirmationNote : EditText
 
+    //    search licens
+
+    lateinit var searchLicenseAddTicket : EditText
+    lateinit var searchLicenseAddTicketBtn : Button
+
 //    Summary
     lateinit var referenceNumSummary : TextView
     lateinit var dateIssuedSummary : TextView
@@ -71,15 +76,20 @@ class AddTicket : AppCompatActivity() {
         notifvar = findViewById(R.id.notifvar)
         proceed = findViewById(R.id.Comfirm)
 
+//        search
+        searchLicenseAddTicket = findViewById(R.id.searchLicenseAddTicket)
+        searchLicenseAddTicketBtn = findViewById(R.id.FindLicenseAddTicket)
 
+//other infos
         proceedOtherInfos = findViewById(R.id.proceedConfirmation)
         overlayOtherInfos = findViewById(R.id.Other_Infos_Overlay)
         overlaySummary = findViewById(R.id.overlay_ticketSum)
 
+//        confirmation place, date , note
         confirmationNote = findViewById(R.id.ConfirmationNote)
         confirmationPlace = findViewById(R.id.ConfirmationPlace)
 
-
+// ticket summary
         referenceNumSummary = findViewById(R.id.Refnum)
         dateIssuedSummary = findViewById(R.id.DateIssued)
         issuedLocationSummary = findViewById(R.id.IssuedLocation)
@@ -87,10 +97,13 @@ class AddTicket : AppCompatActivity() {
         officerIncharge = findViewById(R.id.OfficerIncharge)
         noteSummary = findViewById(R.id.NoteSum)
         proceedFinal = findViewById(R.id.proceedFinal)
-        printBtn = findViewById(R.id.Print)
         proceedAndCancelContainer = findViewById(R.id.ProceedfinalandCancel)
         printExitBtn = findViewById(R.id.Exitprint)
 
+//        printBtn
+        printBtn = findViewById(R.id.Print)
+
+//        close buttons
         cancel = findViewById(R.id.Cancel)
         listCancel = findViewById(R.id.CancelViolationLIst)
         otherInfoCancel = findViewById(R.id.CancelOtherInfo)

@@ -25,6 +25,8 @@ import retrofit2.Response
 import android.widget.EditText
 import android.widget.Toast
 import android.content.SharedPreferences
+import androidx.core.content.ContextCompat
+import androidx.core.view.WindowInsetsControllerCompat
 
 class LoginPage : AppCompatActivity() {
 
@@ -148,6 +150,10 @@ class LoginPage : AppCompatActivity() {
 
             insets
         }
+
+        window.navigationBarColor = ContextCompat.getColor(this, R.color.background_color)
+        val insetsController = WindowInsetsControllerCompat(window, window.decorView)
+        insetsController.isAppearanceLightNavigationBars = true
 
 //        animation
         fadeOut = AnimationUtils.loadAnimation(this, R.anim.pop_out)
@@ -273,7 +279,7 @@ class LoginPage : AppCompatActivity() {
             return
         }
         val retrofit = Retrofit.Builder()
-            .baseUrl("http://yourIP:8000/") // change to your local ip
+            .baseUrl("http://yourIp:8000/") // change to your local ip
             .addConverterFactory(GsonConverterFactory.create())
             .build()
         val apiService = retrofit.create(ApiService::class.java)

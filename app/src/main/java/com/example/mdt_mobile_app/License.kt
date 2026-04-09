@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -18,6 +19,15 @@ import com.google.android.material.navigation.NavigationView
 class License : AppCompatActivity() {
     lateinit var addTicket : Button
     lateinit var notifvar : View
+
+//    search licens
+
+    lateinit var searchLicense : EditText
+    lateinit var searchLicenseBtn : Button
+
+//    ticket Search
+    lateinit var searchTicket : EditText
+    lateinit var searchTicketBtn : Button
 
 //    License Status
     lateinit var licenseStat : TextView
@@ -56,6 +66,14 @@ class License : AppCompatActivity() {
 
         addTicket = findViewById(R.id.AddTicket)
         notifvar = findViewById(R.id.notifvar)
+
+//        searh
+        searchLicense = findViewById(R.id.searchLicense)
+        searchLicenseBtn  = findViewById(R.id.FindLicense)
+
+//        search ticket
+        searchTicket = findViewById(R.id.TicketSearchHolder)
+        searchTicketBtn =findViewById(R.id.searchTicket)
 
 //    license Status
         licenseStat = findViewById(R.id.LicenseStatus)

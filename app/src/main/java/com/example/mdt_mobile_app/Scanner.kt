@@ -100,7 +100,7 @@ class Scanner : AppCompatActivity() {
                     startActivity(intent)
                 }
 
-                input.contains("plate") || input.contains("car") -> {
+                input.contains("plate") || input.contains("car", ignoreCase = true) -> {
                     val intent = Intent(this, Plate_Num::class.java)
                     startActivity(intent)
                 }

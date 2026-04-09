@@ -259,9 +259,10 @@
                                                                     android:id="@+id/LicenseStatus"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:text=""
+                                                                    android:text="Registered"
                                                                     android:textSize="15sp"
-                                                                    android:layout_weight="1"/>
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
 
                                                             </TableRow>
 
@@ -292,9 +293,10 @@
                                                                     android:id="@+id/LicenseNum"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:text=""
+                                                                    android:text="L12-34-5678"
                                                                     android:textSize="15sp"
-                                                                    android:layout_weight="1"/>
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                             <TableRow
@@ -324,9 +326,10 @@
                                                                     android:id="@+id/LicenseType"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:text=""
+                                                                    android:text="Non-Professional"
                                                                     android:textSize="15sp"
-                                                                    android:layout_weight="1"/>
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                             <TableRow
@@ -356,9 +359,10 @@
                                                                     android:id="@+id/IssuedDate"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:text=""
+                                                                    android:text="May-12-2023"
                                                                     android:textSize="15sp"
-                                                                    android:layout_weight="1"/>
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                             <TableRow
@@ -388,9 +392,10 @@
                                                                     android:id="@+id/ExpiryDate"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:text=""
+                                                                    android:text="May-12-2028"
                                                                     android:textSize="15sp"
-                                                                    android:layout_weight="1"/>
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                         </TableLayout>
@@ -490,9 +495,10 @@
                                                                     android:id="@+id/FirstName"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:text=""
+                                                                    android:text="Juan"
                                                                     android:textSize="15sp"
-                                                                    android:layout_weight="1"/>
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
 
                                                             </TableRow>
 
@@ -523,9 +529,10 @@
                                                                     android:id="@+id/MiddleName"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:text=""
+                                                                    android:text="Santos"
                                                                     android:textSize="15sp"
-                                                                    android:layout_weight="1"/>
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
 
 
                                                             </TableRow>
@@ -557,9 +564,10 @@
                                                                     android:id="@+id/LastName"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:text=""
+                                                                    android:text="Dela Cruz"
                                                                     android:textSize="15sp"
-                                                                    android:layout_weight="1"/>
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                             <TableRow
@@ -589,9 +597,10 @@
                                                                     android:id="@+id/Date_Of_Birth"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:text=""
+                                                                    android:text="Male"
                                                                     android:textSize="15sp"
-                                                                    android:layout_weight="1"/>
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                             <TableRow
@@ -621,9 +630,10 @@
                                                                     android:id="@+id/Sex"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:text=""
+                                                                    android:text="Quezon City"
                                                                     android:textSize="15sp"
-                                                                    android:layout_weight="1"/>
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                             <TableRow
@@ -653,9 +663,10 @@
                                                                     android:id="@+id/Address"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:text=""
+                                                                    android:text="Filipino"
                                                                     android:textSize="15sp"
-                                                                    android:layout_weight="1"/>
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                             <TableRow
@@ -685,9 +696,10 @@
                                                                     android:id="@+id/Nationality"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:text=""
+                                                                    android:text="Filipino"
                                                                     android:textSize="15sp"
-                                                                    android:layout_weight="1"/>
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp" />
                                                             </TableRow>
 
                                                             <TableRow
@@ -717,9 +729,10 @@
                                                                     android:id="@+id/Height"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:text=""
+                                                                    android:text="170"
                                                                     android:textSize="15sp"
-                                                                    android:layout_weight="1"/>
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                             <TableRow
@@ -749,9 +762,10 @@
                                                                     android:id="@+id/Weight"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:text=""
+                                                                    android:text="70"
                                                                     android:textSize="15sp"
-                                                                    android:layout_weight="1"/>
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp" />
                                                             </TableRow>
 
                                                             <TableRow
@@ -781,9 +795,10 @@
                                                                     android:id="@+id/EyeColor"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:text=""
+                                                                    android:text="Brown"
                                                                     android:textSize="15sp"
-                                                                    android:layout_weight="1"/>
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                             <TableRow
@@ -813,9 +828,10 @@
                                                                     android:id="@+id/Bloodtype"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:text=""
+                                                                    android:text="O+"
                                                                     android:textSize="15sp"
-                                                                    android:layout_weight="1"/>
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                         </TableLayout>
@@ -921,7 +937,7 @@
                                                                                 android:layout_weight="1">
 
                                                                                 <EditText
-                                                                                    android:id="@+id/resultText"
+                                                                                    android:id="@+id/TicketSearchHolder"
                                                                                     android:layout_width="match_parent"
                                                                                     android:layout_height="match_parent"
                                                                                     android:backgroundTint="@android:color/transparent"
