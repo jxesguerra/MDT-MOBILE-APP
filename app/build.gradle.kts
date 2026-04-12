@@ -38,6 +38,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.google.material)
     val cameraxVersion = "1.5.3"
     implementation(libs.androidx.camera.core)
     implementation(libs.androidx.camera.camera2)
