@@ -27,6 +27,10 @@ import android.widget.Toast
 import android.content.SharedPreferences
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import android.media.MediaPlayer
+import android.os.Looper
+import android.os.Handler
+
 
 class LoginPage : AppCompatActivity() {
 
@@ -51,6 +55,7 @@ class LoginPage : AppCompatActivity() {
     private lateinit var engTandCContent: LinearLayout
     private lateinit var forgotPass: FrameLayout
     private lateinit var requestSentCont: FrameLayout
+
 
     //buttons
     private lateinit var termsButton: Button
@@ -132,6 +137,8 @@ class LoginPage : AppCompatActivity() {
         requestclose = findViewById(R.id.reqclose)
 
         loginBtn = findViewById(R.id.loginbutton)
+
+
 
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main2)) { v, insets ->
@@ -232,6 +239,9 @@ class LoginPage : AppCompatActivity() {
 
         }
 
+
+
+
         loginBtn.setOnClickListener(object : View.OnClickListener {
             @Override
             override fun onClick(view: View?) {
@@ -267,6 +277,8 @@ class LoginPage : AppCompatActivity() {
         lateinit var email: String
         lateinit var password: String
 
+        val loginnotification = findViewById<FrameLayout>(R.id.overlay_login_notification)
+        val mediaPlayer = MediaPlayer.create(this, R.raw.notification_sound)
         email = emailInput.getText().toString().trim()
         password = pwdInput.getText().toString().trim()
 
@@ -279,7 +291,7 @@ class LoginPage : AppCompatActivity() {
             return
         }
         val retrofit = Retrofit.Builder()
-            .baseUrl("http://yourIp:8000/") // change to your local ip
+            .baseUrl("http://your_ip:8080/") // change to your local ip
             .addConverterFactory(GsonConverterFactory.create())
             .build()
         val apiService = retrofit.create(ApiService::class.java)
@@ -305,9 +317,17 @@ class LoginPage : AppCompatActivity() {
                         editor.putString("email", email)
                         editor.putString("loginStatus", "true")
                         editor.apply()
-                        val intent = Intent(this@LoginPage, MainActivity::class.java)
-                        startActivity(intent)
-                        finish()
+
+                        mediaPlayer.start()
+                        showOverlay(loginnotification)
+
+                        Handler(Looper.getMainLooper()).postDelayed({
+
+                            val intent = Intent(this@LoginPage, MainActivity::class.java)
+                            startActivity(intent)
+                            finish()
+
+                        }, 1000)
 
                     } catch (e: JSONException) {
                         throw RuntimeException(e)

@@ -47,7 +47,9 @@ import java.text.SimpleDateFormat
 import java.util.*
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
-
+import android.view.animation.AnimationUtils
+import android.widget.EditText
+import androidx.compose.animation.core.RepeatMode
 
 class Scanner : AppCompatActivity() {
 
@@ -68,6 +70,9 @@ class Scanner : AppCompatActivity() {
     private var imageCapture: ImageCapture? = null
     private var isDetected = false
 
+//    for animation
+    private lateinit var scanner_Content : LinearLayout
+
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
@@ -83,6 +88,7 @@ class Scanner : AppCompatActivity() {
         cameraImage = findViewById(R.id.cameraImage)
         resultText = findViewById(R.id.resultText)
         notifvar = findViewById(R.id.notifvar)
+        scanner_Content =  findViewById(R.id.scanner_Content)
         home = findViewById(R.id.Home)
         search = findViewById(R.id.search)
         val previewView: PreviewView = findViewById(R.id.previewView)
@@ -96,13 +102,21 @@ class Scanner : AppCompatActivity() {
 
             when {
                 input.contains("license", ignoreCase = true) || input.contains("N04-15-004570", ignoreCase = true) -> {
-                    val intent = Intent(this, License::class.java)
+                    val intent = Intent(this, License::class.java).apply{
+                        putExtra("KEY", input)
+                    }
                     startActivity(intent)
+                    overridePendingTransition(0, 0)
+                    finish()
                 }
 
-                input.contains("plate") || input.contains("car", ignoreCase = true) -> {
-                    val intent = Intent(this, Plate_Num::class.java)
+                input.contains("plate", ignoreCase = true) || input.contains("car", ignoreCase = true) -> {
+                    val intent = Intent(this, Plate_Num::class.java).apply{
+                        putExtra("KEY", input)
+                    }
                     startActivity(intent)
+                    overridePendingTransition(0, 0)
+                    finish()
                 }
 
                 else -> {
@@ -131,14 +145,16 @@ class Scanner : AppCompatActivity() {
                 systemBars.left,
                 0,
                 systemBars.right,
-                0
+                systemBars.bottom
             )
 
             notifvar.updateLayoutParams {
                 height = systemBars.top
             }
-            insets
+            WindowInsetsCompat.CONSUMED
         }
+
+
 
         requestPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
             if (isGranted) {
@@ -152,6 +168,34 @@ class Scanner : AppCompatActivity() {
         } else {
             requestPermissionLauncher.launch(Manifest.permission.CAMERA)
         }
+
+        //        animation
+
+        scanner_Content.post {
+            scanner_Content.startAnimation(
+                AnimationUtils.loadAnimation(this, R.anim.pop_in)
+            )
+        }
+
+        //        for press back animation
+        onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+
+                val intent = Intent(this@Scanner, MainActivity::class.java)
+
+                intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+
+                startActivity(intent)
+                finish()
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                    overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, 0, 0)
+                } else {
+                    @Suppress("DEPRECATION")
+                    overridePendingTransition(0, 0)
+                }
+            }
+        })
 
     }
 
@@ -307,5 +351,7 @@ class Scanner : AppCompatActivity() {
             }
         )
     }
+
+
 
 }

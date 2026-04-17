@@ -384,6 +384,23 @@
 
         </FrameLayout>
 
+        <FrameLayout
+            android:id="@+id/overlay_login_notification"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:layout_gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="20dp"
+            android:background="#80EBF2FA">
+
+
+
+            <include layout="@layout/login_notifications"/>
+
+
+        </FrameLayout>
 
 </FrameLayout>
 </androidx.appcompat.widget.LinearLayoutCompat>

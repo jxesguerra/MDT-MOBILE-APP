@@ -3,8 +3,7 @@
     android:id="@+id/header"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:fitsSystemWindows="true">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -30,8 +29,13 @@
                 android:text="Mobile Data Terminal"
                 android:textAlignment="center"
                 android:textColor="@color/white"
+                android:textStyle="bold"
                 android:textSize="32sp"
-                android:textStyle="bold"/>
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="32sp"
+                app:autoSizeStepGranularity="2sp"
+                android:maxLines="1"/>
         </com.google.android.material.appbar.MaterialToolbar>
         <View
             android:id="@+id/shadow"
@@ -100,22 +104,22 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
+            app:layout_constraintEnd_toEndOf="parent"
+            android:fitsSystemWindows="true"/>
 
         <com.google.android.material.navigation.NavigationView
             android:id="@+id/sideMenu"
             android:layout_width="280dp"
             android:layout_height="0dp"
             android:translationX="280dp"
-            android:background="@color/white"
             android:fitsSystemWindows="true"
+            android:background="@color/white"
             app:layout_constraintTop_toBottomOf="@id/shadow"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
             <include layout="@layout/drawer_buttons"/>
         </com.google.android.material.navigation.NavigationView>
-
-
     </androidx.constraintlayout.widget.ConstraintLayout>
+
 
 </FrameLayout>

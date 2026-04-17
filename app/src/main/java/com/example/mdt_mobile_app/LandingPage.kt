@@ -22,7 +22,8 @@ class LandingPage : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.landing_page)
-
+        btn1 = findViewById(R.id.btn1)
+        notifvar = findViewById(R.id.notifvar)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -37,11 +38,10 @@ class LandingPage : AppCompatActivity() {
 
             }
 
-            insets
+            WindowInsetsCompat.CONSUMED
         }
 
-        btn1 = findViewById(R.id.btn1)
-        notifvar = findViewById(R.id.notifvar)
+
 
         btn1.setOnClickListener(object : View.OnClickListener {
             override fun onClick(v: View?) {

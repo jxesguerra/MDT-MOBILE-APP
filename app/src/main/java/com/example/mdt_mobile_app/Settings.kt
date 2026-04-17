@@ -1,5 +1,7 @@
 package com.example.mdt_mobile_app
 
+import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -20,9 +22,13 @@ import androidx.core.view.updateLayoutParams
 import androidx.transition.Visibility
 import com.google.android.material.navigation.NavigationView
 import kotlin.random.Random
+import android.view.animation.AnimationUtils
+import android.widget.LinearLayout
 
 class Settings : AppCompatActivity(), AdapterView.OnItemSelectedListener {
    lateinit var notifvar : View
+
+   lateinit var setting_Content : LinearLayout
 
    lateinit var submittedOverlay : FrameLayout
    lateinit var submissionDoneBtn : Button
@@ -40,6 +46,8 @@ class Settings : AppCompatActivity(), AdapterView.OnItemSelectedListener {
         insetsController.isAppearanceLightNavigationBars = true
 
         notifvar = findViewById(R.id.notifvar)
+
+        setting_Content = findViewById(R.id.setting_Content)
 
         submittedTicketBtn = findViewById(R.id.SubmitedTicketBtn)
         submittedOverlay = findViewById(R.id.OverlayTicketSubmissionSent)
@@ -99,13 +107,13 @@ class Settings : AppCompatActivity(), AdapterView.OnItemSelectedListener {
                 systemBars.left,
                 0,
                 systemBars.right,
-                0
+                systemBars.bottom
             )
 
             notifvar.updateLayoutParams {
                 height = systemBars.top
             }
-            insets
+            WindowInsetsCompat.CONSUMED
         }
 
         submittedTicketBtn.setOnClickListener {
@@ -118,6 +126,33 @@ class Settings : AppCompatActivity(), AdapterView.OnItemSelectedListener {
         submissionCloseBtn.setOnClickListener {
             submittedOverlay.visibility = View.GONE
         }
+// animation
+       setting_Content.post {
+            setting_Content.startAnimation(
+                AnimationUtils.loadAnimation(this, R.anim.pop_in)
+            )
+        }
+
+        //        for press back animation
+        onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+
+                    val intent = Intent(this@Settings, MainActivity::class.java)
+
+                    intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+
+                    startActivity(intent)
+                    finish()
+
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                        overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, 0, 0)
+                    } else {
+                        @Suppress("DEPRECATION")
+                        overridePendingTransition(0, 0)
+                    }
+                }
+        })
+
     }
 
 

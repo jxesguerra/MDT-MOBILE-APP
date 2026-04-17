@@ -5,6 +5,7 @@ import android.icu.util.Calendar
 import android.os.Bundle
 import android.view.View
 import android.view.ViewOverlay
+import android.view.animation.AnimationUtils
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
@@ -26,6 +27,7 @@ import kotlin.random.Random
 
 class AddTicket : AppCompatActivity() {
     lateinit var notifvar : View
+    lateinit var addTicket_Content : LinearLayout
     lateinit var proceed : Button
     lateinit var proceedOtherInfos : Button
     lateinit var proceedFinal : Button
@@ -75,6 +77,7 @@ class AddTicket : AppCompatActivity() {
 
         notifvar = findViewById(R.id.notifvar)
         proceed = findViewById(R.id.Comfirm)
+        addTicket_Content = findViewById(R.id.AddTicket_Content)
 
 //        search
         searchLicenseAddTicket = findViewById(R.id.searchLicenseAddTicket)
@@ -161,13 +164,13 @@ class AddTicket : AppCompatActivity() {
                 systemBars.left,
                 0,
                 systemBars.right,
-                0
+                systemBars.bottom
             )
 
             notifvar.updateLayoutParams {
                 height = systemBars.top
             }
-            insets
+            WindowInsetsCompat.CONSUMED
         }
 
         burger.setOnClickListener {
@@ -244,6 +247,12 @@ class AddTicket : AppCompatActivity() {
             proceedAndCancelContainer.visibility = View.VISIBLE
             printExitBtn.visibility = View.GONE
             printBtn.visibility = View.GONE
+        }
+//animation
+        addTicket_Content.post {
+            addTicket_Content.startAnimation(
+                AnimationUtils.loadAnimation(this, R.anim.pop_in)
+            )
         }
 
     }

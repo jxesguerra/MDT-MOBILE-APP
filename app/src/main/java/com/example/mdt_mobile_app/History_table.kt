@@ -1,10 +1,13 @@
 package com.example.mdt_mobile_app
 
+import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageButton
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -14,10 +17,12 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.updateLayoutParams
 import com.google.android.material.navigation.NavigationView
+import android.view.animation.AnimationUtils
 
 class History_table : AppCompatActivity() {
 
     lateinit var notifvar: View
+    lateinit var tableHistory_Content : LinearLayout
 
     lateinit var referencenum : TextView
     lateinit var place : TextView
@@ -32,6 +37,8 @@ class History_table : AppCompatActivity() {
         setContentView(R.layout.table_history)
 
         notifvar = findViewById(R.id.notifvar)
+
+        tableHistory_Content = findViewById(R.id.tablehistory_Content)
 
         overlay_GenTicket_History = findViewById(R.id.OverlaygenTicketHistory)
         referencenum = findViewById(R.id.ReferenceNo)
@@ -60,13 +67,13 @@ class History_table : AppCompatActivity() {
                 systemBars.left,
                 0,
                 systemBars.right,
-                0
+                systemBars.bottom
             )
 
             notifvar.updateLayoutParams {
                 height = systemBars.top
             }
-            insets
+            WindowInsetsCompat.CONSUMED
         }
         window.navigationBarColor = ContextCompat.getColor(this, R.color.background_color)
         val insetsController = WindowInsetsControllerCompat(window, window.decorView)
@@ -77,6 +84,33 @@ class History_table : AppCompatActivity() {
         }
         extGenViewTicketHistory.setOnClickListener {
             overlay_GenTicket_History.visibility = View.GONE
+        }
+
+        //        for press back animation
+        onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+
+                val intent = Intent(this@History_table, MainActivity::class.java)
+
+                intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+
+                startActivity(intent)
+                finish()
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                    overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, 0, 0)
+                } else {
+                    @Suppress("DEPRECATION")
+                    overridePendingTransition(0, 0)
+                }
+            }
+        })
+//        animation
+
+        tableHistory_Content.post {
+            tableHistory_Content.startAnimation(
+                AnimationUtils.loadAnimation(this, R.anim.pop_in)
+            )
         }
     }
 }

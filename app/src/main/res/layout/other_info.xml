@@ -204,7 +204,7 @@
                                       android:id="@+id/ConfirmationNote"
                                       android:layout_width="wrap_content"
                                       android:layout_height="wrap_content"
-                                      android:hint="Notes or other penalties"
+                                      android:hint="Officer Notes"
                                       android:textStyle="bold"
                                       android:textColor="@color/black"
                                       android:layout_margin="10dp"

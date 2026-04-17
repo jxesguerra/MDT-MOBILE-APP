@@ -1,6 +1,7 @@
 package com.example.mdt_mobile_app;
 
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle;
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -11,16 +12,21 @@ import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.google.android.material.navigation.NavigationView
+import android.view.animation.AnimationUtils
 
 class Plate_Num : AppCompatActivity() {
     lateinit var notifvar : View
 
+    lateinit var vehicleLookupContent : LinearLayout
+
 //    vehicle search
-    lateinit var searchVehicle : EditText
+    lateinit var searchVehicle : TextView
     lateinit var searchVehicleBtn : Button
 
 //    vehicle Info
@@ -52,12 +58,13 @@ class Plate_Num : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.vehicle_lookup)
-
         window.navigationBarColor = ContextCompat.getColor(this, R.color.background_color)
         val insetsController = WindowInsetsControllerCompat(window, window.decorView)
         insetsController.isAppearanceLightNavigationBars = true
 
         notifvar = findViewById(R.id.notifvar)
+
+        vehicleLookupContent = findViewById(R.id.vehicle_lookupContent)
 
 // search Vehicle
         searchVehicle = findViewById(R.id.VehicleLookupSearch)
@@ -92,6 +99,9 @@ class Plate_Num : AppCompatActivity() {
         val menu = header.findViewById<NavigationView>(R.id.sideMenu)
         val bg = header.findViewById<View>(R.id.Bg)
 
+        //        PRINTING THE CONTENT IN SEARCH
+        val receivedText = intent.getStringExtra("KEY")
+        searchVehicle.text = receivedText
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.vehicle_lookup)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -99,13 +109,21 @@ class Plate_Num : AppCompatActivity() {
                 systemBars.left,
                 0,
                 systemBars.right,
-                0
+                systemBars.bottom
             )
 
             notifvar.updateLayoutParams {
                 height = systemBars.top
             }
-            insets
+            WindowInsetsCompat.CONSUMED
+        }
+
+//        for animation
+
+        vehicleLookupContent.post {
+            vehicleLookupContent.startAnimation(
+                AnimationUtils.loadAnimation(this, R.anim.pop_in)
+            )
         }
 
         burger.setOnClickListener {
@@ -122,6 +140,37 @@ class Plate_Num : AppCompatActivity() {
                 val intent = Intent(this@Plate_Num, License::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 startActivity(intent)
+                overridePendingTransition(0, 0)
+            }
+        })
+
+        //        for press back animation
+        onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+
+                val intent = Intent(this@Plate_Num, MainActivity::class.java)
+
+                intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+
+                startActivity(intent)
+                finish()
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                    overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, 0, 0)
+                } else {
+                    @Suppress("DEPRECATION")
+                    overridePendingTransition(0, 0)
+                }
+            }
+        })
+
+        searchVehicleBtn.setOnClickListener(object : View.OnClickListener {
+            override fun onClick(v: View?) {
+                val intent = Intent(this@Plate_Num, Scanner::class.java)
+                intent.putExtra("SCAN_MODE","LICENSE")
+                startActivity(intent)
+                overridePendingTransition(0, 0)
+                finish()
             }
         })
 

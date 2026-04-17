@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/vehicle_lookup"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#EBF2FA"
-    android:fitsSystemWindows="true"
+    android:orientation="vertical"
     >
 
     <View
@@ -15,17 +15,26 @@
         android:layout_height="0dp"
         android:background="@color/High_color"/>
 
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+
     <LinearLayout
+        android:id="@+id/vehicle_lookupContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_gravity="center"
-        android:layout_marginTop="100dp">
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="145dp"/>
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="584dp"
+            android:layout_height="match_parent"
             android:orientation="vertical"
-            android:paddingBottom="50dp"
             >
 
             <LinearLayout
@@ -68,7 +77,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1">
 
-                                    <EditText
+                                    <TextView
                                         android:id="@+id/VehicleLookupSearch"
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
@@ -808,4 +817,22 @@
         android:id="@+id/header"
         layout="@layout/header"
         />
-</FrameLayout>
+        <FrameLayout
+            android:id="@+id/overlay_logout_notification"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:layout_gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="20dp"
+            android:background="#80EBF2FA">
+
+
+
+            <include layout="@layout/logout_notification"/>
+
+
+        </FrameLayout>
+    </FrameLayout>
+</LinearLayout>
