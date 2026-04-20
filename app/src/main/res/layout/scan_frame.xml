@@ -97,6 +97,7 @@
                                     app:layout_constraintStart_toStartOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
                                     app:layout_constraintWidth_percent="0.85"
+                                    android:padding="10dp"
                                     android:alpha="0.50"/>
 
                             </androidx.constraintlayout.widget.ConstraintLayout>

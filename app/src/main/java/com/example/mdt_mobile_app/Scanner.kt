@@ -97,6 +97,13 @@ class Scanner : AppCompatActivity() {
         val menu = header.findViewById<NavigationView>(R.id.sideMenu)
         val bg = header.findViewById<View>(R.id.Bg)
 
+        if (currentScanMode == "PLATE") {
+            // Change this to whatever you named your plate XML file
+            cameraImage.setImageResource(R.drawable.scanner_bracket_plate)
+        } else if (currentScanMode == "LICENSE") {
+            // Change this to whatever you named your imported SVG license file
+            cameraImage.setImageResource(R.drawable.scanner_bracket_license)
+        }
         search.setOnClickListener {
             val input = resultText.text.toString().trim()
 
