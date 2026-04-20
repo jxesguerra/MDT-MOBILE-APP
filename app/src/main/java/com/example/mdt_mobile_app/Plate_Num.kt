@@ -137,8 +137,10 @@ class Plate_Num : AppCompatActivity() {
 
         issueCitation.setOnClickListener(object : View.OnClickListener {
             override fun onClick(v: View?) {
+                val licensenum = licenseNum.text.toString()
                 val intent = Intent(this@Plate_Num, License::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                intent.putExtra("KEY", licensenum)
                 startActivity(intent)
                 overridePendingTransition(0, 0)
             }
