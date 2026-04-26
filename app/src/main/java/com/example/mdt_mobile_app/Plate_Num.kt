@@ -32,7 +32,6 @@ class Plate_Num : AppCompatActivity() {
     lateinit var notifvar : View
 
     lateinit var vehicleLookupContent : LinearLayout
-    private val baseUrl = "http://your_ip:8080/"
 
 //    vehicle search
     lateinit var searchVehicle : EditText
@@ -207,7 +206,7 @@ class Plate_Num : AppCompatActivity() {
         searchVehicleBtn.text = "Searching..."
 
         val retrofit = Retrofit.Builder()
-            .baseUrl(baseUrl)
+            .baseUrl(BackendConfig.BASE_URL)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
 

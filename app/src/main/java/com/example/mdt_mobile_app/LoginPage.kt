@@ -291,7 +291,7 @@ class LoginPage : AppCompatActivity() {
             return
         }
         val retrofit = Retrofit.Builder()
-            .baseUrl("http://your_ip:8080/") // change to your local ip
+            .baseUrl(BackendConfig.BASE_URL)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
         val apiService = retrofit.create(ApiService::class.java)
