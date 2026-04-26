@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/vehicle_lookup"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#EBF2FA"
-    tools:context=".MainActivity"
-    android:fitsSystemWindows="true"
+    android:orientation="vertical"
     >
 
     <View
@@ -17,22 +15,30 @@
         android:layout_height="0dp"
         android:background="@color/High_color"/>
 
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+
     <LinearLayout
-        android:id="@+id/main"
+        android:id="@+id/vehicle_lookupContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_gravity="center"
-        android:layout_marginTop="100dp">
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="145dp"/>
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="584dp"
+            android:layout_height="match_parent"
             android:orientation="vertical"
-            android:paddingBottom="50dp"
             >
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginHorizontal="20dp"
@@ -43,8 +49,9 @@
                     android:layout_width="150dp"
                     android:layout_height="35dp"
                     android:layout_marginVertical="10dp"
-                    app:cardCornerRadius="10dp"
-                    app:cardElevation="0dp">
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    >
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
@@ -57,31 +64,28 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             app:cardBackgroundColor="@color/white"
-                            app:cardCornerRadius="10dp"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent">
+                            app:cardCornerRadius="20dp">
 
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
-                                android:gravity="center">
+                                android:gravity="center"
+                                android:layout_marginHorizontal="2dp">
 
                                 <LinearLayout
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1">
 
-                                    <EditText
-                                        android:id="@+id/resultText"
+                                    <TextView
+                                        android:id="@+id/VehicleLookupSearch"
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
                                         android:backgroundTint="@android:color/transparent"
                                         android:hint="type here..."
                                         android:padding="2dp"
                                         android:textColor="@color/black"
-                                        android:textSize="10sp" />
+                                        android:textSize="15sp" />
 
                                 </LinearLayout>
 
@@ -96,14 +100,16 @@
                 </androidx.cardview.widget.CardView>
 
                 <Button
-                    android:id="@+id/search"
-                    android:layout_width="100dp"
+                    android:id="@+id/VehicleSearch"
+                    android:layout_width="wrap_content"
                     android:layout_height="35dp"
+                    android:layout_marginHorizontal="10dp"
                     android:background="@drawable/button_border"
                     android:gravity="center"
+                    android:padding="0dp"
                     android:text="Search"
                     android:textColor="@color/white"
-                    android:textSize="15dp"
+                    android:textSize="12dp"
                     app:backgroundTint="@null" />
             </LinearLayout>
 
@@ -173,7 +179,7 @@
                                         android:padding="5dp"
                                         android:text="Vehicle Information"
                                         android:textColor="@color/black"
-                                        android:textSize="15dp"
+                                        android:textSize="15sp"
                                         android:textStyle="bold" />
 
                                     <TableLayout
@@ -192,7 +198,7 @@
                                                 android:layout_weight="1"
                                                 android:text="Status"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -201,17 +207,17 @@
                                                 android:gravity="center"
                                                 android:text=":"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
-                                                android:id="@+id/Status"
+                                                android:id="@+id/StatusVehicle"
                                                 android:layout_width="0dp"
                                                 android:layout_height="wrap_content"
                                                 android:layout_weight="1"
                                                 android:text="EXPIRED"
-
-                                                android:textSize="15dp" />
+                                                android:textSize="15sp" 
+                                                android:paddingLeft="10dp"/>
 
 
                                         </TableRow>
@@ -227,7 +233,7 @@
                                                 android:layout_weight="1"
                                                 android:text="MV File Number"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -236,7 +242,7 @@
                                                 android:gravity="center"
                                                 android:text=":"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -245,7 +251,8 @@
                                                 android:layout_height="wrap_content"
                                                 android:layout_weight="1"
                                                 android:text="5678-1234567"
-                                                android:textSize="15dp" />
+                                                android:textSize="15sp"
+                                                android:paddingLeft="10dp"/>
 
                                         </TableRow>
 
@@ -260,7 +267,7 @@
                                                 android:layout_weight="1"
                                                 android:text="Model"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -269,7 +276,7 @@
                                                 android:gravity="center"
                                                 android:text=":"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -278,7 +285,8 @@
                                                 android:layout_height="wrap_content"
                                                 android:layout_weight="1"
                                                 android:text="Fortuner Q"
-                                                android:textSize="15dp" />
+                                                android:textSize="15sp"
+                                                android:paddingLeft="10dp"/>
 
                                         </TableRow>
 
@@ -293,7 +301,7 @@
                                                 android:layout_weight="1"
                                                 android:text="Color"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -302,7 +310,7 @@
                                                 android:gravity="center"
                                                 android:text=":"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -311,7 +319,8 @@
                                                 android:layout_height="wrap_content"
                                                 android:layout_weight="1"
                                                 android:text="Blue"
-                                                android:textSize="15dp" />
+                                                android:textSize="15sp"
+                                                android:paddingLeft="10dp"/>
 
                                         </TableRow>
 
@@ -326,7 +335,7 @@
                                                 android:layout_weight="1"
                                                 android:text="Registration Expiry"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -335,7 +344,7 @@
                                                 android:gravity="center"
                                                 android:text=":"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -343,8 +352,9 @@
                                                 android:layout_width="0dp"
                                                 android:layout_height="wrap_content"
                                                 android:layout_weight="1"
-                                                android:text="Nov-9-2028"
-                                                android:textSize="15dp" />
+                                                android:text="Nov-09-2028"
+                                                android:textSize="15sp"
+                                                android:paddingLeft="10dp"/>
 
 
                                         </TableRow>
@@ -360,7 +370,7 @@
                                                 android:layout_weight="1"
                                                 android:text="Plate Number"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -369,7 +379,7 @@
                                                 android:gravity="center"
                                                 android:text=":"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -378,7 +388,8 @@
                                                 android:layout_height="wrap_content"
                                                 android:layout_weight="1"
                                                 android:text="ABC 1234"
-                                                android:textSize="15dp" />
+                                                android:textSize="15sp"
+                                                android:paddingLeft="10dp"/>
                                         </TableRow>
 
                                         <TableRow
@@ -391,7 +402,7 @@
                                                 android:layout_weight="1"
                                                 android:text="Make"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -400,7 +411,7 @@
                                                 android:gravity="center"
                                                 android:text=":"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -409,7 +420,8 @@
                                                 android:layout_height="wrap_content"
                                                 android:layout_weight="1"
                                                 android:text="Toyota"
-                                                android:textSize="15dp" />
+                                                android:textSize="15sp"
+                                                android:paddingLeft="10dp"/>
                                         </TableRow>
 
                                         <TableRow
@@ -423,7 +435,7 @@
                                                 android:layout_weight="1"
                                                 android:text="Year"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -432,7 +444,7 @@
                                                 android:gravity="center"
                                                 android:text=":"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -441,7 +453,8 @@
                                                 android:layout_height="wrap_content"
                                                 android:layout_weight="1"
                                                 android:text="2025"
-                                                android:textSize="15dp" />
+                                                android:textSize="15sp"
+                                                android:paddingLeft="10dp"/>
 
                                         </TableRow>
 
@@ -456,7 +469,7 @@
                                                 android:layout_weight="1"
                                                 android:text="VIN"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -465,7 +478,7 @@
                                                 android:gravity="center"
                                                 android:text=":"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -473,8 +486,9 @@
                                                 android:layout_width="0dp"
                                                 android:layout_height="wrap_content"
                                                 android:layout_weight="1"
-                                                android:text="JTMBFREV0K\nD123456"
-                                                android:textSize="15dp" />
+                                                android:text="JTMBFREV0KD123456"
+                                                android:textSize="15sp"
+                                                android:paddingLeft="10dp"/>
 
                                         </TableRow>
 
@@ -493,7 +507,7 @@
                                         android:padding="5dp"
                                         android:text="Register Owner"
                                         android:textColor="@color/black"
-                                        android:textSize="15dp"
+                                        android:textSize="15sp"
                                         android:textStyle="bold" />
 
                                     <TableLayout
@@ -513,7 +527,7 @@
                                                 android:layout_weight="1"
                                                 android:text="Name"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -522,7 +536,7 @@
                                                 android:gravity="center"
                                                 android:text=":"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -531,7 +545,8 @@
                                                 android:layout_height="wrap_content"
                                                 android:layout_weight="1"
                                                 android:text="Juan S. Dela Cruz"
-                                                android:textSize="15dp" />
+                                                android:textSize="15sp"
+                                                android:paddingLeft="10dp"/>
 
                                         </TableRow>
 
@@ -546,7 +561,7 @@
                                                 android:layout_weight="1"
                                                 android:text="License Number"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -555,16 +570,17 @@
                                                 android:gravity="center"
                                                 android:text=":"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
-                                                android:id="@+id/LicenseNumber"
+                                                android:id="@+id/LicenseNumberVehicle"
                                                 android:layout_width="0dp"
                                                 android:layout_height="wrap_content"
                                                 android:layout_weight="1"
                                                 android:text="L12-34-5678"
-                                                android:textSize="15dp" />
+                                                android:textSize="15sp"
+                                                android:paddingLeft="10dp"/>
 
                                         </TableRow>
 
@@ -579,7 +595,7 @@
                                                 android:layout_weight="1"
                                                 android:text="Address"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -588,7 +604,7 @@
                                                 android:gravity="center"
                                                 android:text=":"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -597,7 +613,8 @@
                                                 android:layout_height="wrap_content"
                                                 android:layout_weight="1"
                                                 android:text="Quezon City"
-                                                android:textSize="15dp" />
+                                                android:textSize="15sp"
+                                                android:paddingLeft="10dp"/>
 
                                         </TableRow>
                                     </TableLayout>
@@ -608,7 +625,7 @@
                                         android:padding="5dp"
                                         android:text="Insurance Info"
                                         android:textColor="@color/black"
-                                        android:textSize="15dp"
+                                        android:textSize="15sp"
                                         android:textStyle="bold" />
 
                                     <TableLayout
@@ -627,7 +644,7 @@
                                                 android:layout_weight="1"
                                                 android:text="Insurance Company"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -636,7 +653,7 @@
                                                 android:gravity="center"
                                                 android:text=":"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -644,8 +661,9 @@
                                                 android:layout_width="0dp"
                                                 android:layout_height="wrap_content"
                                                 android:layout_weight="1"
-                                                android:text="Unknow"
-                                                android:textSize="15dp" />
+                                                android:text="undefined"
+                                                android:textSize="15sp"
+                                                android:paddingLeft="10dp"/>
 
                                         </TableRow>
 
@@ -660,7 +678,7 @@
                                                 android:layout_weight="1"
                                                 android:text="Policy No."
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -669,7 +687,7 @@
                                                 android:gravity="center"
                                                 android:text=":"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -677,8 +695,9 @@
                                                 android:layout_width="0dp"
                                                 android:layout_height="wrap_content"
                                                 android:layout_weight="1"
-                                                android:text="Unknow"
-                                                android:textSize="15dp" />
+                                                android:text="undefined"
+                                                android:textSize="15sp"
+                                                android:paddingLeft="10dp"/>
 
                                         </TableRow>
 
@@ -693,7 +712,7 @@
                                                 android:layout_weight="1"
                                                 android:text="Expiry Date"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -702,7 +721,7 @@
                                                 android:gravity="center"
                                                 android:text=":"
                                                 android:textColor="@color/black"
-                                                android:textSize="15dp"
+                                                android:textSize="15sp"
                                                 android:textStyle="bold" />
 
                                             <TextView
@@ -710,8 +729,9 @@
                                                 android:layout_width="0dp"
                                                 android:layout_height="wrap_content"
                                                 android:layout_weight="1"
-                                                android:text="Unknow"
-                                                android:textSize="15dp" />
+                                                android:text="undefined"
+                                                android:textSize="15sp"
+                                                android:paddingLeft="10dp"/>
                                         </TableRow>
                                     </TableLayout>
 
@@ -726,7 +746,7 @@
                                         android:layout_marginVertical="20dp"
                                         android:layout_marginHorizontal="40dp"
                                         android:textColor="@color/white"
-                                        android:textSize="15dp"
+                                        android:textSize="15sp"
                                         app:backgroundTint="@null"/>
                                 </LinearLayout>
                             </ScrollView>
@@ -797,4 +817,22 @@
         android:id="@+id/header"
         layout="@layout/header"
         />
-</FrameLayout>
+        <FrameLayout
+            android:id="@+id/overlay_logout_notification"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:layout_gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="20dp"
+            android:background="#80EBF2FA">
+
+
+
+            <include layout="@layout/logout_notification"/>
+
+
+        </FrameLayout>
+    </FrameLayout>
+</LinearLayout>

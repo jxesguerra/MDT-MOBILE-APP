@@ -38,7 +38,8 @@ android {
 }
 
 dependencies {
-    val cameraxVersion = "1.5.3"
+    implementation(libs.google.material)
+    val cameraxVersion = "1.6.0"
     implementation(libs.androidx.camera.core)
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.lifecycle)
@@ -60,8 +61,7 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material3.adaptive.navigation.suite)
     implementation(libs.vision.common)
-    implementation(libs.play.services.mlkit.text.recognition.common)
-    implementation(libs.play.services.mlkit.text.recognition)
+    implementation("com.google.mlkit:text-recognition:16.0.1")
     implementation(libs.androidx.compose.animation.core)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

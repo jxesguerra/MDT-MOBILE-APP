@@ -1,4 +1,12 @@
 <resources>
     <string name="app_name">mdt_mobile_app</string>
+    <string-array name="Setting_array">
+        <item>Select Category</item>
+        <item>Password Change</item>
+        <item>Forgot Password / Reset</item>
+        <item>Account Name / Details Update</item>
+        <item>Account or Login Issue</item>
+        <item>Other Request</item>
+    </string-array>
 
 </resources>

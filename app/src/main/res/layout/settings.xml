@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/settings"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EBF2FA"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    >
+
+    <View
+        android:id="@+id/notifvar"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/High_color"/>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/setting_Content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="145dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_margin="10dp"
+                android:layout_marginVertical="10dp"
+                android:layout_weight="1"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/background_color">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:background="@drawable/big_all_corner_shadow"
+                    android:padding="5dp">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:elevation="0dp"
+                        android:maxWidth="258dp"
+                        android:minWidth="200dp"
+                        app:cardBackgroundColor="@color/white"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="0dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:strokeWidth="0dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical">
+
+                            <ScrollView
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:fillViewport="true"
+                                android:fadeScrollbars="false">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical"
+                                    android:layout_marginHorizontal="10dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Settings"
+                                android:textColor="@color/Button_color"
+                                android:textSize="30dp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Submit a ticket for account-related changes or to contact support."
+                                android:textSize="15dp" />
+
+
+
+
+                                    <androidx.cardview.widget.CardView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        app:cardCornerRadius="12dp"
+                                        app:cardElevation="0dp"
+
+                                        android:layout_marginVertical="10dp">
+
+                                        <androidx.constraintlayout.widget.ConstraintLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            android:background="@drawable/all_corner_shadow"
+                                            android:padding="5sp">
+
+                                            <com.google.android.material.card.MaterialCardView
+                                                android:layout_width="0dp"
+                                                android:maxWidth="258dp"
+                                                android:minWidth="200dp"
+                                                android:layout_height="wrap_content"
+                                                android:minHeight="100dp"
+                                                android:maxHeight="158dp"
+                                                android:layout_gravity="center"
+                                                app:cardElevation="0dp"
+                                                app:cardBackgroundColor="@color/white"
+                                                android:elevation="0dp"
+                                                app:cardCornerRadius="10dp"
+                                                app:strokeWidth="0dp"
+                                                app:layout_constraintTop_toTopOf="parent"
+                                                app:layout_constraintBottom_toBottomOf="parent"
+                                                app:layout_constraintStart_toStartOf="parent"
+                                                app:layout_constraintEnd_toEndOf="parent">
+
+
+                                                <LinearLayout
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="wrap_content"
+                                                    android:orientation="vertical"
+                                                    android:layout_marginHorizontal="10dp"
+                                                    >
+
+                                                    <TextView
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="wrap_content"
+                                                        android:padding="5sp"
+                                                        android:text="Support Ticket Form"
+                                                        android:textColor="@color/black"
+                                                        android:textSize="15sp"
+                                                        android:textStyle="bold" />
+
+                                                    <TextView
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="wrap_content"
+                                                        android:text="Administrators must manually approve account changes. Use this form to request"
+                                                        android:textSize="15dp" />
+
+                                                    <TextView
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="wrap_content"
+                                                        android:text="\u25CF Password change or reset
+                                                        \u25CF Update to account name or admin details
+                                                        \u25CF Recovery for forgotten password
+                                                        \u25CF Report account or login issues
+                                                        \u25CF Contact administrative support"
+                                                        android:textSize="15dp"
+                                                        android:paddingVertical="5dp"/>
+
+                                                    <TextView
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="wrap_content"
+                                                        android:padding="5sp"
+                                                        android:text="Support Category"
+                                                        android:textColor="@color/black"
+                                                        android:textSize="15sp"
+                                                        android:textStyle="bold" />
+                                                    
+                                                    <Spinner
+                                                        android:id="@+id/Settingsspinner"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="wrap_content"
+                                                        android:background="@drawable/border"
+                                                        android:drawableEnd="@android:drawable/arrow_down_float"
+                                                        android:padding="10dp"
+                                                        />
+
+                                                    <TextView
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="wrap_content"
+                                                        android:padding="5sp"
+                                                        android:text="Describe your issue"
+                                                        android:textColor="@color/black"
+                                                        android:textSize="15sp"
+                                                        android:textStyle="bold" />
+
+                                                    <EditText
+                                                        android:id="@+id/IssueExplain"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="wrap_content"
+                                                        android:background="@drawable/border"
+                                                        android:hint="Explain what you need help with..."
+                                                        android:minHeight="100dp"
+                                                        android:paddingHorizontal="5sp"
+                                                        android:textSize="15dp" />
+
+                                                    <Button
+                                                        android:id="@+id/SubmitedTicketBtn"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="wrap_content"
+                                                        android:background="@drawable/button_border"
+                                                        android:gravity="center"
+                                                        android:text="Submit Ticket"
+                                                        android:textColor="@color/white"
+                                                        android:textSize="15dp"
+                                                        app:backgroundTint="@null"
+                                                        android:layout_marginVertical="10dp"/>
+
+                                                </LinearLayout>
+
+                                            </com.google.android.material.card.MaterialCardView>
+                                        </androidx.constraintlayout.widget.ConstraintLayout>
+                                    </androidx.cardview.widget.CardView>
+                                </LinearLayout>
+
+                            </ScrollView>
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="20dp">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="40dp"
+                    app:cardElevation="0dp">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:background="@drawable/all_corner_shadow"
+                        android:maxHeight="160dp"
+                        android:minHeight="20dp"
+                        android:padding="4dp">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            app:cardCornerRadius="40dp">
+
+                            <LinearLayout
+                                android:id="@+id/Home"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@color/Button_color"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:padding="5dp"
+                                    android:src="@drawable/home" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="HOME"
+                                    android:textColor="@color/white"
+                                    android:textSize="30dp"
+                                    android:textStyle="bold" />
+
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/OverlayTicketSubmissionSent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:layout_gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="20dp"
+        android:background="#80EBF2FA">
+
+
+
+        <include layout="@layout/ticket_submited"/>
+
+
+    </FrameLayout>
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/header"
+        />
+
+        <FrameLayout
+            android:id="@+id/overlay_logout_notification"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:layout_gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="20dp"
+            android:background="#80EBF2FA">
+
+
+
+            <include layout="@layout/logout_notification"/>
+
+
+        </FrameLayout>
+
+    </FrameLayout>
+</LinearLayout>

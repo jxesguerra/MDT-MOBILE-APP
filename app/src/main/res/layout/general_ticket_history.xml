@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    android:fitsSystemWindows="true"
+    >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="100dp"
+        android:orientation="vertical"
+        android:paddingBottom="50dp">
+
+        <!--            contents-->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:layout_marginVertical="10dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:background="@drawable/big_all_corner_shadow"
+                android:padding="5sp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:elevation="0dp"
+                    android:maxWidth="258dp"
+                    android:minWidth="200dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="0dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:layout_marginHorizontal="10dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:paddingVertical="10dp">
+
+                        <Button
+                            android:id="@+id/ExitGenViolationView"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:background="@drawable/button_border"
+                            android:gravity="center"
+                            android:layout_gravity="start"
+                            android:text="X"
+                            android:textColor="@color/white"
+                            android:textSize="10dp"
+                            android:padding="0dp"
+                            app:backgroundTint="@null"
+                            android:layout_marginTop="10dp" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Violation History"
+                            android:textAlignment="center"
+                            android:textColor="@color/Button_color"
+                            android:textSize="30dp"
+                            android:textStyle="bold" />
+
+                        </LinearLayout>
+
+                        <ScrollView
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            >
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+
+                                <TableLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
+
+                                    <TableRow
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:paddingVertical="5sp">
+
+                                        <TextView
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:text="Reference Number"
+                                            android:textColor="@color/black"
+                                            android:textSize="15sp"
+                                            android:textStyle="bold"
+                                            android:layout_weight="1"/>
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="center"
+                                            android:text=":"
+                                            android:textColor="@color/black"
+                                            android:textSize="15sp"
+                                            android:textStyle="bold" />
+
+                                        <TextView
+                                            android:id="@+id/RefferenceNumber_GenHistory"
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:text="90195097645"
+                                            android:textSize="15sp"
+                                            android:layout_weight="1"
+                                            android:paddingLeft="10dp"
+                                            />
+                                    </TableRow>
+
+                                    <TableRow
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:paddingVertical="5sp">
+
+                                        <TextView
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:text="Date Issued"
+                                            android:textColor="@color/black"
+                                            android:textSize="15sp"
+                                            android:textStyle="bold"
+                                            android:layout_weight="1"/>
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="center"
+                                            android:text=":"
+                                            android:textColor="@color/black"
+                                            android:textSize="15sp"
+                                            android:textStyle="bold" />
+
+                                        <TextView
+                                            android:id="@+id/DateIssued_GenHistory"
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:text="March 12, 2026"
+                                            android:textSize="15sp"
+                                            android:layout_weight="1"
+                                            android:paddingLeft="10dp"/>
+                                    </TableRow>
+
+                                    <TableRow
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:paddingVertical="5sp">
+
+                                        <TextView
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:text="Location"
+                                            android:textColor="@color/black"
+                                            android:textSize="15sp"
+                                            android:textStyle="bold"
+                                            android:layout_weight="1"/>
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="center"
+                                            android:text=":"
+                                            android:textColor="@color/black"
+                                            android:textSize="15sp"
+                                            android:textStyle="bold" />
+
+                                        <TextView
+                                            android:id="@+id/Location_GenHistory"
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:text="McArthur Highway, Angeles City"
+                                            android:textSize="15sp"
+                                            android:layout_weight="1"
+                                            android:paddingLeft="10dp"/>
+                                    </TableRow>
+
+                                    <TableRow
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:paddingVertical="5sp">
+
+                                        <TextView
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:text="Violation Details"
+                                            android:textColor="@color/black"
+                                            android:textSize="15sp"
+                                            android:textStyle="bold"
+                                            android:layout_weight="1"/>
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="center"
+                                            android:text=":"
+                                            android:textColor="@color/black"
+                                            android:textSize="15sp"
+                                            android:textStyle="bold" />
+
+                                        <TextView
+                                            android:id="@+id/ViolationDetails_GenHistory"
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:text="• Over speeding (Exceeded speed limit of 60 km/h)\n• No Seatbelt\n•Beating the Red Light"
+                                            android:textSize="15sp"
+                                            android:layout_weight="1"
+                                            android:paddingLeft="10dp"/>
+                                    </TableRow>
+
+                                    <TableRow
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:paddingVertical="5sp">
+
+                                        <TextView
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:text="Officer Notes"
+                                            android:textColor="@color/black"
+                                            android:textSize="15sp"
+                                            android:textStyle="bold"
+                                            android:layout_weight="1"/>
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="center"
+                                            android:text=":"
+                                            android:textColor="@color/black"
+                                            android:textSize="15sp"
+                                            android:textStyle="bold" />
+
+                                        <TextView
+                                            android:id="@+id/OfficerNotes_GenHistory"
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:text="Driver was stopped after running a red light and observed speeding. During inspection, the driver was also not wearing a seatbelt."
+                                            android:textSize="15sp"
+                                            android:layout_weight="1"
+                                            android:paddingLeft="10dp"/>
+                                    </TableRow>
+
+                                </TableLayout>
+                            </LinearLayout>
+                        </ScrollView>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+</FrameLayout>

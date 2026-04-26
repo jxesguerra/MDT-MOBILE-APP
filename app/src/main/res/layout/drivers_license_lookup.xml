@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -8,7 +8,7 @@
     android:layout_height="match_parent"
     android:background="#EBF2FA"
     tools:context=".MainActivity"
-    android:fitsSystemWindows="true"
+    android:orientation="vertical"
     >
 
     <View
@@ -17,143 +17,123 @@
         android:layout_height="0dp"
         android:background="@color/High_color"/>
 
+<FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
     <LinearLayout
-        android:id="@+id/main"
+        android:id="@+id/license_Content"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_gravity="center"
-        android:layout_marginTop="100dp">
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="145dp"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        >
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Driver's License Lookup"
+            android:textAlignment="center"
+            android:textColor="@color/Button_color"
+            android:textSize="30dp"
+            android:textStyle="bold" />
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="584dp"
-            android:orientation="vertical"
-            android:paddingBottom="50dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginHorizontal="20dp"
+            android:gravity="center"
+            android:orientation="horizontal"
             >
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginHorizontal="40dp"
-                android:gravity="center"
-                android:orientation="horizontal">
-
-                <androidx.cardview.widget.CardView
-                    android:layout_width="0dp"
-                    android:layout_height="35dp"
-                    android:layout_weight="1"
-                    android:layout_marginVertical="10dp"
-                    app:cardCornerRadius="20dp"
-                    app:cardElevation="0dp">
-
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        android:background="@drawable/all_corner_shadow"
-                        android:padding="3dp">
-
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            app:cardBackgroundColor="@color/white"
-                            app:cardCornerRadius="20dp"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent">
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:gravity="center">
-
-                                <LinearLayout
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1">
-
-                                    <EditText
-                                        android:id="@+id/resultText"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="match_parent"
-                                        android:backgroundTint="@android:color/transparent"
-                                        android:hint="type here..."
-                                        android:padding="2dp"
-                                        android:textColor="@color/black"
-                                        android:textSize="20dp" />
-
-                                </LinearLayout>
-
-                                <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_gravity="center"
-                                    android:src="@drawable/search" />
-                            </LinearLayout>
-                        </androidx.cardview.widget.CardView>
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-                </androidx.cardview.widget.CardView>
-
-                <Button
-                    android:id="@+id/search"
-                    android:layout_width="100dp"
-                    android:layout_height="35dp"
-                    android:background="@drawable/button_border"
-                    android:layout_gravity="center"
-                    android:text="Search"
-                    android:textColor="@color/white"
-                    android:textSize="14dp"
-                    app:backgroundTint="@null" />
-            </LinearLayout>
-            <!--            contents-->
             <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_margin="10dp"
+                android:layout_width="150dp"
+                android:layout_height="35sp"
                 android:layout_marginVertical="10dp"
-                android:layout_weight="1"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="0dp">
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                >
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_gravity="center"
-                    android:background="@drawable/big_all_corner_shadow"
-                    android:padding="5dp">
+                    android:background="@drawable/all_corner_shadow"
+                    android:padding="3dp">
 
-                    <com.google.android.material.card.MaterialCardView
+                    <androidx.cardview.widget.CardView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        android:elevation="0dp"
-                        android:maxWidth="258dp"
-                        android:minWidth="200dp"
                         app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="10dp"
-                        app:cardElevation="0dp"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:strokeWidth="0dp">
+                        app:cardCornerRadius="20dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:layout_marginHorizontal="2dp">
 
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1">
+
+                                <TextView
+                                    android:id="@+id/searchLicense"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:backgroundTint="@android:color/transparent"
+                                    android:padding="2dp"
+                                    android:text=""
+                                    android:textColor="@color/black"
+                                    android:textSize="15sp" />
+
+                            </LinearLayout>
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:src="@drawable/search" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+            <Button
+                android:id="@+id/FindLicense"
+                android:layout_width="wrap_content"
+                android:layout_height="35sp"
+                android:background="@drawable/button_border"
+                android:gravity="center"
+                android:text="Search"
+                android:textColor="@color/white"
+                android:textSize="12dp"
+                android:padding="0dp"
+                app:backgroundTint="@null"
+                android:layout_marginHorizontal="10dp"/>
+        </LinearLayout>
+
+
+            <!--            contents-->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:layout_marginHorizontal="10dp"
                             android:orientation="vertical">
 
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="Driver's License Lookup"
-                                android:textAlignment="center"
-                                android:textColor="@color/Button_color"
-                                android:textSize="30dp"
-                                android:textStyle="bold" />
+
 
                             <ScrollView
                                 android:layout_width="match_parent"
@@ -161,6 +141,7 @@
                                 android:layout_weight="1"
                                 android:fillViewport="true"
                                 android:fadeScrollbars="false">
+
                                 <!--License Status-->
                                 <LinearLayout
                                     android:layout_width="match_parent"
@@ -170,7 +151,7 @@
                                     <LinearLayout
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
-                                        android:paddingTop="15dp"
+                                        android:paddingTop="15sp"
                                         android:orientation="vertical">
 
                                         <androidx.cardview.widget.CardView
@@ -186,7 +167,7 @@
                                                 android:layout_height="wrap_content"
                                                 android:layout_gravity="center"
                                                 android:background="@drawable/all_corner_shadow"
-                                                android:padding="5dp">
+                                                android:padding="5sp">
 
                                                 <com.google.android.material.card.MaterialCardView
                                                     android:layout_width="0dp"
@@ -217,10 +198,10 @@
                                                         <TextView
                                                             android:layout_width="wrap_content"
                                                             android:layout_height="wrap_content"
-                                                            android:padding="5dp"
+                                                            android:padding="5sp"
                                                             android:text="License Status"
                                                             android:textColor="@color/black"
-                                                            android:textSize="15dp"
+                                                            android:textSize="15sp"
                                                             android:textStyle="bold" />
 
                                                         <TableLayout
@@ -231,16 +212,16 @@
                                                             <TableRow
                                                                 android:layout_width="match_parent"
                                                                 android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
+                                                                android:paddingVertical="5sp">
 
                                                                 <TextView
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Status"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:textSize="15sp"
+                                                                    android:textStyle="bold"
+                                                                    android:layout_weight="1"/>
 
                                                                 <TextView
                                                                     android:layout_width="wrap_content"
@@ -248,32 +229,33 @@
                                                                     android:gravity="center"
                                                                     android:text=":"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
+                                                                    android:textSize="15sp"
                                                                     android:textStyle="bold" />
 
                                                                 <TextView
                                                                     android:id="@+id/LicenseStatus"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
+                                                                    android:text="Registered"
+                                                                    android:textSize="15sp"
                                                                     android:layout_weight="1"
-                                                                    android:text="Register"
-                                                                    android:textSize="15dp" />
+                                                                    android:paddingLeft="10dp"/>
 
                                                             </TableRow>
 
                                                             <TableRow
                                                                 android:layout_width="match_parent"
                                                                 android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
+                                                                android:paddingVertical="5sp">
 
                                                                 <TextView
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="License Number"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:textSize="15sp"
+                                                                    android:textStyle="bold"
+                                                                    android:layout_weight="1"/>
 
                                                                 <TextView
                                                                     android:layout_width="wrap_content"
@@ -281,31 +263,32 @@
                                                                     android:gravity="center"
                                                                     android:text=":"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
+                                                                    android:textSize="15sp"
                                                                     android:textStyle="bold" />
 
                                                                 <TextView
                                                                     android:id="@+id/LicenseNum"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="L12-34-5678"
-                                                                    android:textSize="15dp" />
+                                                                    android:textSize="15sp"
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                             <TableRow
                                                                 android:layout_width="match_parent"
                                                                 android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
+                                                                android:paddingVertical="5sp">
 
                                                                 <TextView
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="License Type"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:textSize="15sp"
+                                                                    android:textStyle="bold"
+                                                                    android:layout_weight="1"/>
 
                                                                 <TextView
                                                                     android:layout_width="wrap_content"
@@ -313,33 +296,32 @@
                                                                     android:gravity="center"
                                                                     android:text=":"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
+                                                                    android:textSize="15sp"
                                                                     android:textStyle="bold" />
 
                                                                 <TextView
                                                                     android:id="@+id/LicenseType"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Non-Professional"
-                                                                    android:textSize="15dp" />
-
-
+                                                                    android:textSize="15sp"
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                             <TableRow
                                                                 android:layout_width="match_parent"
                                                                 android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
+                                                                android:paddingVertical="5sp">
 
                                                                 <TextView
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Issue Date"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:textSize="15sp"
+                                                                    android:textStyle="bold"
+                                                                    android:layout_weight="1"/>
 
                                                                 <TextView
                                                                     android:layout_width="wrap_content"
@@ -347,31 +329,32 @@
                                                                     android:gravity="center"
                                                                     android:text=":"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
+                                                                    android:textSize="15sp"
                                                                     android:textStyle="bold" />
 
                                                                 <TextView
                                                                     android:id="@+id/IssuedDate"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="May-12-2023"
-                                                                    android:textSize="15dp" />
-
+                                                                    android:textSize="15sp"
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
+
                                                             <TableRow
                                                                 android:layout_width="match_parent"
                                                                 android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
+                                                                android:paddingVertical="5sp">
 
                                                                 <TextView
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Expiry Date"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:textSize="15sp"
+                                                                    android:textStyle="bold"
+                                                                    android:layout_weight="1"/>
 
                                                                 <TextView
                                                                     android:layout_width="wrap_content"
@@ -379,20 +362,20 @@
                                                                     android:gravity="center"
                                                                     android:text=":"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
+                                                                    android:textSize="15sp"
                                                                     android:textStyle="bold" />
 
                                                                 <TextView
                                                                     android:id="@+id/ExpiryDate"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="May-12-2028"
-                                                                    android:textSize="15dp" />
-
+                                                                    android:textSize="15sp"
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
-                                                        </TableLayout>
 
+                                                        </TableLayout>
 
                                                     </LinearLayout>
 
@@ -420,7 +403,7 @@
                                                 android:layout_height="wrap_content"
                                                 android:layout_gravity="center"
                                                 android:background="@drawable/all_corner_shadow"
-                                                android:padding="5dp">
+                                                android:padding="5sp">
 
                                                 <com.google.android.material.card.MaterialCardView
                                                     android:layout_width="0dp"
@@ -451,10 +434,10 @@
                                                         <TextView
                                                             android:layout_width="wrap_content"
                                                             android:layout_height="wrap_content"
-                                                            android:padding="5dp"
+                                                            android:padding="5sp"
                                                             android:text="Personal Info"
                                                             android:textColor="@color/black"
-                                                            android:textSize="15dp"
+                                                            android:textSize="15sp"
                                                             android:textStyle="bold" />
 
                                                         <TableLayout
@@ -465,16 +448,16 @@
                                                             <TableRow
                                                                 android:layout_width="match_parent"
                                                                 android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
+                                                                android:paddingVertical="5sp">
 
                                                                 <TextView
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="First Name"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:textSize="15sp"
+                                                                    android:textStyle="bold"
+                                                                    android:layout_weight="1"/>
 
                                                                 <TextView
                                                                     android:layout_width="wrap_content"
@@ -482,32 +465,33 @@
                                                                     android:gravity="center"
                                                                     android:text=":"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
+                                                                    android:textSize="15sp"
                                                                     android:textStyle="bold" />
 
                                                                 <TextView
                                                                     android:id="@+id/FirstName"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Juan"
-                                                                    android:textSize="15dp" />
+                                                                    android:textSize="15sp"
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
 
                                                             </TableRow>
 
                                                             <TableRow
                                                                 android:layout_width="match_parent"
                                                                 android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
+                                                                android:paddingVertical="5sp">
 
                                                                 <TextView
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Middle Name"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:textSize="15sp"
+                                                                    android:textStyle="bold"
+                                                                    android:layout_weight="1"/>
 
                                                                 <TextView
                                                                     android:layout_width="wrap_content"
@@ -515,16 +499,17 @@
                                                                     android:gravity="center"
                                                                     android:text=":"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
+                                                                    android:textSize="15sp"
                                                                     android:textStyle="bold" />
 
                                                                 <TextView
                                                                     android:id="@+id/MiddleName"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
+                                                                    android:text="Santos"
+                                                                    android:textSize="15sp"
                                                                     android:layout_weight="1"
-                                                                    android:text="Satos"
-                                                                    android:textSize="15dp" />
+                                                                    android:paddingLeft="10dp"/>
 
 
                                                             </TableRow>
@@ -532,16 +517,16 @@
                                                             <TableRow
                                                                 android:layout_width="match_parent"
                                                                 android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
+                                                                android:paddingVertical="5sp">
 
                                                                 <TextView
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Last Name"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:textSize="15sp"
+                                                                    android:textStyle="bold"
+                                                                    android:layout_weight="1"/>
 
                                                                 <TextView
                                                                     android:layout_width="wrap_content"
@@ -549,33 +534,32 @@
                                                                     android:gravity="center"
                                                                     android:text=":"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
+                                                                    android:textSize="15sp"
                                                                     android:textStyle="bold" />
 
                                                                 <TextView
                                                                     android:id="@+id/LastName"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Dela Cruz"
-                                                                    android:textSize="15dp" />
-
-
+                                                                    android:textSize="15sp"
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                             <TableRow
                                                                 android:layout_width="match_parent"
                                                                 android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
+                                                                android:paddingVertical="5sp">
 
                                                                 <TextView
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Date Of Birth"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:textSize="15sp"
+                                                                    android:textStyle="bold"
+                                                                    android:layout_weight="1"/>
 
                                                                 <TextView
                                                                     android:layout_width="wrap_content"
@@ -583,32 +567,32 @@
                                                                     android:gravity="center"
                                                                     android:text=":"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
+                                                                    android:textSize="15sp"
                                                                     android:textStyle="bold" />
 
                                                                 <TextView
                                                                     android:id="@+id/Date_Of_Birth"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
+                                                                    android:text="Male"
+                                                                    android:textSize="15sp"
                                                                     android:layout_weight="1"
-                                                                    android:text="April-19-1988"
-                                                                    android:textSize="15dp" />
-
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                             <TableRow
                                                                 android:layout_width="match_parent"
                                                                 android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
+                                                                android:paddingVertical="5sp">
 
                                                                 <TextView
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Sex"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:textSize="15sp"
+                                                                    android:textStyle="bold"
+                                                                    android:layout_weight="1"/>
 
                                                                 <TextView
                                                                     android:layout_width="wrap_content"
@@ -616,32 +600,32 @@
                                                                     android:gravity="center"
                                                                     android:text=":"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
+                                                                    android:textSize="15sp"
                                                                     android:textStyle="bold" />
 
                                                                 <TextView
                                                                     android:id="@+id/Sex"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
+                                                                    android:text="Quezon City"
+                                                                    android:textSize="15sp"
                                                                     android:layout_weight="1"
-                                                                    android:text="Male"
-                                                                    android:textSize="15dp" />
-
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                             <TableRow
                                                                 android:layout_width="match_parent"
                                                                 android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
+                                                                android:paddingVertical="5sp">
 
                                                                 <TextView
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Address"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:textSize="15sp"
+                                                                    android:textStyle="bold"
+                                                                    android:layout_weight="1"/>
 
                                                                 <TextView
                                                                     android:layout_width="wrap_content"
@@ -649,32 +633,32 @@
                                                                     android:gravity="center"
                                                                     android:text=":"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
+                                                                    android:textSize="15sp"
                                                                     android:textStyle="bold" />
 
                                                                 <TextView
                                                                     android:id="@+id/Address"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
+                                                                    android:text="Filipino"
+                                                                    android:textSize="15sp"
                                                                     android:layout_weight="1"
-                                                                    android:text="Quezon City"
-                                                                    android:textSize="15dp" />
-
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                             <TableRow
                                                                 android:layout_width="match_parent"
                                                                 android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
+                                                                android:paddingVertical="5sp">
 
                                                                 <TextView
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Nationality"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:textSize="15sp"
+                                                                    android:textStyle="bold"
+                                                                    android:layout_weight="1"/>
 
                                                                 <TextView
                                                                     android:layout_width="wrap_content"
@@ -682,32 +666,32 @@
                                                                     android:gravity="center"
                                                                     android:text=":"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
+                                                                    android:textSize="15sp"
                                                                     android:textStyle="bold" />
 
                                                                 <TextView
                                                                     android:id="@+id/Nationality"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Filipino"
-                                                                    android:textSize="15dp" />
-
+                                                                    android:textSize="15sp"
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp" />
                                                             </TableRow>
 
                                                             <TableRow
                                                                 android:layout_width="match_parent"
                                                                 android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
+                                                                android:paddingVertical="5sp">
 
                                                                 <TextView
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Height"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:textSize="15sp"
+                                                                    android:textStyle="bold"
+                                                                    android:layout_weight="1"/>
 
                                                                 <TextView
                                                                     android:layout_width="wrap_content"
@@ -715,32 +699,32 @@
                                                                     android:gravity="center"
                                                                     android:text=":"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
+                                                                    android:textSize="15sp"
                                                                     android:textStyle="bold" />
 
                                                                 <TextView
                                                                     android:id="@+id/Height"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="170"
-                                                                    android:textSize="15dp" />
-
+                                                                    android:textSize="15sp"
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
 
                                                             <TableRow
                                                                 android:layout_width="match_parent"
                                                                 android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
+                                                                android:paddingVertical="5sp">
 
                                                                 <TextView
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Weight"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:textSize="15sp"
+                                                                    android:textStyle="bold"
+                                                                    android:layout_weight="1"/>
 
                                                                 <TextView
                                                                     android:layout_width="wrap_content"
@@ -748,32 +732,32 @@
                                                                     android:gravity="center"
                                                                     android:text=":"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
+                                                                    android:textSize="15sp"
                                                                     android:textStyle="bold" />
 
                                                                 <TextView
-                                                                    android:id="@+id/Sex"
+                                                                    android:id="@+id/Weight"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="70"
-                                                                    android:textSize="15dp" />
-
+                                                                    android:textSize="15sp"
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp" />
                                                             </TableRow>
 
                                                             <TableRow
                                                                 android:layout_width="match_parent"
                                                                 android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
+                                                                android:paddingVertical="5sp">
 
                                                                 <TextView
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Eye Color"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:textSize="15sp"
+                                                                    android:textStyle="bold"
+                                                                    android:layout_weight="1"/>
 
                                                                 <TextView
                                                                     android:layout_width="wrap_content"
@@ -781,32 +765,32 @@
                                                                     android:gravity="center"
                                                                     android:text=":"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
+                                                                    android:textSize="15sp"
                                                                     android:textStyle="bold" />
 
                                                                 <TextView
                                                                     android:id="@+id/EyeColor"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Brown"
-                                                                    android:textSize="15dp" />
-
-
+                                                                    android:textSize="15sp"
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
+
                                                             <TableRow
                                                                 android:layout_width="match_parent"
                                                                 android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
+                                                                android:paddingVertical="5sp">
 
                                                                 <TextView
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="Blood Type"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:textSize="15sp"
+                                                                    android:textStyle="bold"
+                                                                    android:layout_weight="1"/>
 
                                                                 <TextView
                                                                     android:layout_width="wrap_content"
@@ -814,21 +798,20 @@
                                                                     android:gravity="center"
                                                                     android:text=":"
                                                                     android:textColor="@color/black"
-                                                                    android:textSize="15dp"
+                                                                    android:textSize="15sp"
                                                                     android:textStyle="bold" />
 
                                                                 <TextView
                                                                     android:id="@+id/Bloodtype"
                                                                     android:layout_width="0dp"
                                                                     android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
                                                                     android:text="O+"
-                                                                    android:textSize="15dp" />
-
-
+                                                                    android:textSize="15sp"
+                                                                    android:layout_weight="1"
+                                                                    android:paddingLeft="10dp"/>
                                                             </TableRow>
-                                                        </TableLayout>
 
+                                                        </TableLayout>
 
                                                     </LinearLayout>
 
@@ -837,6 +820,7 @@
                                         </androidx.cardview.widget.CardView>
                                     </LinearLayout>
 
+<!--                                    Ticket History-->
                                     <LinearLayout
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
@@ -855,7 +839,7 @@
                                                 android:layout_height="wrap_content"
                                                 android:layout_gravity="center"
                                                 android:background="@drawable/all_corner_shadow"
-                                                android:padding="5dp">
+                                                android:padding="5sp">
 
                                                 <com.google.android.material.card.MaterialCardView
                                                     android:layout_width="0dp"
@@ -875,336 +859,189 @@
                                                     app:layout_constraintStart_toStartOf="parent"
                                                     app:layout_constraintEnd_toEndOf="parent">
 
-
                                                     <LinearLayout
                                                         android:layout_width="match_parent"
                                                         android:layout_height="wrap_content"
-                                                        android:orientation="vertical"
-                                                        android:layout_marginHorizontal="10dp"
-                                                        >
+                                                        android:orientation="vertical">
 
                                                         <TextView
                                                             android:layout_width="wrap_content"
                                                             android:layout_height="wrap_content"
-                                                            android:padding="5dp"
-                                                            android:text="Vehicle Information"
+                                                            android:padding="5sp"
+                                                            android:text="Ticket History"
                                                             android:textColor="@color/black"
-                                                            android:textSize="15dp"
-                                                            android:textStyle="bold" />
+                                                            android:textSize="15sp"
+                                                            android:textStyle="bold"
+                                                            android:layout_gravity="center"/>
 
-                                                        <TableLayout
+                                                        <LinearLayout
                                                             android:layout_width="match_parent"
                                                             android:layout_height="wrap_content"
-                                                            android:background="@android:color/transparent">
+                                                            android:layout_gravity="center"
+                                                            android:layout_marginHorizontal="20dp"
+                                                            android:gravity="center"
+                                                            android:orientation="horizontal">
 
-                                                            <TableRow
+                                                            <androidx.cardview.widget.CardView
+                                                                android:layout_width="150dp"
+                                                                android:layout_height="35dp"
+                                                                android:layout_marginVertical="10dp"
+                                                                app:cardCornerRadius="20dp"
+                                                                app:cardElevation="0dp">
+
+                                                                <androidx.constraintlayout.widget.ConstraintLayout
+                                                                    android:layout_width="match_parent"
+                                                                    android:layout_height="match_parent"
+                                                                    android:layout_gravity="center"
+                                                                    android:background="@drawable/all_corner_shadow"
+                                                                    android:padding="3dp">
+
+                                                                    <androidx.cardview.widget.CardView
+                                                                        android:layout_width="match_parent"
+                                                                        android:layout_height="match_parent"
+                                                                        app:cardBackgroundColor="@color/white"
+                                                                        app:cardCornerRadius="20dp">
+
+                                                                        <LinearLayout
+                                                                            android:layout_width="match_parent"
+                                                                            android:layout_height="match_parent"
+                                                                            android:gravity="center"
+                                                                            android:layout_marginHorizontal="2dp">
+
+                                                                            <LinearLayout
+                                                                                android:layout_width="wrap_content"
+                                                                                android:layout_height="wrap_content"
+                                                                                android:layout_weight="1">
+
+                                                                                <EditText
+                                                                                    android:id="@+id/TicketSearchHolder"
+                                                                                    android:layout_width="match_parent"
+                                                                                    android:layout_height="match_parent"
+                                                                                    android:backgroundTint="@android:color/transparent"
+                                                                                    android:hint="type here..."
+                                                                                    android:padding="2dp"
+                                                                                    android:textColor="@color/black"
+                                                                                    android:textSize="15sp" />
+
+                                                                            </LinearLayout>
+
+                                                                            <ImageView
+                                                                                android:layout_width="20dp"
+                                                                                android:layout_height="wrap_content"
+                                                                                android:layout_gravity="center"
+                                                                                android:src="@drawable/search" />
+                                                                        </LinearLayout>
+                                                                    </androidx.cardview.widget.CardView>
+                                                                </androidx.constraintlayout.widget.ConstraintLayout>
+                                                            </androidx.cardview.widget.CardView>
+
+                                                            <Button
+                                                                android:id="@+id/searchTicket"
+                                                                android:layout_width="wrap_content"
+                                                                android:layout_height="35dp"
+                                                                android:background="@drawable/button_border"
+                                                                android:gravity="center"
+                                                                android:text="Search"
+                                                                android:textColor="@color/white"
+                                                                android:textSize="12dp"
+                                                                android:padding="0dp"
+                                                                app:backgroundTint="@null"
+                                                                android:layout_marginHorizontal="10dp"/>
+                                                        </LinearLayout>
+
+                                                            <com.google.android.material.card.MaterialCardView
                                                                 android:layout_width="match_parent"
-                                                                android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
+                                                                android:layout_height="300dp"
+                                                                android:layout_margin="6dp"
+                                                                app:cardCornerRadius="10dp"
+                                                                app:cardElevation="2dp"
+                                                                app:strokeWidth="2dp"
+                                                                app:strokeColor="@color/black"
+                                                                app:cardBackgroundColor="@color/background_color">
 
-                                                                <TextView
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
+                                                    <LinearLayout
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="wrap_content"
+                                                        android:orientation="vertical">
+
+                                                                <ScrollView
+                                                                    android:layout_width="match_parent"
+                                                                    android:layout_height="0dp"
                                                                     android:layout_weight="1"
-                                                                    android:text="Status"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:fillViewport="true"
+                                                                    android:fadeScrollbars="false">
 
-                                                                <TextView
+                                                                <TableLayout
+                                                                    android:id="@+id/TicketHistory"
                                                                     android:layout_width="wrap_content"
                                                                     android:layout_height="wrap_content"
-                                                                    android:gravity="center"
-                                                                    android:text=":"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    android:stretchColumns="*">
 
-                                                                <TextView
-                                                                    android:id="@+id/Status"
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-                                                                    android:text="EXPIRED"
+                                                                    <TableRow>
+                                                                        <TextView
+                                                                            android:id="@+id/ReferenceNoTicketHistory"
+                                                                            style="@style/tableHeader"
+                                                                            android:text="Reference No."
+                                                                            android:gravity="center"/>
 
-                                                                    android:textSize="15dp" />
+                                                                        <TextView
+                                                                            android:id="@+id/PlaceTicketHistory"
+                                                                            style="@style/tableHeader"
+                                                                            android:text="Place"
+                                                                            android:gravity="center"/>
 
-                                                                <TextView
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
+                                                                        <TextView
+                                                                            android:id="@+id/StatusTicketHistory"
+                                                                            style="@style/tableHeader"
+                                                                            android:text="Status"
+                                                                            android:gravity="center"/>
+                                                                    </TableRow>
 
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                    <TableRow>
+                                                                        <TextView
+                                                                            style="@style/tableCell"
+                                                                            android:id="@+id/TicketHistoryRefNum"
+                                                                            android:text="12345"/>
 
-                                                                <TextView
-                                                                    android:layout_width="wrap_content"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:gravity="center"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
+                                                                        <TextView
+                                                                            style="@style/tableCell"
+                                                                            android:text="Manila"/>
 
-                                                                <TextView
+                                                                        <TextView
+                                                                            style="@style/tableCell"
+                                                                            android:text="UNSETTLED"/>
+                                                                    </TableRow>
 
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-                                                                    android:textSize="15dp" />
-                                                            </TableRow>
+                                                                </TableLayout>
+                                                                </ScrollView>
+                                </LinearLayout>
+                                                            </com.google.android.material.card.MaterialCardView>
 
-                                                            <TableRow
-                                                                android:layout_width="match_parent"
-                                                                android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
 
-                                                                <TextView
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-                                                                    android:text="MV File Number"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
-
-                                                                <TextView
-                                                                    android:layout_width="wrap_content"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:gravity="center"
-                                                                    android:text=":"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
-
-                                                                <TextView
-                                                                    android:id="@+id/MVfileNumber"
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-                                                                    android:text="5678-1234567"
-                                                                    android:textSize="15dp" />
-
-                                                                <TextView
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
-
-                                                                <TextView
-                                                                    android:layout_width="wrap_content"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:gravity="center"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
-
-                                                                <TextView
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-                                                                    android:textSize="15dp" />
-                                                            </TableRow>
-
-                                                            <TableRow
-                                                                android:layout_width="match_parent"
-                                                                android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
-
-                                                                <TextView
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-                                                                    android:text="Model"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
-
-                                                                <TextView
-                                                                    android:layout_width="wrap_content"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:gravity="center"
-                                                                    android:text=":"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
-
-                                                                <TextView
-                                                                    android:id="@+id/Model"
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-                                                                    android:text="Fortuner Q"
-
-                                                                    android:textSize="15dp" />
-
-                                                                <TextView
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
-
-                                                                <TextView
-                                                                    android:layout_width="wrap_content"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:gravity="center"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
-
-                                                                <TextView
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-                                                                    android:textSize="15dp" />
-
-                                                            </TableRow>
-
-                                                            <TableRow
-                                                                android:layout_width="match_parent"
-                                                                android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
-
-                                                                <TextView
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-                                                                    android:text="Model"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
-
-                                                                <TextView
-                                                                    android:layout_width="wrap_content"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:gravity="center"
-                                                                    android:text=":"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
-
-                                                                <TextView
-                                                                    android:id="@+id/Model"
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-                                                                    android:text="Fortuner Q"
-
-                                                                    android:textSize="15dp" />
-
-                                                                <TextView
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
-
-                                                                <TextView
-                                                                    android:layout_width="wrap_content"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:gravity="center"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
-
-                                                                <TextView
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-
-                                                                    android:textSize="15dp" />
-
-                                                            </TableRow>
-                                                            <TableRow
-                                                                android:layout_width="match_parent"
-                                                                android:layout_height="wrap_content"
-                                                                android:paddingVertical="5dp">
-
-                                                                <TextView
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-                                                                    android:text="Model"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
-
-                                                                <TextView
-                                                                    android:layout_width="wrap_content"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:gravity="center"
-                                                                    android:text=":"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
-
-                                                                <TextView
-                                                                    android:id="@+id/Model"
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-                                                                    android:text="Fortuner Q"
-                                                                    android:textSize="15dp" />
-
-                                                                <TextView
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
-
-                                                                <TextView
-                                                                    android:layout_width="wrap_content"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:gravity="center"
-                                                                    android:textColor="@color/black"
-                                                                    android:textSize="15dp"
-                                                                    android:textStyle="bold" />
-
-                                                                <TextView
-                                                                    android:layout_width="0dp"
-                                                                    android:layout_height="wrap_content"
-                                                                    android:layout_weight="1"
-                                                                    android:textSize="15dp" />
-
-                                                            </TableRow>
-                                                        </TableLayout>
-
+                                                        <Button
+                                                            android:id="@+id/AddTicket"
+                                                            android:layout_width="match_parent"
+                                                            android:layout_height="match_parent"
+                                                            android:background="@drawable/button_border"
+                                                            android:gravity="center"
+                                                            android:text="Add Ticket"
+                                                            android:textStyle="bold"
+                                                            android:layout_marginVertical="20dp"
+                                                            android:layout_marginHorizontal="40dp"
+                                                            android:textColor="@color/white"
+                                                            android:textSize="15dp"
+                                                            app:backgroundTint="@null"/>
 
                                                     </LinearLayout>
-
                                                 </com.google.android.material.card.MaterialCardView>
                                             </androidx.constraintlayout.widget.ConstraintLayout>
                                         </androidx.cardview.widget.CardView>
                                     </LinearLayout>
-                                    <Button
-                                        android:id="@+id/Issue_Citation"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="match_parent"
-                                        android:background="@drawable/button_border"
-                                        android:gravity="center"
-                                        android:text="Issue Citation"
-                                        android:textStyle="bold"
-                                        android:layout_marginVertical="20dp"
-                                        android:layout_marginHorizontal="40dp"
-                                        android:textColor="@color/white"
-                                        android:textSize="15dp"
-                                        app:backgroundTint="@null"/>
                                 </LinearLayout>
                             </ScrollView>
                         </LinearLayout>
 
-                    </com.google.android.material.card.MaterialCardView>
 
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </androidx.cardview.widget.CardView>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -1242,7 +1079,7 @@
                                 <ImageView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:padding="5dp"
+                                    android:padding="5sp"
                                     android:src="@drawable/home" />
 
                                 <TextView
@@ -1258,11 +1095,31 @@
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </androidx.cardview.widget.CardView>
             </LinearLayout>
-        </LinearLayout>
+    </LinearLayout>
     </LinearLayout>
 
     <include
         android:id="@+id/header"
         layout="@layout/header"
         />
+
+    <FrameLayout
+        android:id="@+id/overlay_logout_notification"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:layout_gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="20dp"
+        android:background="#80EBF2FA">
+
+
+
+        <include layout="@layout/logout_notification"/>
+
+
+    </FrameLayout>
+
 </FrameLayout>
+</LinearLayout>

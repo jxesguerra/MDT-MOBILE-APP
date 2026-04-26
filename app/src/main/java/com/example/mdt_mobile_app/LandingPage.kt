@@ -5,8 +5,10 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import kotlin.jvm.java
 import androidx.core.view.updateLayoutParams
 
@@ -20,7 +22,8 @@ class LandingPage : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.landing_page)
-
+        btn1 = findViewById(R.id.btn1)
+        notifvar = findViewById(R.id.notifvar)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -35,11 +38,10 @@ class LandingPage : AppCompatActivity() {
 
             }
 
-            insets
+            WindowInsetsCompat.CONSUMED
         }
 
-        btn1 = findViewById(R.id.btn1)
-        notifvar = findViewById(R.id.notifvar)
+
 
         btn1.setOnClickListener(object : View.OnClickListener {
             override fun onClick(v: View?) {
@@ -48,5 +50,10 @@ class LandingPage : AppCompatActivity() {
                 startActivity(intent)
             }
         })
+
+        window.navigationBarColor = ContextCompat.getColor(this, R.color.background_color)
+        val insetsController = WindowInsetsControllerCompat(window, window.decorView)
+        insetsController.isAppearanceLightNavigationBars = true
+
     }
 }

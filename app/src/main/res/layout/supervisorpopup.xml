@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:background="@android:color/transparent">
+
+    <com.google.android.material.card.MaterialCardView
+
+        android:layout_width="375dp"
+        android:layout_height="504dp"
+        android:layout_margin="20dp"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginLeft="10dp"
+        android:maxWidth="40dp"
+        android:maxHeight="740dp"
+        android:minWidth="30dp"
+        android:minHeight="640dp"
+        android:outlineProvider="background"
+        app:cardBackgroundColor="@color/background_color"
+        app:cardCornerRadius="25dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:strokeColor="#064789"
+        app:strokeWidth="2dp"
+
+        >
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_margin="5dp"
+            >
+
+            <ImageButton
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:layout_gravity="end"
+                android:src="@drawable/close"
+                android:background="@null"
+                android:scaleType="centerInside"
+                />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="25dp"
+                android:autoSizeMaxTextSize="20sp"
+                android:autoSizeMinTextSize="15sp"
+                android:autoSizeStepGranularity="2sp"
+                android:autoSizeTextType="uniform"
+                android:text="Ticket History"
+                android:maxLines="1"
+                android:textColor="#064789"
+                android:textStyle="bold"
+                android:gravity="center"
+                />
+
+            <!--      Identifiers      -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textStyle="bold"
+                    android:layout_weight="2"
+                    android:text="Reference Number"
+                    />
+
+                <TextView
+                    android:layout_width="12dp"
+                    android:layout_height="wrap_content"
+                    android:textStyle="bold"
+                    android:text=" : "
+                    />
+
+                <TextView
+                    android:id="@+id/referenceId"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="3"
+                    android:text=" 0987654321"
+                    android:textSize="12sp"
+                    />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textStyle="bold"
+                    android:layout_weight="2"
+                    android:text="Date Issued "
+                    />
+
+                <TextView
+                    android:layout_width="12dp"
+                    android:layout_height="wrap_content"
+                    android:textStyle="bold"
+                    android:text=" : "
+                    />
+
+                <TextView
+                    android:id="@+id/dateIssued"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="3"
+                    android:text=" March 12, 2026 "
+                    android:textSize="12sp"
+                    />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:textStyle="bold"
+                    android:text="Status "
+                    android:layout_gravity="center" />
+
+                <TextView
+                    android:layout_width="12dp"
+                    android:layout_height="wrap_content"
+                    android:textStyle="bold"
+                    android:text=" : "
+                    android:layout_gravity="center"
+                    />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="3"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/statusTicketHistory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="UNSETTLED"
+                        android:textStyle="bold"
+                        android:layout_gravity="center"
+                        android:textSize="12sp"/>
+
+                    <Button
+                        android:id="@+id/changeButton"
+                        android:layout_width="80dp"
+                        android:layout_height="32dp"
+                        android:text="Change"
+                        android:textSize="9sp"
+                        android:layout_marginStart="8dp"
+                        android:backgroundTint="@color/Button_color"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:textStyle="bold"
+                    android:text="Location "
+                    />
+
+                <TextView
+                    android:layout_width="12dp"
+                    android:layout_height="wrap_content"
+                    android:textStyle="bold"
+                    android:text=" : "
+                    />
+
+
+                <TextView
+                    android:id="@+id/location"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="3"
+                    android:text=" McArthur Highway, Angeles City "
+                    android:textSize="12sp"
+                    />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:textStyle="bold"
+                    android:text="Violation Details "
+
+                    />
+
+                <TextView
+                    android:layout_width="12dp"
+                    android:layout_height="wrap_content"
+                    android:textStyle="bold"
+                    android:text=" : "
+
+                    />
+
+                <TableLayout
+                    android:id="@+id/violationDetails"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="3"
+                    android:stretchColumns="*">
+
+                    <TableRow>
+
+                        <TextView
+                            style="@style/tableHeader"
+                            android:text="• Over speeding \n   (Exceeded speed limit of 60 km/h) \n • No Seatbelt \n • Beating the Red Light"
+                            android:textSize="12sp" />
+                    </TableRow>
+
+                </TableLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:textStyle="bold"
+                    android:text="Officer In Charge "
+                    />
+
+                <TextView
+                    android:layout_width="12dp"
+                    android:layout_height="wrap_content"
+                    android:textStyle="bold"
+                    android:text=" : "
+                    />
+
+                <TextView
+                    android:id="@+id/officerInCharge"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="3"
+                    android:textSize="12sp"
+                    android:text="Delos Reyes, Raven Angelo"
+                    />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:textStyle="bold"
+                    android:text="Officer Notes "
+                    />
+
+                <TextView
+                    android:layout_width="12dp"
+                    android:layout_height="wrap_content"
+                    android:textStyle="bold"
+                    android:text=" : "
+                    />
+
+                <TextView
+                    android:id="@+id/officerNotes"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="3"
+                    android:textSize="12sp"
+                    android:text="Driver was stopped after running a red light and observed speeding. \n\nDuring inspection, the driver was also not wearing a seatbelt."
+                    />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="45dp"
+                >
+
+                <Button
+                    android:id="@+id/editButton"
+                    android:layout_width="87dp"
+                    android:layout_height="45dp"
+                    android:text="Edit"
+                    android:textSize="16sp"
+                    android:layout_weight="2"
+                    android:layout_marginHorizontal="25dp"
+                    android:backgroundTint="@color/Button_color"
+                    app:icon="@drawable/edit"
+                    app:iconGravity="textStart"
+                    app:iconPadding="1dp"
+                    app:iconTint="@color/white"
+                    app:iconSize="24dp"
+                    />
+
+                <Button
+                    android:id="@+id/printButton"
+                    android:layout_width="87dp"
+                    android:layout_height="45dp"
+                    android:text="Print"
+                    android:textSize="16sp"
+                    android:layout_weight="2"
+                    android:layout_marginHorizontal="25dp"
+                    android:backgroundTint="@color/Button_color"
+                    app:icon="@drawable/print"
+                    app:iconGravity="textStart"
+                    app:iconPadding="6dp"
+                    app:iconTint="@color/white"
+                    app:iconSize="20dp"
+                    />
+
+            </LinearLayout>
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+    </com.google.android.material.card.MaterialCardView>
+
+
+
+</FrameLayout>
