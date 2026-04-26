@@ -14,19 +14,28 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.google.android.material.navigation.NavigationView
 import android.view.animation.AnimationUtils
+import okhttp3.ResponseBody
+import org.json.JSONObject
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
 
 class Plate_Num : AppCompatActivity() {
     lateinit var notifvar : View
 
     lateinit var vehicleLookupContent : LinearLayout
+    private val baseUrl = "http://your_ip:8080/"
 
 //    vehicle search
-    lateinit var searchVehicle : TextView
+    lateinit var searchVehicle : EditText
     lateinit var searchVehicleBtn : Button
 
 //    vehicle Info
@@ -101,7 +110,10 @@ class Plate_Num : AppCompatActivity() {
 
         //        PRINTING THE CONTENT IN SEARCH
         val receivedText = intent.getStringExtra("KEY")
-        searchVehicle.text = receivedText
+        if (!receivedText.isNullOrBlank()) {
+            searchVehicle.setText(receivedText.trim())
+            performVehicleSearch(receivedText.trim())
+        }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.vehicle_lookup)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -168,14 +180,126 @@ class Plate_Num : AppCompatActivity() {
 
         searchVehicleBtn.setOnClickListener(object : View.OnClickListener {
             override fun onClick(v: View?) {
-                val intent = Intent(this@Plate_Num, Scanner::class.java)
-                intent.putExtra("SCAN_MODE","LICENSE")
-                startActivity(intent)
-                overridePendingTransition(0, 0)
-                finish()
+                val query = searchVehicle.text.toString().trim()
+                performVehicleSearch(query)
             }
         })
 
+    }
+
+    private fun performVehicleSearch(searchNumber: String) {
+        if (searchNumber.isBlank()) {
+            Toast.makeText(this, "Please input a plate number.", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val sharedPreferences = getSharedPreferences("com.example.mdt_mobile_app", MODE_PRIVATE)
+        val token = sharedPreferences.getString("token", null)
+
+        if (token.isNullOrBlank()) {
+            Toast.makeText(this, "Session expired. Please login again.", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this@Plate_Num, LoginPage::class.java))
+            finish()
+            return
+        }
+
+        searchVehicleBtn.isEnabled = false
+        searchVehicleBtn.text = "Searching..."
+
+        val retrofit = Retrofit.Builder()
+            .baseUrl(baseUrl)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+
+        val apiService = retrofit.create(ApiService::class.java)
+        val payload = hashMapOf("search_number" to searchNumber)
+
+        apiService.searchVehicle("Bearer $token", payload).enqueue(object : Callback<ResponseBody> {
+            override fun onResponse(call: Call<ResponseBody>, response: Response<ResponseBody>) {
+                searchVehicleBtn.isEnabled = true
+                searchVehicleBtn.text = "Search"
+
+                val bodyString = response.body()?.string()
+                val errorString = response.errorBody()?.string()
+
+                if (!response.isSuccessful || bodyString.isNullOrBlank()) {
+                    val message = if (!errorString.isNullOrBlank()) {
+                        try {
+                            JSONObject(errorString).optString("message", "Vehicle not found.")
+                        } catch (_: Exception) {
+                            "Vehicle not found."
+                        }
+                    } else {
+                        "Vehicle not found."
+                    }
+                    Toast.makeText(this@Plate_Num, message, Toast.LENGTH_SHORT).show()
+                    clearVehicleFields()
+                    return
+                }
+
+                try {
+                    val json = JSONObject(bodyString)
+                    val data = json.getJSONObject("data")
+                    val vehicle = data.getJSONObject("vehicle")
+                    val owner = data.getJSONObject("owner")
+
+                    status.text = vehicle.optString("regStatus", "N/A")
+                    mvFile.text = vehicle.optString("mvFileNumber", "N/A")
+                    model.text = vehicle.optString("model", "N/A")
+                    carColor.text = vehicle.optString("color", "N/A")
+                    regExp.text = vehicle.optString("expiryDate", "N/A")
+                    plateNum.text = vehicle.optString("plateNumber", "N/A")
+                    makerBrand.text = vehicle.optString("make", "N/A")
+                    modelYear.text = vehicle.optString("year", "N/A")
+                    vin.text = vehicle.optString("vin", "N/A")
+
+                    val firstName = owner.optString("firstName", "")
+                    val middleName = owner.optString("middleName", "")
+                    val lastName = owner.optString("lastName", "")
+                    val suffix = owner.optString("suffix", "")
+                    ownerName.text = listOf(firstName, middleName, lastName, suffix)
+                        .filter { it.isNotBlank() }
+                        .joinToString(" ")
+                        .ifBlank { "N/A" }
+
+                    licenseNum.text = owner.optString("licenseNumber", "N/A")
+                    address.text = owner.optString("address", "N/A")
+
+                    // Insurance fields are not returned by current API payload.
+                    insuComp.text = "N/A"
+                    policyNo.text = "N/A"
+                    expiryDate.text = "N/A"
+                } catch (e: Exception) {
+                    clearVehicleFields()
+                    Toast.makeText(this@Plate_Num, "Invalid server response.", Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            override fun onFailure(call: Call<ResponseBody>, t: Throwable) {
+                searchVehicleBtn.isEnabled = true
+                searchVehicleBtn.text = "Search"
+                clearVehicleFields()
+                Toast.makeText(this@Plate_Num, "Network error: ${t.localizedMessage}", Toast.LENGTH_SHORT).show()
+            }
+        })
+    }
+
+    private fun clearVehicleFields() {
+        status.text = "N/A"
+        mvFile.text = "N/A"
+        model.text = "N/A"
+        carColor.text = "N/A"
+        regExp.text = "N/A"
+        plateNum.text = "N/A"
+        makerBrand.text = "N/A"
+        modelYear.text = "N/A"
+        vin.text = "N/A"
+        ownerName.text = "N/A"
+        licenseNum.text = "N/A"
+        address.text = "N/A"
+        insuComp.text = "N/A"
+        policyNo.text = "N/A"
+        expiryDate.text = "N/A"
     }
 
 }

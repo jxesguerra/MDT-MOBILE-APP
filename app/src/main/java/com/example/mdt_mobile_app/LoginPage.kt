@@ -249,10 +249,10 @@ class LoginPage : AppCompatActivity() {
             }
         })
 
-//        if(sharedPreferences.getString("loginStatus", "false").equals("true")){
-//            startActivity(Intent(applicationContext, MainActivity::class.java))
-//            finish()
-//        } this is for auto login boi
+        if(sharedPreferences.getString("loginStatus", "false").equals("true")){
+            startActivity(Intent(applicationContext, MainActivity::class.java))
+            finish()
+        } //this is for auto login boi
 
 
         contButton.setOnClickListener {

@@ -107,27 +107,26 @@ class Scanner : AppCompatActivity() {
         search.setOnClickListener {
             val input = resultText.text.toString().trim()
 
+            if (input.isBlank()) {
+                resultText.error = "No scan result yet"
+                return@setOnClickListener
+            }
+
             if (currentScanMode == "LICENSE") {
-                if (input.contains("license", ignoreCase = true) || input.contains("N04-15-004570", ignoreCase = true))
-                {
-                    val intent = Intent(this, License::class.java).apply{
-                        putExtra("KEY", input)
-                    }
-                    startActivity(intent)
-                    overridePendingTransition(0, 0)
-                    finish()
+                val intent = Intent(this, License::class.java).apply{
+                    putExtra("KEY", input)
                 }
+                startActivity(intent)
+                overridePendingTransition(0, 0)
+                finish()
             }
             else if (currentScanMode == "PLATE"){
-                if (input.contains("plate", ignoreCase = true) || input.contains("car", ignoreCase = true))
-                {
-                    val intent = Intent(this, Plate_Num::class.java).apply{
-                        putExtra("KEY", input)
-                    }
-                    startActivity(intent)
-                    overridePendingTransition(0, 0)
-                    finish()
+                val intent = Intent(this, Plate_Num::class.java).apply{
+                    putExtra("KEY", input)
                 }
+                startActivity(intent)
+                overridePendingTransition(0, 0)
+                finish()
             } else { resultText.error = "Invalid input (try 'license' or 'plate')"}
         }
 
