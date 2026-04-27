@@ -308,15 +308,28 @@ class LoginPage : AppCompatActivity() {
                         val jsonObjectData = jsonObject.getJSONObject("data")
                         val jsonObjectUser = jsonObjectData.getJSONObject("user")
                         val tokenAuth = jsonObjectData.getString("token")
-                        val name = jsonObjectUser.getString("first_name")
+                        val firstName = jsonObjectUser.optString("first_name", "").trim()
+                        val middleName = jsonObjectUser.optString("middle_name", "").trim()
+                        val lastName = jsonObjectUser.optString("last_name", "").trim()
+                        val suffix = jsonObjectUser.optString("suffix", "").trim()
+                        val fullName = listOf(firstName, middleName, lastName, suffix)
+                            .filter { it.isNotBlank() }
+                            .joinToString(" ")
+                            .ifBlank { firstName }
                         val email = jsonObjectUser.getString("email")
                         val status = jsonObject.getString("status")
 
                         editor.putString("token", tokenAuth)
-                        editor.putString("name", name)
+                        editor.putString("name", fullName)
+                        editor.putString("first_name", firstName)
+                        editor.putString("middle_name", middleName)
+                        editor.putString("last_name", lastName)
+                        editor.putString("suffix", suffix)
                         editor.putString("email", email)
                         editor.putString("loginStatus", "true")
                         editor.apply()
+
+                        SessionManager.officerName = fullName
 
                         mediaPlayer.start()
                         showOverlay(loginnotification)

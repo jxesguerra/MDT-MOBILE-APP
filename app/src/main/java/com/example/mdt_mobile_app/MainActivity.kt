@@ -56,9 +56,6 @@ class MainActivity : AppCompatActivity() {
         val menu = header.findViewById<NavigationView>(R.id.sideMenu)
         val bg = header.findViewById<View>(R.id.Bg)
 
-//        way to override the officer name
-        SessionManager.officerName = "overwrite officer name"
-
         InsideDrawersHelper.setup(this)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.activitymain)) { v, insets ->

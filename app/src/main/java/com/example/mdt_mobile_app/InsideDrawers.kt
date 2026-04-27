@@ -19,10 +19,18 @@ object InsideDrawersHelper {
 
     private fun setupHeader(activity: AppCompatActivity) {
         val header = activity.findViewById<View>(R.id.header)
-// for overiding officername
+        val prefs = activity.getSharedPreferences("com.example.mdt_mobile_app", AppCompatActivity.MODE_PRIVATE)
+        val persistedName = prefs.getString("name", "")?.trim().orEmpty()
 
-        header?.findViewById<TextView>(R.id.officerName)?.text =
-            SessionManager.officerName
+        if (SessionManager.officerName.isBlank() && persistedName.isNotBlank()) {
+            SessionManager.officerName = persistedName
+        }
+
+        val displayName = SessionManager.officerName.ifBlank {
+            if (persistedName.isNotBlank()) persistedName else "Officer"
+        }
+
+        header?.findViewById<TextView>(R.id.officerName)?.text = displayName
     }
 
     private fun setupNavigation(activity: AppCompatActivity) {

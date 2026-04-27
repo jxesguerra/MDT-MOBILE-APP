@@ -38,3 +38,4 @@ Thumbs.db
 # Captures and Proguard
 captures/
 proguard/
+app/src/main/java/com/example/mdt_mobile_app/BackendConfig.kt
