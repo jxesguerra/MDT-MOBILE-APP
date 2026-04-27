@@ -39,6 +39,7 @@ class LoginPage : AppCompatActivity() {
     private lateinit var editor: SharedPreferences.Editor
     private lateinit var emailInput: EditText
     private lateinit var pwdInput: EditText
+    private lateinit var forgotEmailInput: EditText
 
     //frames
     private lateinit var mainframe: FrameLayout
@@ -97,6 +98,7 @@ class LoginPage : AppCompatActivity() {
 
         emailInput = findViewById(R.id.emailInput)
         pwdInput = findViewById(R.id.pwdInput)
+        forgotEmailInput = findViewById(R.id.forgotEmailInput)
 
         mainframe = findViewById(R.id.mainframe)
 
@@ -184,8 +186,7 @@ class LoginPage : AppCompatActivity() {
             showOverlay(forgotPass)
         }
         emailBtn.setOnClickListener {
-            showOverlay(requestSentCont)
-            hideOverlay(forgotPass)
+            submitForgotPasswordTicket()
         }
 
 // close frames
@@ -364,6 +365,62 @@ class LoginPage : AppCompatActivity() {
                 // Network error (e.g., no internet or wrong IP)
                 Toast.makeText(
                     getApplicationContext(),
+                    "Network Error: " + t.localizedMessage,
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        })
+    }
+
+    private fun submitForgotPasswordTicket() {
+        val email = forgotEmailInput.text.toString().trim()
+
+        if (email.isBlank()) {
+            Toast.makeText(this, "Please enter your email.", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        emailBtn.isEnabled = false
+        emailBtn.text = "Sending..."
+
+        val retrofit = Retrofit.Builder()
+            .baseUrl(BackendConfig.BASE_URL)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+        val apiService = retrofit.create(ApiService::class.java)
+        val payload = hashMapOf("email" to email)
+
+        apiService.submitForgotPasswordTicket(payload).enqueue(object : Callback<ResponseBody> {
+            override fun onResponse(call: Call<ResponseBody>, response: Response<ResponseBody>) {
+                emailBtn.isEnabled = true
+                emailBtn.text = "Send Email"
+
+                if (response.isSuccessful) {
+                    showOverlay(requestSentCont)
+                    hideOverlay(forgotPass)
+                    forgotEmailInput.text?.clear()
+                    return
+                }
+
+                val errorMessage = try {
+                    val errorBody = response.errorBody()?.string().orEmpty()
+                    if (errorBody.isNotBlank()) {
+                        JSONObject(errorBody).optString("message", "Failed to send support ticket.")
+                    } else {
+                        "Failed to send support ticket."
+                    }
+                } catch (_: Exception) {
+                    "Failed to send support ticket."
+                }
+
+                Toast.makeText(this@LoginPage, errorMessage, Toast.LENGTH_SHORT).show()
+            }
+
+            override fun onFailure(call: Call<ResponseBody>, t: Throwable) {
+                emailBtn.isEnabled = true
+                emailBtn.text = "Send Email"
+                Toast.makeText(
+                    this@LoginPage,
                     "Network Error: " + t.localizedMessage,
                     Toast.LENGTH_SHORT
                 ).show()

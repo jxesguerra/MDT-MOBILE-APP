@@ -25,4 +25,10 @@ public interface ApiService {
             @Header("Authorization") String authToken,
             @Body Map<String, String> body
     );
+
+    @POST("api/forgot-password-ticket")
+    @Headers("Accept: application/json")
+    Call<ResponseBody> submitForgotPasswordTicket(
+            @Body Map<String, String> body
+    );
 }
