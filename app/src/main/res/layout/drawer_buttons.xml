@@ -24,12 +24,13 @@
         android:textStyle="bold" />
 
     <TextView
+        android:id="@+id/drawerOfficerName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:textSize="23sp"
         android:textAlignment="center"
-        android:text="Delos Reyes, Raven Angelo"/>
+        android:text="If you're reading this, there was an error"/>
 
     <View
         android:layout_width="match_parent"

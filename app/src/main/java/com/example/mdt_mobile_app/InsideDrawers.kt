@@ -31,6 +31,7 @@ object InsideDrawersHelper {
         }
 
         header?.findViewById<TextView>(R.id.officerName)?.text = displayName
+        header?.findViewById<TextView>(R.id.drawerOfficerName)?.text = displayName
     }
 
     private fun setupNavigation(activity: AppCompatActivity) {
@@ -51,6 +52,10 @@ object InsideDrawersHelper {
             logoutNotification?.visibility = View.VISIBLE
 
             Handler(Looper.getMainLooper()).postDelayed({
+                val prefs = activity.getSharedPreferences("com.example.mdt_mobile_app", AppCompatActivity.MODE_PRIVATE)
+                prefs.edit().clear().apply()
+                SessionManager.officerName = ""
+
                 val intent = Intent(activity, LoginPage::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 activity.startActivity(intent)
