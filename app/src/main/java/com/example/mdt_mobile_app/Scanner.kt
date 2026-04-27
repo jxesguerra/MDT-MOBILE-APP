@@ -307,7 +307,9 @@ class Scanner : AppCompatActivity() {
                         if (match != null) {
                             isDetected = true
 
-                            val cleanedResult = match.value.replace(" ", "-")
+                            val cleanedResult = match.value
+                                .replace(Regex("\\s+"), " ")
+                                .trim()
 
                             runOnUiThread {
                                 resultText.text = cleanedResult
