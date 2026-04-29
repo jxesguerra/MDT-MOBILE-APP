@@ -9,6 +9,14 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
+import okhttp3.ResponseBody
+import org.json.JSONObject
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -26,7 +34,7 @@ class License : AppCompatActivity() {
 
 //    search licens
 
-    lateinit var searchLicense : TextView
+    lateinit var searchLicense : EditText
     lateinit var searchLicenseBtn : Button
 
 //    ticket Search
@@ -111,7 +119,10 @@ class License : AppCompatActivity() {
 
 //        PRINTING THE CONTENT IN SEARCH
         val receivedText = intent.getStringExtra("KEY")
-        searchLicense.text = receivedText
+        if (!receivedText.isNullOrBlank()) {
+            searchLicense.setText(receivedText.trim())
+            performLicenseSearch(receivedText.trim())
+        }
 
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.vehicle_lookup)) { v, insets ->
@@ -176,14 +187,138 @@ class License : AppCompatActivity() {
 
         searchLicenseBtn.setOnClickListener(object : View.OnClickListener {
             override fun onClick(v: View?) {
-                val intent = Intent(this@License, Scanner::class.java)
-                intent.putExtra("SCAN_MODE","LICENSE")
-                startActivity(intent)
-                overridePendingTransition(0, 0)
-                finish()
+                val query = searchLicense.text.toString().trim()
+                performLicenseSearch(query)
             }
         })
 
+    }
+
+    private fun performLicenseSearch(licenseNumber: String) {
+        if (licenseNumber.isBlank()) {
+            Toast.makeText(this, "Please enter a license number.", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val plateRegex = Regex("^[A-Z]{3}\\s?\\d{4}$")
+        val mvFileRegex = Regex("^\\d{4}-\\d{7}$")
+
+        if (plateRegex.matches(licenseNumber) || mvFileRegex.matches(licenseNumber)) {
+            Toast.makeText(this, "Vehicle identifiers belong in Vehicle Lookup.", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val sharedPreferences = getSharedPreferences("com.example.mdt_mobile_app", MODE_PRIVATE)
+        val token = sharedPreferences.getString("token", null)
+
+        if (token.isNullOrBlank()) {
+            Toast.makeText(this, "Session expired. Please login again.", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this@License, LoginPage::class.java))
+            finish()
+            return
+        }
+
+        searchLicenseBtn.isEnabled = false
+        searchLicenseBtn.text = "Searching..."
+
+        val retrofit = Retrofit.Builder()
+            .baseUrl(BackendConfig.BASE_URL)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+
+        val apiService = retrofit.create(ApiService::class.java)
+
+        apiService.searchLicense("Bearer $token", licenseNumber).enqueue(object : Callback<ResponseBody> {
+            override fun onResponse(call: Call<ResponseBody>, response: Response<ResponseBody>) {
+                searchLicenseBtn.isEnabled = true
+                searchLicenseBtn.text = "Search"
+
+                val bodyString = response.body()?.string()
+                val errorString = response.errorBody()?.string()
+
+                if (!response.isSuccessful || bodyString.isNullOrBlank()) {
+                    val message = if (!errorString.isNullOrBlank()) {
+                        try {
+                            JSONObject(errorString).optString("message", "License not found.")
+                        } catch (_: Exception) {
+                            "License not found."
+                        }
+                    } else {
+                        "License not found."
+                    }
+                    Toast.makeText(this@License, message, Toast.LENGTH_SHORT).show()
+                    clearLicenseFields()
+                    return
+                }
+
+                try {
+                    val json = JSONObject(bodyString)
+                    val data = json.getJSONObject("data")
+                    val license = data.getJSONObject("license")
+                    val person = data.getJSONObject("person")
+                    val tickets = data.optJSONArray("tickets")
+
+                    licenseStat.text = license.optString("status", "N/A")
+                    licenseNum.text = license.optString("licenseNumber", "N/A")
+                    licenseType.text = license.optString("type", "N/A")
+                    issuedDate.text = license.optString("issueDate", "N/A")
+                    expiryDate.text = license.optString("expiryDate", "N/A")
+
+                    firstName.text = person.optString("firstName", "N/A")
+                    middleName.text = person.optString("middleName", "N/A")
+                    lastName.text = person.optString("lastName", "N/A")
+                    dateOfBirth.text = person.optString("dateOfBirth", "N/A")
+                    sex.text = person.optString("gender", "N/A")
+                    address.text = person.optString("address", "N/A")
+                    nationality.text = person.optString("nationality", "N/A")
+                    personHeight.text = person.optString("height", "N/A")
+                    personWeight.text = person.optString("weight", "N/A")
+                    eyeColor.text = person.optString("eyeColor", "N/A")
+
+                    if (tickets != null && tickets.length() > 0) {
+                        val ticket = tickets.getJSONObject(0)
+                        referenceNumberTicketHistory.text = ticket.optString("refNumber", "N/A")
+                        placeTicketHistory.text = ticket.optString("placeOfIncident", "N/A")
+                        statsTicketHistory.text = ticket.optString("status", "N/A")
+                    } else {
+                        referenceNumberTicketHistory.text = "N/A"
+                        placeTicketHistory.text = "N/A"
+                        statsTicketHistory.text = "N/A"
+                    }
+                } catch (e: Exception) {
+                    clearLicenseFields()
+                    Toast.makeText(this@License, "Invalid server response.", Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            override fun onFailure(call: Call<ResponseBody>, t: Throwable) {
+                searchLicenseBtn.isEnabled = true
+                searchLicenseBtn.text = "Search"
+                clearLicenseFields()
+                Toast.makeText(this@License, "Network error: ${t.localizedMessage}", Toast.LENGTH_SHORT).show()
+            }
+        })
+    }
+
+    private fun clearLicenseFields() {
+        licenseStat.text = "N/A"
+        licenseNum.text = "N/A"
+        licenseType.text = "N/A"
+        issuedDate.text = "N/A"
+        expiryDate.text = "N/A"
+        firstName.text = "N/A"
+        middleName.text = "N/A"
+        lastName.text = "N/A"
+        dateOfBirth.text = "N/A"
+        sex.text = "N/A"
+        address.text = "N/A"
+        nationality.text = "N/A"
+        personHeight.text = "N/A"
+        personWeight.text = "N/A"
+        eyeColor.text = "N/A"
+        referenceNumberTicketHistory.text = "N/A"
+        placeTicketHistory.text = "N/A"
+        statsTicketHistory.text = "N/A"
     }
 
 }

@@ -3,9 +3,11 @@ import okhttp3.ResponseBody;
 import java.util.Map;
 import retrofit2.Call;
 import retrofit2.http.Body;
+import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.Headers;
 import retrofit2.http.POST;
+import retrofit2.http.Query;
 
 public interface ApiService {
     @POST("api/login")
@@ -24,6 +26,13 @@ public interface ApiService {
     Call<ResponseBody> searchVehicle(
             @Header("Authorization") String authToken,
             @Body Map<String, String> body
+    );
+
+    @GET("api/license/search")
+    @Headers("Accept: application/json")
+    Call<ResponseBody> searchLicense(
+            @Header("Authorization") String authToken,
+            @Query("license_number") String licenseNumber
     );
 
     @POST("api/forgot-password-ticket")

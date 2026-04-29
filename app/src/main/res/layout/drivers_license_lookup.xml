@@ -88,13 +88,15 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1">
 
-                                <TextView
+                                <EditText
                                     android:id="@+id/searchLicense"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:backgroundTint="@android:color/transparent"
+                                    android:hint="type here..."
+                                    android:imeOptions="actionSearch"
+                                    android:inputType="text"
                                     android:padding="2dp"
-                                    android:text=""
                                     android:textColor="@color/black"
                                     android:textSize="15sp" />
 

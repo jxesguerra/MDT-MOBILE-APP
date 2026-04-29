@@ -146,16 +146,11 @@ class Plate_Num : AppCompatActivity() {
 
         InsideDrawersHelper.setup(this)
 
-        issueCitation.setOnClickListener(object : View.OnClickListener {
-            override fun onClick(v: View?) {
-                val licensenum = licenseNum.text.toString()
-                val intent = Intent(this@Plate_Num, License::class.java)
-                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                intent.putExtra("KEY", licensenum)
-                startActivity(intent)
-                overridePendingTransition(0, 0)
-            }
-        })
+        issueCitation.isEnabled = false
+        issueCitation.alpha = 0.5f
+        issueCitation.setOnClickListener {
+            Toast.makeText(this@Plate_Num, "Use License Lookup for license searches.", Toast.LENGTH_SHORT).show()
+        }
 
         //        for press back animation
         onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
@@ -189,6 +184,12 @@ class Plate_Num : AppCompatActivity() {
     private fun performVehicleSearch(searchNumber: String) {
         if (searchNumber.isBlank()) {
             Toast.makeText(this, "Please input a plate number.", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val licenseRegex = Regex("[A-Z][A-Z0-9]{2}-[A-Z0-9]{2}-[A-Z0-9]{6}")
+        if (licenseRegex.matches(searchNumber)) {
+            Toast.makeText(this, "License numbers must be searched in License Lookup.", Toast.LENGTH_SHORT).show()
             return
         }
 
