@@ -29,7 +29,7 @@ https://github.com/fnzh-i/
 ### 👨‍💻 Authors
 Author: **@fnzh-i**
 
-Co-Author: **@JR-Choa** **@jxesguerra** **@Adjoyjoy**
+Co-Author: **@JR-Choa** **@jxesguerra** **@Adjoyjoy** **@larselkan**
 
 Role: Web & App Developers
 
