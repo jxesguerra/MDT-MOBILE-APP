@@ -219,6 +219,15 @@ class Plate_Num : AppCompatActivity() {
                 searchVehicleBtn.isEnabled = true
                 searchVehicleBtn.text = "Search"
 
+                if (response.code() == 401) {
+                    val prefs = getSharedPreferences("com.example.mdt_mobile_app", MODE_PRIVATE)
+                    prefs.edit().clear().apply()
+                    Toast.makeText(this@Plate_Num, "Session expired. Please login again.", Toast.LENGTH_SHORT).show()
+                    startActivity(Intent(this@Plate_Num, LoginPage::class.java))
+                    finish()
+                    return
+                }
+
                 val bodyString = response.body()?.string()
                 val errorString = response.errorBody()?.string()
 

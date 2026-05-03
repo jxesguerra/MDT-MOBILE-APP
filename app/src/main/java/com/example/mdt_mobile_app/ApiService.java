@@ -28,11 +28,11 @@ public interface ApiService {
             @Body Map<String, String> body
     );
 
-    @GET("api/license/search")
+    @POST("api/license/search")
     @Headers("Accept: application/json")
     Call<ResponseBody> searchLicense(
             @Header("Authorization") String authToken,
-            @Query("license_number") String licenseNumber
+            @Body Map<String, String> body
     );
 
     @POST("api/forgot-password-ticket")

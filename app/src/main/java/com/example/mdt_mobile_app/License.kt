@@ -3,6 +3,7 @@ package com.example.mdt_mobile_app
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
@@ -227,14 +228,36 @@ class License : AppCompatActivity() {
             .build()
 
         val apiService = retrofit.create(ApiService::class.java)
+        val payload = hashMapOf("license_number" to licenseNumber)
 
-        apiService.searchLicense("Bearer $token", licenseNumber).enqueue(object : Callback<ResponseBody> {
+        Log.d(
+            "LicenseLookup",
+            "request license_number=$licenseNumber token_len=${token.length} token_tail=${token.takeLast(4)}"
+        )
+
+        apiService.searchLicense("Bearer $token", payload).enqueue(object : Callback<ResponseBody> {
             override fun onResponse(call: Call<ResponseBody>, response: Response<ResponseBody>) {
                 searchLicenseBtn.isEnabled = true
                 searchLicenseBtn.text = "Search"
 
+                if (response.code() == 401) {
+                    val errorString = response.errorBody()?.string()
+                    Log.w("LicenseLookup", "401 response: ${errorString ?: "<empty>"}")
+                    val prefs = getSharedPreferences("com.example.mdt_mobile_app", MODE_PRIVATE)
+                    prefs.edit().clear().apply()
+                    Toast.makeText(this@License, "Session expired. Please login again.", Toast.LENGTH_SHORT).show()
+                    startActivity(Intent(this@License, LoginPage::class.java))
+                    finish()
+                    return
+                }
+
                 val bodyString = response.body()?.string()
                 val errorString = response.errorBody()?.string()
+
+                Log.d(
+                    "LicenseLookup",
+                    "response code=${response.code()} body_len=${bodyString?.length ?: 0} error_len=${errorString?.length ?: 0}"
+                )
 
                 if (!response.isSuccessful || bodyString.isNullOrBlank()) {
                     val message = if (!errorString.isNullOrBlank()) {
