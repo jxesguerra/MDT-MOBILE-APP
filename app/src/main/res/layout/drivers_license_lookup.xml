@@ -1016,23 +1016,24 @@
 
                                                                 </TableLayout>
                                                                 </ScrollView>
-                                </LinearLayout>
+                                                            </LinearLayout>
                                                             </com.google.android.material.card.MaterialCardView>
 
 
                                                         <Button
                                                             android:id="@+id/AddTicket"
                                                             android:layout_width="match_parent"
-                                                            android:layout_height="match_parent"
+                                                            android:layout_height="55dp"
+                                                            android:layout_marginTop="20dp"
+                                                            android:layout_marginBottom="20dp"
+                                                            android:layout_marginHorizontal="30dp"
                                                             android:background="@drawable/button_border"
-                                                            android:gravity="center"
-                                                            android:text="Add Ticket"
-                                                            android:textStyle="bold"
-                                                            android:layout_marginVertical="20dp"
-                                                            android:layout_marginHorizontal="40dp"
+                                                            android:text="Issue Citation"
                                                             android:textColor="@color/white"
-                                                            android:textSize="15dp"
-                                                            app:backgroundTint="@null"/>
+                                                            android:textStyle="bold"
+                                                            android:clickable="true"
+                                                            android:focusable="true"
+                                                            app:backgroundTint="@null" />
 
                                                     </LinearLayout>
                                                 </com.google.android.material.card.MaterialCardView>

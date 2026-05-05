@@ -27,12 +27,14 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.updateLayoutParams
 import com.google.android.material.navigation.NavigationView
 import android.view.animation.AnimationUtils
+import android.widget.TableLayout
+import android.widget.TableRow
 
 class License : AppCompatActivity() {
     lateinit var addTicket : Button
     lateinit var notifvar : View
     lateinit var license_Content : LinearLayout
-
+    lateinit var ticketTable : TableLayout
 //    search licens
 
     lateinit var searchLicense : EditText
@@ -76,10 +78,12 @@ class License : AppCompatActivity() {
         window.navigationBarColor = ContextCompat.getColor(this, R.color.background_color)
         val insetsController = WindowInsetsControllerCompat(window, window.decorView)
         insetsController.isAppearanceLightNavigationBars = true
+        val licenseNumView = findViewById<TextView>(R.id.LicenseNum)
 
         addTicket = findViewById(R.id.AddTicket)
         notifvar = findViewById(R.id.notifvar)
         license_Content = findViewById(R.id.license_Content)
+        ticketTable = findViewById(R.id.TicketHistory)
 
 //        searh
         searchLicense = findViewById(R.id.searchLicense)
@@ -150,15 +154,20 @@ class License : AppCompatActivity() {
 
         InsideDrawersHelper.setup(this)
 
-        addTicket.setOnClickListener(object : View.OnClickListener{
-            @Override
-            override fun onClick(view: View?){
-                val intent = Intent(this@License , AddTicket ::class.java )
-                overridePendingTransition(R.anim.pop_in, R.anim.pop_out)
+        addTicket.setOnClickListener {
+            android.util.Log.d("DEBUG", "Issue Citation Button Pressed") // Check Logcat for this!
+
+            val licenseNum = licenseNumView.text.toString()
+
+            // Safety check: ignore the placeholder text
+            if (licenseNum.isNotEmpty() && licenseNum != "L12-34-5678") {
+                val intent = Intent(this@License, AddTicket::class.java)
                 startActivity(intent)
-                overridePendingTransition(0, 0)
+                overridePendingTransition(R.anim.pop_in, R.anim.pop_out)
+            } else {
+                android.widget.Toast.makeText(this, "Search for a license first!", android.widget.Toast.LENGTH_SHORT).show()
             }
-        })
+        }
 //        animation
         license_Content.post {
             license_Content.startAnimation(
@@ -299,14 +308,51 @@ class License : AppCompatActivity() {
                     eyeColor.text = person.optString("eyeColor", "N/A")
 
                     if (tickets != null && tickets.length() > 0) {
-                        val ticket = tickets.getJSONObject(0)
-                        referenceNumberTicketHistory.text = ticket.optString("refNumber", "N/A")
-                        placeTicketHistory.text = ticket.optString("placeOfIncident", "N/A")
-                        statsTicketHistory.text = ticket.optString("status", "N/A")
+                        // Clear existing rows except the header (index 0)
+                        val childCount = ticketTable.childCount
+                        if (childCount > 1) {
+                            ticketTable.removeViews(1, childCount - 1)
+                        }
+
+                        // Loop through all tickets
+                        for (i in 0 until tickets.length()) {
+                            val ticket = tickets.getJSONObject(i)
+                            val ref = ticket.optString("refNumber", "N/A")
+                            val place = ticket.optString("placeOfIncident", "N/A")
+                            val status = ticket.optString("status", "N/A")
+
+                            // Create a new row dynamically
+                            val newRow = TableRow(this@License)
+
+                            // Create the TextViews for the row (applying your styles)
+                            val tvRef = TextView(this@License).apply {
+                                text = ref
+                                gravity = android.view.Gravity.CENTER
+                                setPadding(8, 8, 8, 8)
+                            }
+                            val tvPlace = TextView(this@License).apply {
+                                text = place
+                                gravity = android.view.Gravity.CENTER
+                                setPadding(8, 8, 8, 8)
+                            }
+                            val tvStatus = TextView(this@License).apply {
+                                text = status
+                                gravity = android.view.Gravity.CENTER
+                                setPadding(8, 8, 8, 8)
+                            }
+
+                            // Add views to row, then row to table
+                            newRow.addView(tvRef)
+                            newRow.addView(tvPlace)
+                            newRow.addView(tvStatus)
+                            ticketTable.addView(newRow)
+                        }
                     } else {
-                        referenceNumberTicketHistory.text = "N/A"
-                        placeTicketHistory.text = "N/A"
-                        statsTicketHistory.text = "N/A"
+                        // Handle "No Tickets" - Clear table and perhaps show one "None" row
+                        val childCount = ticketTable.childCount
+                        if (childCount > 1) {
+                            ticketTable.removeViews(1, childCount - 1)
+                        }
                     }
                 } catch (e: Exception) {
                     clearLicenseFields()
