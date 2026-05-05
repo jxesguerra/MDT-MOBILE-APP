@@ -40,4 +40,10 @@ public interface ApiService {
     Call<ResponseBody> submitForgotPasswordTicket(
             @Body Map<String, String> body
     );
+    @POST("api/ticket/create")
+    @Headers("Accept: application/json")
+    Call<ResponseBody> createTicket(
+            @Header("Authorization") String authToken,
+            @Body Map<String, Object> ticketData  // Change String to Object here
+    );
 }

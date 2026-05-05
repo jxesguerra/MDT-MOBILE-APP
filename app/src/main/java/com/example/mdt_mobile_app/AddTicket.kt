@@ -22,6 +22,10 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.updateLayoutParams
 import androidx.transition.Visibility
 import com.google.android.material.navigation.NavigationView
+import okhttp3.ResponseBody
+import retrofit2.Call
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
 import java.text.DateFormat
 import kotlin.random.Random
 
@@ -62,7 +66,7 @@ class AddTicket : AppCompatActivity() {
     lateinit var listCancel : Button
     lateinit var otherInfoCancel : Button
     lateinit var  ticketSumCancel : Button
-
+    private lateinit var checkboxes: List<CheckBox>
 
 
     @Override
@@ -70,7 +74,6 @@ class AddTicket : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.violation_checkbox)
-
         window.navigationBarColor = ContextCompat.getColor(this, R.color.background_color)
         val insetsController = WindowInsetsControllerCompat(window, window.decorView)
         insetsController.isAppearanceLightNavigationBars = true
@@ -133,28 +136,28 @@ class AddTicket : AppCompatActivity() {
         dateTextView.text = dateFormat
 
         //checkboxs
-        val checkboxes = listOf(
-            findViewById<CheckBox>(R.id.WithoutLicense),
-            findViewById<CheckBox>(R.id.FakeLicense),
-            findViewById<CheckBox>(R.id.ExpLicense),
-            findViewById<CheckBox>(R.id.RecklessDriving),
-            findViewById<CheckBox>(R.id.DrivingUnderInfluence),
-            findViewById<CheckBox>(R.id.NoHelmet),
-            findViewById<CheckBox>(R.id.BackridenoHelmet),
-            findViewById<CheckBox>(R.id.NoPlatenum),
-            findViewById<CheckBox>(R.id.UnderAgeRidding),
-            findViewById<CheckBox>(R.id.OpenPipe),
-            findViewById<CheckBox>(R.id.Overloading),
-            findViewById<CheckBox>(R.id.Overspeeding),
-            findViewById<CheckBox>(R.id.RedLight),
-            findViewById<CheckBox>(R.id.Illegal_parking),
-            findViewById<CheckBox>(R.id.MobileWhileDriving),
-            findViewById<CheckBox>(R.id.wrong_lane) ,
-            findViewById<CheckBox>(R.id.UnregMotor) ,
-            findViewById<CheckBox>(R.id.NoOrCr),
-            findViewById<CheckBox>(R.id.DefectiveHeadortailights),
-            findViewById<CheckBox>(R.id.Smoking),
-            findViewById<CheckBox>(R.id.improperPlate)
+        checkboxes = listOf(
+            findViewById(R.id.WithoutLicense),
+            findViewById(R.id.FakeLicense),
+            findViewById(R.id.ExpLicense),
+            findViewById(R.id.RecklessDriving),
+            findViewById(R.id.DrivingUnderInfluence),
+            findViewById(R.id.NoHelmet),
+            findViewById(R.id.BackridenoHelmet),
+            findViewById(R.id.NoPlatenum),
+            findViewById(R.id.UnderAgeRidding),
+            findViewById(R.id.OpenPipe),
+            findViewById(R.id.Overloading),
+            findViewById(R.id.Overspeeding),
+            findViewById(R.id.RedLight),
+            findViewById(R.id.Illegal_parking),
+            findViewById(R.id.MobileWhileDriving),
+            findViewById(R.id.wrong_lane),
+            findViewById(R.id.UnregMotor),
+            findViewById(R.id.NoOrCr),
+            findViewById(R.id.DefectiveHeadortailights),
+            findViewById(R.id.Smoking),
+            findViewById(R.id.improperPlate)
         )
 
 
@@ -239,6 +242,10 @@ class AddTicket : AppCompatActivity() {
         }
 
         proceedFinal.setOnClickListener {
+            // Save to backend first
+            submitTicketToBackend()
+
+            // Then show the print buttons
             proceedAndCancelContainer.visibility = View.GONE
             printBtn.visibility = View.VISIBLE
             printExitBtn.visibility = View.VISIBLE
@@ -255,6 +262,93 @@ class AddTicket : AppCompatActivity() {
             )
         }
 
+    }
+    private val violationIdMap by lazy {
+        mapOf(
+            R.id.WithoutLicense to 1,
+            R.id.FakeLicense to 2,
+            R.id.ExpLicense to 3,
+            R.id.RecklessDriving to 4,
+            R.id.DrivingUnderInfluence to 5,
+            R.id.NoHelmet to 6,
+            R.id.BackridenoHelmet to 7,
+            R.id.NoPlatenum to 8,
+            R.id.UnderAgeRidding to 9,
+            R.id.OpenPipe to 10,
+            R.id.Overloading to 11,
+            R.id.Overspeeding to 12,
+            R.id.RedLight to 13,
+            R.id.Illegal_parking to 14,
+            R.id.MobileWhileDriving to 15,
+            R.id.wrong_lane to 16,
+            R.id.UnregMotor to 17,
+            R.id.NoOrCr to 18,
+            R.id.DefectiveHeadortailights to 19,
+            R.id.Smoking to 20,
+            R.id.improperPlate to 21
+        )
+    }
+    private fun submitTicketToBackend() {
+        val sharedPreferences = getSharedPreferences("com.example.mdt_mobile_app", MODE_PRIVATE)
+        val token = sharedPreferences.getString("token", null)
+
+        // 1. Get the list of IDs for only the CHECKED checkboxes
+        val selectedViolationIds = checkboxes
+            .filter { it.isChecked }
+            .mapNotNull { checkbox -> violationIdMap[checkbox.id] }
+
+        // 2. Validate that at least one is selected to avoid a 500 error from the DTO
+        if (selectedViolationIds.isEmpty()) {
+            android.widget.Toast.makeText(this, "Please select at least one violation", android.widget.Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val licenseNo = intent.getStringExtra("LICENSE_NO") ?: ""
+
+        val ticketData: Map<String, Any> = mapOf(
+            "license_number" to licenseNo,
+            "placeOfIncident" to confirmationPlace.text.toString(),
+            "violation_ids" to selectedViolationIds, // Now sends [1, 4, 12] etc.
+            "notes" to confirmationNote.text.toString()
+        )
+        val retrofit = Retrofit.Builder()
+            .baseUrl(BackendConfig.BASE_URL)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+
+        val apiService = retrofit.create(ApiService::class.java)
+
+        // 2. Make the call
+        apiService.createTicket("Bearer $token", ticketData).enqueue(object : retrofit2.Callback<ResponseBody> {
+            override fun onResponse(call: Call<ResponseBody>, response: retrofit2.Response<ResponseBody>) {
+                if (response.isSuccessful) {
+                    android.widget.Toast.makeText(this@AddTicket, "Ticket successfully saved to database", android.widget.Toast.LENGTH_SHORT).show()
+                } else {
+                    // --- ERROR HANDLER START ---
+                    val statusCode = response.code()
+                    val errorRawJson = response.errorBody()?.string() // Captures the PHP exception JSON
+
+                    // Log to Logcat (Filter by tag "BACKEND_ERROR" in Android Studio)
+                    android.util.Log.e("BACKEND_ERROR", "Status Code: $statusCode")
+                    android.util.Log.e("BACKEND_ERROR", "Payload sent: $ticketData")
+                    android.util.Log.e("BACKEND_ERROR", "Server Response: $errorRawJson")
+
+                    // Show detailed error in Toast if available, otherwise show code
+                    val toastMessage = if (!errorRawJson.isNullOrEmpty()) {
+                        "Error $statusCode: $errorRawJson"
+                    } else {
+                        "Error saving to database: $statusCode"
+                    }
+
+                    android.widget.Toast.makeText(this@AddTicket, toastMessage, android.widget.Toast.LENGTH_LONG).show()
+                    // --- ERROR HANDLER END ---
+                }
+            }
+
+            override fun onFailure(call: Call<ResponseBody>, t: Throwable) {
+                android.widget.Toast.makeText(this@AddTicket, "Network Failure: ${t.message}", android.widget.Toast.LENGTH_SHORT).show()
+            }
+        })
     }
 
 }
