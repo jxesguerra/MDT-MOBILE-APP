@@ -162,6 +162,7 @@ class License : AppCompatActivity() {
             // Safety check: ignore the placeholder text
             if (licenseNum.isNotEmpty() && licenseNum != "L12-34-5678") {
                 val intent = Intent(this@License, AddTicket::class.java)
+                intent.putExtra("LICENSE_NO", licenseNum)
                 startActivity(intent)
                 overridePendingTransition(R.anim.pop_in, R.anim.pop_out)
             } else {
